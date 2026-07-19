@@ -1,0 +1,5 @@
+mpi_pus,omp_threads_per_rank,total_threads,fixed_domains,simulation_runtime_s,end_to_end_runtime_s,force_time_s,ghost_time_s,migration_time_s,sync_time_s,primary_limitation,run_type,source_file
+2,8,16,513,114.40,114.87,10.49,78.31,7.421,0.07675,ghost_communication_dominant_thread_oversubscription,hardware_scaling_run,hybrid_thread_matrix_results/hybrid_2pu_8t.txt
+4,4,16,513,80.69,81.29,12.93,45.26,8.124,0.2072,ghost_communication_dominant,hardware_scaling_run,hybrid_thread_matrix_results/hybrid_4pu_4t.txt
+8,2,16,513,64.85,65.95,10.29,32.38,8.564,0.4901,ghost_communication_dominant_best_configuration,hardware_scaling_run,hybrid_thread_matrix_results/hybrid_8pu_2t.txt
+16,1,16,513,74.57,76.50,5.404,32.08,18.17,3.23,hardware_saturation_hyperthreading_plus_mpi_wait,hardware_scaling_run,hw_sw_scaling_results/hwsw_scaling_16pu.txt

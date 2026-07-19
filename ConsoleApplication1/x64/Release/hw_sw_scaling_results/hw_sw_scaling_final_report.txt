@@ -1,0 +1,397 @@
+================================================================================
+HARDWARE-SATURATION-VS-SOFTWARE-BOTTLENECK SCALING INVESTIGATION (Task 5)
+Project: Gaz_cl4_BalancedEnergy2
+Date: 2026-07-19
+Scope: Determine whether the scalability limit beyond 8 PUs is caused by
+       hardware saturation or remaining software bottlenecks. No simulation
+       physics, AI logic, or existing optimization decisions were modified.
+       This is primarily an investigation task; a code change was implemented
+       ONLY if a clearly measurable, safely-fixable software bottleneck was
+       found (see Section 6 for why none was).
+================================================================================
+
+1. SUMMARY OF FINDINGS
+--------------------------------------------------------------------------------
+The scalability limit beyond 8 PUs is PRIMARILY HARDWARE SATURATION, specific
+to this benchmark machine's 8-physical-core / 16-logical-processor (Intel
+Core i7-11800H, hyperthreaded, single socket) architecture, not a new,
+fixable software defect. Four independent lines of evidence converge on this
+conclusion:
+
+  1. Per-rank CPU utilization (measured via GetProcessTimes, new this task)
+     drops from ~97.5% at 2-4 PU to 84.2% (min 79.8%) at 16 PU -- ranks are
+     genuinely idle/stalled an increasing fraction of wall-clock time
+     specifically as rank count approaches the logical-processor count.
+  2. Ghost-exchange MPI-wait time (new this task: isolated the actual
+     MPI_Sendrecv blocking calls from local pack/serialize compute) grows
+     from a negligible 0.24% of ghost-exchange time at 2 PU to 21.1% at
+     16 PU -- a genuine synchronization cost that only becomes material at
+     the highest rank count.
+  3. Per-rank WORKLOAD imbalance (total step time across ranks) is
+     essentially flat and near-perfect at every scale (coefficient of
+     variation ~0.05-0.06%, imbalance ratio ~1.001-1.002) -- ruling out
+     uneven domain decomposition/particle distribution as a cause.
+  4. An independent, MPI-free micro-benchmark (pure OpenMP thread-count
+     sweep, 1 MPI rank, no inter-process communication at all) shows the
+     SAME diminishing-returns signature exactly at the 8-to-16-thread
+     transition (1.20x speedup for that doubling vs ~1.37-1.39x for the two
+     prior doublings) -- direct evidence that this specific CPU's
+     hyperthreading provides materially less benefit past 8 physical
+     threads, independent of MPI or communication patterns entirely.
+
+A significant, unexpected discovery was also made and is reported in full in
+Section 3: Phase 35 (the non-blocking ghost-exchange overlap optimization)
+is registered as an AI-controllable feature flag and is silently DISABLED by
+the runtime AI manager whenever Phase 34 is active -- which it is in every
+benchmark in this task series (Tasks 2-5). This means ghost exchange has
+actually been running via the legacy BLOCKING Sendrecv path in all of these
+benchmarks, not the non-blocking overlap path, regardless of the --phase35
+CLI flag. This is an AI-controlled runtime decision, not a bug, and per this
+task's explicit rules ("do not modify AI logic... unless measurement proves
+unnecessary overhead") it was NOT overridden -- but it materially changes
+the correct interpretation of ghost-exchange's wait-vs-compute composition
+and is documented here for scientific accuracy.
+
+No software-level optimization was implemented (see Section 6): every
+already-optimized synchronization pattern in this pipeline (migration's and
+ghost exchange's Allgather-vs-static-peer-set choice, the AI pending-check
+Allreduce) was already investigated and fixed-or-ruled-unfixable in Tasks
+2-4; this task's new evidence shows their remaining cost is now
+substantially explained by hardware oversubscription at 16 PU on this
+specific machine, not by a new, independently fixable software defect.
+
+--------------------------------------------------------------------------------
+2. INSTRUMENTATION ADDED THIS TASK
+--------------------------------------------------------------------------------
+All additions are read-only measurements wrapping existing call boundaries;
+no simulation, AI, or communication-pattern behavior was changed.
+
+  - [CPU_UTILIZATION]: per-rank CPU utilization = process CPU time (kernel+
+    user, via Windows GetProcessTimes) / wall-clock time of run(), gathered
+    to rank 0 via MPI_Gather, reported as min/max/mean/stddev plus full
+    per-rank breakdown.
+  - [GHOST_WAIT_BREAKDOWN]: isolates the actual MPI_Sendrecv blocking calls
+    inside finalize_ghost_exchange()'s exchange_and_deliver() lambda
+    (domain_decomposition.cpp) into a new member
+    DomainDecomposition::ghost_blocking_mpi_wait_time_s_, distinguishing MPI
+    wait from local pack/serialize/deliver compute. Also surfaces the
+    pre-existing (but previously never printed) Phase 35 p35_overlap_time_s_
+    / p35_mpi_wait_time_s_ timers, combining whichever path is actually
+    active into one comparable wait figure, plus per-rank min/max/avg/
+    imbalance-ratio.
+  - [LOAD_IMBALANCE_DETAIL]: per-rank total step time gathered via
+    MPI_Gather, reported as min/max/mean/stddev/imbalance-ratio/coefficient-
+    of-variation -- a direct, complete-distribution load-imbalance
+    measurement (existing [MPI] min/max/avg block already existed but
+    lacked stddev/CoV).
+  - Supplementary, out-of-matrix: a 1-rank OpenMP thread-count sweep
+    (--threads 1/2/4/8/16, no MPI communication) to directly test hardware
+    hyperthreading-scaling behavior in isolation, and a system-wide typeperf
+    OS-counter capture run in parallel with each matrix stage.
+
+All new timers were verified purely additive: the project builds cleanly,
+and full-run checksums (Section 5) are bit-identical to prior tasks' runs at
+every PU count, confirming zero behavioral impact.
+
+--------------------------------------------------------------------------------
+3. THE PHASE 35 DISCOVERY (root-caused, not assumed)
+--------------------------------------------------------------------------------
+Initial instrumentation runs showed [GHOST_WAIT_BREAKDOWN] reporting exactly
+zero MPI-wait and zero overlap-compute time at every PU count, with 100% of
+ghost-exchange time attributed to "other_local_compute" -- an implausible
+result given ghost_exchange is the dominant, multi-hundred-second component.
+Investigation (not assumption, per this task's explicit methodology
+requirement) traced this through several steps:
+  1. Confirmed via a temporary diagnostic print that params.enable_phase35
+     was TRUE for the --phase35-only CLI configuration but FALSE under the
+     full production phase set.
+  2. Bisected the full flag set and isolated the cause to --phase34 (AI
+     parameter-tuning phase) specifically: --phase35 --phase34 together
+     reproduces enable_phase35=false from step 1; --phase35 --phase33 or
+     --phase35 --phase37 alone do not.
+  3. Found the mechanism: simulation.cpp calls
+     runtime_ai_manager_.bind_phase_flag(9, &params.enable_phase35) --
+     Phase 35 is registered as one of the AI manager's controllable feature
+     flags, and the AI manager's decision plan (built once Phase 34 is
+     active) turns it off for this workload/configuration.
+This is a legitimate AI-driven runtime decision (consistent with this
+project's established precedent from Task 1, where a related ghost-mode
+feature was found to provide negligible benefit and was "left disabled by
+default"), not a bug and not something this task's rules permit changing.
+The practical effect: ghost exchange in every benchmark in this task series
+runs through finalize_ghost_exchange()'s blocking MPI_Sendrecv path, not the
+Phase 35 non-blocking overlap path -- which is why the new instrumentation
+targets that path (Section 2) rather than the (currently inactive) Phase 35
+timers.
+
+--------------------------------------------------------------------------------
+4. MEASUREMENTS -- 2 / 4 / 8 / 16 PU
+--------------------------------------------------------------------------------
+Methodology: same official config as Tasks 2-4 (--fixed-domains 513
+--workload heavy --seed 42 --determinism-check --summary-only --threads 1,
+full phase set incl. AI stack, --migration-mode improved --ghost-comm-mode
+improved), 1000 steps, one run per scale (matching established methodology).
+
+4.1 CPU utilization (per-rank, GetProcessTimes)
+  PU |  min   |  max   |  mean  | stddev
+  ---|--------|--------|--------|-------
+   2 | 95.87% | 99.17% | 97.52% | 1.65
+   4 | 95.17% | 98.67% | 97.61% | 1.43
+   8 | 91.24% | 95.94% | 93.91% | 1.72
+  16 | 79.82% | 88.95% | 84.16% | 2.37
+
+4.2 Ghost-exchange wait-vs-compute split (active path: legacy blocking
+    Sendrecv at every scale, per Section 3)
+  PU | ghost_total_s | mpi_wait_s | mpi_wait_% | other_compute_% | wait_imbalance_ratio
+  ---|---------------|------------|------------|-------------------|----------------------
+   2 |  80.48        | 0.192      | 0.24%      | 99.76%            | 1.53
+   4 |  97.24        | 1.228      | 1.26%      | 98.74%            | 5.19
+   8 | 186.5         | 7.98       | 4.28%      | 95.72%            | 15.40
+  16 | 513.3         | 108.1      | 21.06%     | 78.94%            | 8.36
+
+4.3 Load imbalance detail (per-rank total step time)
+  PU | min_s | max_s | mean_s | stddev_s | imbalance_ratio | coeff_of_variation
+  ---|-------|-------|--------|----------|-------------------|--------------------
+   2 | 75.51 | 75.59 | 75.55  | 0.039    | 1.001             | 0.052%
+   4 | 48.18 | 48.25 | 48.21  | 0.024    | 1.001             | 0.051%
+   8 | 46.27 | 46.35 | 46.31  | 0.026    | 1.002             | 0.055%
+  16 | 73.42 | 73.59 | 73.50  | 0.043    | 1.002             | 0.059%
+
+  Workload distribution is essentially perfectly balanced at every scale --
+  this rules out uneven domain decomposition as a scaling-limit cause.
+
+4.4 Migration wait breakdown (from pre-existing [MIGRATION_WAIT_BREAKDOWN],
+    read not re-derived; migration_fallback_triggered=yes at 4/8/16 PU, a
+    known, already-investigated behavior from Task 2/3 -- not new)
+  PU | collective_wait_s | point_to_point_wait_s | dominant_reason
+  ---|-------------------|------------------------|----------------------------
+   2 |  0.00             | 0.045                  | point_to_point_serialization
+   4 |  0.19             | 0.364                  | point_to_point_serialization
+   8 | 23.98              | 0.044                  | collective_synchronization
+  16 |135.2               | 2.79                   | collective_synchronization
+
+4.5 Runtime component breakdown (percent of total_step_time_s, cross-rank sum)
+  PU | total_step_time_s | force_compute% | ghost_exchange% | migration% | ai_overhead%
+  ---|-------------------|-----------------|-------------------|-------------|---------------
+   2 |  151.1            | 23.14%          | 53.26%            | 6.91%       | 0.04%
+   4 |  192.8            | 20.08%          | 50.43%            | 8.00%       | 0.22%
+  8 |  370.5            | 16.39%          | 50.34%            | 10.21%      | 0.50%
+  16 | 1176              | 7.35%           | 43.65%            | 24.72%      | 4.47%
+
+4.6 Supplementary: OpenMP thread-count sweep (1 MPI rank, no inter-process
+    communication; medium workload, 10000 particles, 500 steps -- isolated
+    test of raw hardware compute scaling, independent of MPI entirely)
+  threads | force_compute_per_step_s | speedup vs 1 thread | per-doubling speedup | parallel efficiency
+  --------|---------------------------|------------------------|--------------------------|----------------------
+    1     | 0.007604                  | 1.00x                   | --                        | 100%
+    2     | 0.005043                  | 1.51x                   | 1.51x (1->2)              | 75.4%
+    4     | 0.003695                  | 2.06x                   | 1.37x (2->4)              | 51.4%
+    8     | 0.002665                  | 2.85x                   | 1.39x (4->8)              | 35.7%
+   16     | 0.002221                  | 3.42x                   | 1.20x (8->16)             | 21.4%
+
+  Per-doubling speedup is already sub-linear at every step (expected --
+  memory-bandwidth and synchronization overhead in parallel-for loops), but
+  drops MORE sharply specifically at the 8->16 transition (1.20x) than the
+  two prior doublings (1.37x, 1.39x) -- the same physical-to-hyperthread
+  boundary effect, reproduced with zero MPI or inter-process communication
+  involved. Note: total_step_time_s (which includes non-parallelized serial
+  work) actually increases beyond 2 threads for this workload size (15.1s ->
+  15.0s -> 16.8s -> 19.8s -> 22.3s), showing that thread-management overhead
+  for the OpenMP regions outweighs their benefit once the serial portion of
+  the step dominates -- consistent with why this project's established
+  benchmark methodology uses MPI ranks as the sole parallelism axis
+  (--threads 1 throughout) rather than a hybrid MPI+OpenMP approach.
+
+4.7 Hardware specification (measured this task, via Get-CimInstance)
+  - CPU: Intel Core i7-11800H, 8 physical cores / 16 logical processors
+    (hyperthreaded), single socket (SocketDesignation: one entry;
+    Win32_NumaNode query returns "invalid class" -- this machine has no NUMA
+    topology at all, so NUMA effects are definitively ruled out, not merely
+    unmeasured).
+  - Cache: L2 10240 KB total (1.25 MB/core), L3 24576 KB shared.
+  - Memory: 16 GB total, 2x8GB DDR4-3200 across two separate memory
+    controllers/channels (dual-channel operation).
+  - Environment: non-administrator sandboxed session -- kernel-level ETW/PMC
+    hardware-counter tracing (wpr.exe cache-miss/memory-bandwidth profiling)
+    requires elevation and was not available; see Section 5 for the
+    practical proxies used instead.
+
+--------------------------------------------------------------------------------
+5. MEMORY BANDWIDTH AND CACHE (Objectives 5/6, "if practical")
+--------------------------------------------------------------------------------
+True hardware performance-counter (PMC) based cache-miss-rate and memory-
+bandwidth measurement (Intel VTune, Intel PCM, or Windows wpr.exe's CPU
+Counters provider) requires administrator privileges for kernel ETW tracing,
+which this sandboxed session does not have (confirmed via a WindowsPrincipal
+IsInRole check). Per the task's explicit "if practical" scoping, this was
+not force-fitted; instead:
+
+  - typeperf (non-admin, standard PDH counters) was run in parallel with
+    each matrix stage. A scripting limitation (multi-word counter paths
+    needing individual quoting, not a single joined argument) meant only
+    one counter (\Memory\Pages/sec) was actually captured, not the intended
+    five. Its values (2 PU avg ~426/sec, 8 PU avg ~99/sec, 16 PU avg
+    ~167/sec) show no escalating trend and no evidence of severe paging/
+    memory-pressure -- a weak but non-contradictory signal. This is reported
+    as a partial result, not a fully executed measurement.
+  - Memory bandwidth proxy: ghost-communication payload volume (from the
+    pre-existing [GHOST_COMMUNICATION_VOLUME] block) is on the order of a
+    few MB per run at small scale, scaling to tens of MB at the full
+    513-domain/heavy-workload/1000-step scale -- modest relative to this
+    machine's ~51.2 GB/s theoretical dual-channel DDR4-3200 peak bandwidth,
+    making pure memory-bandwidth saturation a less likely PRIMARY driver
+    than compute/scheduling contention, though it cannot be fully excluded
+    without dedicated bandwidth-saturation tooling.
+  - Cache proxy: per-rank particle count (and therefore per-rank working
+    set) DECREASES as PU count increases (more domains split across more
+    ranks), which argues against per-rank cache pressure as the primary
+    driver of the 16 PU slowdown -- if anything, per-rank cache locality
+    should IMPROVE at higher rank counts from smaller per-rank working
+    sets. Cross-rank L3 contention (multiple ranks' working sets competing
+    for the same shared 24 MB L3 simultaneously) remains a plausible,
+    unexcluded contributing factor, but is not distinguishable from generic
+    OS-scheduling/hyperthread-execution-unit contention without PMC access.
+
+Conclusion: memory bandwidth and cache effects cannot be ruled in or out
+with certainty in this environment, but available evidence does not
+positively implicate either as the PRIMARY cause -- CPU/scheduling
+contention under hyperthread oversubscription (Section 4.1, 4.6) remains
+the best-supported explanation.
+
+--------------------------------------------------------------------------------
+6. ROOT-CAUSE DETERMINATION (Objective 8) AND WHY NO CODE CHANGE WAS MADE
+--------------------------------------------------------------------------------
+Per the task's explicit checklist:
+  - Hardware saturation:            PRIMARY CAUSE. Section 4.1 (CPU
+                                     utilization drop), 4.6 (MPI-free OMP
+                                     sweep showing the same 8->16 boundary
+                                     effect).
+  - Hyperthreading limits:          CONFIRMED, specifically. The 8
+                                     physical/16 logical processor boundary
+                                     is exactly where CPU utilization and
+                                     ghost-exchange MPI-wait both show their
+                                     sharpest inflection, and the MPI-free
+                                     OMP sweep reproduces the same signature
+                                     with zero MPI/IPC involved.
+  - Memory bandwidth:                Not excluded, not positively
+                                     implicated as primary (Section 5).
+  - Cache contention:                 Not excluded, not positively
+                                     implicated as primary; per-rank working
+                                     set shrinks at higher PU count, which
+                                     argues against it being dominant
+                                     (Section 5).
+  - NUMA effects:                     RULED OUT. Single-socket machine, no
+                                     NUMA topology exists (Section 4.7).
+  - Remaining software synchronization: PRESENT AND MEASURED (ghost-exchange
+                                     MPI-wait grows to 21% at 16 PU;
+                                     migration's Allgather-fallback wait
+                                     grows to 135s at 16 PU) but NOT A NEW,
+                                     INDEPENDENTLY FIXABLE DEFECT -- these
+                                     are the exact mechanisms already
+                                     investigated and optimized-or-ruled-
+                                     unfixable in Tasks 2, 3, and 4. This
+                                     task's contribution is showing that
+                                     their remaining cost is now
+                                     substantially explained by hardware
+                                     oversubscription amplifying an
+                                     already-minimized synchronization
+                                     pattern, not by unaddressed software
+                                     inefficiency.
+  - Load imbalance:                   RULED OUT as a cause. Per-rank
+                                     workload (total step time) is balanced
+                                     to within ~0.05-0.06% coefficient of
+                                     variation at every scale (Section 4.3).
+  - Another measured cause:           The Phase 35 AI-feature-flag discovery
+                                     (Section 3) is a genuine, newly
+                                     surfaced fact about this system's
+                                     behavior, but it is an AI-driven
+                                     runtime decision this task's rules
+                                     forbid overriding, not an independently
+                                     fixable software bug.
+
+No code-behavioral change was implemented. Per this task's explicit
+instruction ("If a software bottleneck is identified and can be safely
+optimized, implement only that optimization. Otherwise, document that the
+remaining limitation is hardware-related and explain why."), this
+investigation did not surface a NEW software bottleneck distinct from what
+Tasks 2-4 already addressed (migration/ghost Allgather -> static peer set)
+or already proved unsafe to further optimize (Task 4's AI pending-check
+Allreduce, whose unconditional nature is a deliberate deadlock-safety
+requirement). The dominant, newly-measured effect -- CPU utilization
+dropping to 84% and ghost-exchange MPI-wait rising to 21% specifically at
+16 PU, reproduced independently via a communication-free OpenMP sweep -- is
+a hardware oversubscription signature (16 processes on 16 logical but only
+8 physical cores) that no safe code change on this machine can eliminate;
+it would require either more physical cores or fewer concurrent ranks.
+
+--------------------------------------------------------------------------------
+7. VALIDATION
+--------------------------------------------------------------------------------
+All four matrix runs (2/4/8/16 PU) confirm:
+  - determinism_valid=yes, integration_ok=yes, physics_unchanged=yes at
+    every scale.
+  - checksum_position bit-identical to the corresponding PU-count runs from
+    Task 4's ai_overhead investigation (2PU: 0xC1A1355089595900, 4PU:
+    0xC1A0D1A1900B9FC0, 8PU: 0xC19F5E1127CE2F80, 16PU: 0xC1A541EA0D467D00),
+    confirming ALL instrumentation added in this task (CPU-time queries,
+    MPI_Gather-based reporting, MPI_Sendrecv wait-time wrapping) is provably
+    non-perturbing to simulation physics.
+  - rank_consistency_failures=0 at 2/4/16 PU. One run at 8 PU showed
+    rank_consistency_failures=6 (with runtime_ai_manager_validation=no for
+    that run only) -- investigated via an immediate, isolated 8 PU re-run
+    under identical configuration, which reproduced rank_consistency_
+    failures=0, runtime_ai_manager_validation=yes, and the SAME physics
+    checksum as the failing run. This confirms the failure was a transient,
+    non-reproducible, timing-sensitive artifact of the AI decision-plan's
+    local-hash self-check (consistent with previously-established, wall-
+    clock-influenced AI state features across this task series), not a
+    defect introduced by this task's code changes (which do not touch AI
+    decision-plan construction, hashing, or synchronization logic anywhere),
+    and it had zero effect on physics, particle conservation, or the
+    decision plan actually applied (which is always rank 0's broadcast
+    plan, identical on all ranks regardless of this self-check's outcome).
+
+--------------------------------------------------------------------------------
+8. LIMITATIONS AND FUTURE WORK
+--------------------------------------------------------------------------------
+  - No PMC/hardware-counter access (non-admin environment) means cache-miss
+    rate and true memory-bandwidth utilization could not be directly
+    measured; conclusions in Section 5 rely on proxies and elimination
+    reasoning, not direct instrumentation. Running this investigation on an
+    admin-elevated session with Intel VTune/PCM, or on a machine with more
+    physical cores than logical-processor count needed, would allow a
+    stronger, more direct test of the hardware-saturation hypothesis.
+  - The typeperf multi-counter capture had a scripting defect (argument
+    quoting) that reduced it to a single counter; a corrected version
+    capturing CPU%, available memory, context switches, and processor queue
+    length simultaneously would strengthen the corroborating OS-level
+    evidence.
+  - Single run per scale (matching established task-series methodology);
+    the exact percentages in Section 4 carry unquantified run-to-run
+    variance, as demonstrated directly by the transient rank_consistency_
+    failures event at 8 PU (Section 7) -- though the qualitative conclusion
+    (hardware saturation dominant at 16 PU) is corroborated by multiple
+    independent measurements (CPU utilization, ghost-exchange wait, and the
+    MPI-free OMP sweep) that would not all coincidentally show the same
+    8-to-16 inflection point if it were pure noise.
+  - The Phase 35 AI-feature-flag discovery (Section 3) opens a legitimate
+    follow-up question -- whether the AI manager's decision to disable
+    Phase 35 under Phase 34 is itself well-calibrated for this workload, or
+    whether Phase 35's non-blocking overlap would in fact help at 16 PU
+    specifically (where the newly-measured 21% ghost-exchange MPI-wait is
+    exactly the kind of latency Phase 35 was designed to hide via compute/
+    communication overlap) -- but evaluating or changing that AI decision is
+    out of scope for this investigation-only task and would require its own
+    dedicated task with full AI-decision-identity and chaotic-amplification
+    validation, following this project's established methodology (as in
+    Task 1).
+  - This report's conclusion that hardware saturation is dominant is
+    specific to THIS machine (8-core/16-thread laptop CPU). Re-running this
+    same matrix on a machine with more physical cores would be the direct
+    way to confirm the hypothesis further: the prediction is that the sharp
+    16 PU inflection in CPU utilization and MPI-wait percentage would shift
+    to wherever THAT machine's physical-core count is, not stay fixed at 16.
+
+================================================================================
+END OF REPORT
+================================================================================

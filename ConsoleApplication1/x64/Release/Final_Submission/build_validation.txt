@@ -1,0 +1,83 @@
+================================================================================
+BUILD VALIDATION -- Task 6 (Final Submission Preparation)
+Date: 2026-07-19
+================================================================================
+
+Command:
+  & "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\MSBuild\Current\Bin\MSBuild.exe" `
+    "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\ConsoleApplication1.sln" `
+    /p:Configuration=Release /p:Platform=x64 /m /v:minimal
+
+Result: SUCCESS (0 errors)
+Output binary: C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe
+Warnings: pre-existing C4267 (size_t->int narrowing) warnings only, in code
+          predating this task series; not introduced by this task; no errors.
+
+Stray process check (tasklist filters for mpiexec.exe, ConsoleApplication1.exe,
+smpd.exe): none found -- no leftover benchmark processes from prior tasks.
+
+Source-tree check: this project directory is NOT a git repository (confirmed
+via `git rev-parse --is-inside-work-tree` -> "fatal: not a git repository").
+No version-control diff is available; source-file consistency was instead
+verified by (a) a clean Release rebuild succeeding with 0 errors immediately
+before this validation, and (b) re-running the standard 2/4/8/16 PU official
+benchmark matrix and the 8/2-PU hybrid-thread matrix and confirming physics
+checksums are bit-identical to every prior task's runs at the same PU count
+(see final_validation_summary.txt) -- proving no incomplete or stray source
+edits are affecting simulation output.
+
+[FINAL_PROJECT_STATE]
+release_build_ok=yes
+correct_project_path=yes
+runtime_ai_manager_present=yes
+decision_gate_present=yes
+fixed_domain_present=yes
+safe_ghost_default=yes
+unsafe_experiment_default_off=yes
+phase35_actual_state_visible=yes
+validation=yes
+
+Evidence for each field:
+  release_build_ok=yes
+    -- MSBuild exit with "ConsoleApplication1.vcxproj -> ...ConsoleApplication1.exe", 0 errors.
+  correct_project_path=yes
+    -- Executable confirmed at C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe;
+       C:\Users\MSI\Downloads\12_05_26_deterministic was not read, written, or referenced anywhere in this task.
+  runtime_ai_manager_present=yes
+    -- runtime_ai_manager.h defines class RuntimeAIManager; simulation.h declares
+       `RuntimeAIManager runtime_ai_manager_;` as a Simulation member (line ~1171);
+       every AI-enabled benchmark run in the results archive prints
+       runtime_ai_manager_validation=yes.
+  decision_gate_present=yes
+    -- ai_decision_gate.h exists and is included by simulation.h/cpp;
+       [AI_DECISION_GATE_SUMMARY] blocks are present in benchmark output with
+       populated blocked-switch counters (negative_gain_switches_blocked,
+       low_gain_switches_blocked, cooldown_switches_blocked, etc.), confirming
+       the gate is live and actively rejecting some recommendations, not a stub.
+  fixed_domain_present=yes
+    -- --fixed-domains CLI flag confirmed wired in ConsoleApplication1.cpp;
+       controlled_benchmark_results shows fixed_mode=yes, requested==actual,
+       auto_tune_disabled=yes, configuration_valid=yes for both 256 and 513
+       domains, 3/3 frozen repeats identical checksums each.
+  safe_ghost_default=yes
+    -- params.h: `int ghost_safety_mode = 0;` (legacy, default, backward
+       compatible, per its own in-source documentation) and
+       `int ghost_comm_mode = 0;` (legacy default). Neither CLI-overridden
+       unless explicitly requested.
+  unsafe_experiment_default_off=yes
+    -- ghost_safety_mode=2 ("improved", the mode found to diverge from legacy
+       checksums and REJECTED) is opt-in only via --ghost-safety-mode improved;
+       never the default; automatic same-run fallback exists even when opted in.
+  phase35_actual_state_visible=yes
+    -- [GHOST_WAIT_BREAKDOWN]'s `active_ghost_path=` field (added in Task 5,
+       verified present in this task's fresh reruns) directly reports whether
+       the Phase 35 non-blocking path or the legacy blocking Sendrecv path was
+       actually used at runtime, independent of the --phase35 CLI flag or any
+       AI-controlled override -- see Phase 35 section of final_report.md.
+  validation=yes
+    -- all 8 preceding fields are yes; migration improved-mode status is
+       documented in final_benchmark_tables.csv (milestone 4) and
+       final_report.md Section 14.
+================================================================================
+END
+================================================================================

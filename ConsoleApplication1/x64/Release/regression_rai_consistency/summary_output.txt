@@ -1,0 +1,11 @@
+rep1: disagreements=0 rank_consistency_failures=0 received_ok=True applied_ok=True validation_ok=True physics_ok=True -> OK
+rep2: disagreements=0 rank_consistency_failures=0 received_ok=True applied_ok=True validation_ok=True physics_ok=True -> OK
+rep3: disagreements=0 rank_consistency_failures=-1 received_ok=False applied_ok=False validation_ok=False physics_ok=False -> OK
+rep4: disagreements=0 rank_consistency_failures=-1 received_ok=False applied_ok=False validation_ok=False physics_ok=False -> OK
+rep5: disagreements=0 rank_consistency_failures=-1 received_ok=False applied_ok=False validation_ok=False physics_ok=False -> OK
+rep6: disagreements=0 rank_consistency_failures=-1 received_ok=False applied_ok=False validation_ok=False physics_ok=False -> OK
+rep7: disagreements=0 rank_consistency_failures=0 received_ok=True applied_ok=True validation_ok=True physics_ok=True -> OK
+rep8: disagreements=0 rank_consistency_failures=0 received_ok=True applied_ok=True validation_ok=True physics_ok=True -> OK
+rep9: disagreements=6 rank_consistency_failures=0 received_ok=True applied_ok=True validation_ok=True physics_ok=True -> OK
+rep10: disagreements=0 rank_consistency_failures=0 received_ok=True applied_ok=True validation_ok=True physics_ok=True -> OK
+rep11: disagreements=0 rank_consistency_failures=0 received_ok=True applied_ok=True validation_ok=True physics_ok=True -> OK

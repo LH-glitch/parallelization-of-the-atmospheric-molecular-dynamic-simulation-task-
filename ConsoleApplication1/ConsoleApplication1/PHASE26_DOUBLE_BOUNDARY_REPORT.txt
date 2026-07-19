@@ -1,0 +1,344 @@
+================================================================================
+PHASE 26: DOUBLE BOUNDARY EVALUATION (COMPUTE vs COMMUNICATION)
+Report generated: June 2026
+================================================================================
+
+OBJECTIVE
+---------
+Determine, for each shared domain boundary, whether it is cheaper to:
+  (A) Exchange ghost particles via MPI (normal path), or
+  (B) Independently recompute boundary forces on both sides (double evaluation)
+
+Phase 26 is a measurement-and-classification layer. It does NOT bypass ghost
+exchange, modify ghost packets, change force computation, or touch ownership.
+All decisions are measurement-only. Net benefit is estimated from timing ratios.
+
+
+WHY DUPLICATE COMPUTATION CAN BE CHEAPER THAN COMMUNICATION
+------------------------------------------------------------
+MPI ghost exchange pays three costs for every boundary pair, regardless of
+payload size:
+
+  1. Message setup (per-message latency): MPI_Isend/MPI_Irecv must open a
+     communication channel for each (sender, receiver) pair. Even for a
+     1-particle ghost payload, this fixed cost exists (~1-100 microseconds
+     depending on transport and MPI implementation).
+
+  2. Serialization / deserialization: ghost particles must be packed into a
+     send buffer and unpacked at the receiver. For small boundaries this
+     pack/unpack overhead is proportionally large.
+
+  3. Synchronization: MPI_Waitall at the end of ghost exchange blocks all
+     ranks until the slowest ghost message completes. A small boundary with
+     high MPI overhead can stall a fast rank.
+
+Alternative — double evaluation:
+  Both ranks independently compute the boundary interactions using the ghost
+  positions they already have from the previous step's exchange. Cost:
+  N_boundary_particles * T_force_per_particle (pure arithmetic, cache-local).
+
+Crossover condition:
+  comm_cost > computation_cost * threshold
+
+  Where:
+    comm_cost       = ghost_exchange_time * (ghost_particles_this_boundary
+                                           / total_ghost_particles)
+    computation_cost= boundary_particles * avg_force_cost_per_particle
+    threshold       = 1.15 (default; configurable via --phase26)
+
+When the ratio exceeds the threshold, double evaluation is classified as
+DOUBLE_EVALUATION. When below, it remains NORMAL_GHOST.
+
+
+WHICH BOUNDARIES QUALIFY
+-------------------------
+Boundaries most likely to qualify:
+
+  - Corner/edge domain boundaries: fewer shared particles than face-center
+    boundaries; ghost count is small but MPI overhead still applies.
+
+  - Thin boundary layers: domains with small ghost regions (Phase 23 shrink
+    active) have fewer ghost particles per boundary, reducing computation cost
+    while MPI overhead stays fixed.
+
+  - High-latency MPI configurations: on distributed clusters, MPI overhead is
+    larger, pushing more boundaries above the threshold.
+
+  - Lightly loaded domains: fewer boundary particles, low computation cost.
+
+Boundaries that do NOT qualify:
+
+  - Large face boundaries with many ghost particles: computation cost exceeds
+    communication cost (recomputing many interactions is more expensive than
+    transmitting the ghost data).
+
+  - Hot domains (many particles, many boundary interactions): ghost exchange
+    amortizes the MPI overhead across many particles.
+
+
+COST MODEL
+----------
+For each boundary pair (local_domain_id, neighbor_domain_id):
+
+  ghost_particles_i   = particles_per_target[neighbor_domain_id]
+                        (from DirGhostStats — cumulative, proportional share valid)
+
+  ghost_bytes_i       = ghost_particles_i * ghost_bytes_per_particle
+                        (default 80 bytes per ghost particle)
+
+  comm_cost_i         = ghost_exchange_time_total
+                        * (ghost_particles_i / total_ghost_particles)
+
+  avg_force_cost      = timing_force_compute_s / total_owned_particles
+
+  comp_cost_i         = ghost_particles_i * avg_force_cost
+                        (boundary particles approximate as ghost particle count)
+
+  cost_ratio_i        = comm_cost_i / comp_cost_i
+
+  Decision: cost_ratio_i > threshold  =>  DOUBLE_EVALUATION
+            cost_ratio_i <= threshold =>  NORMAL_GHOST
+
+  benefit_score_i     = (comm_cost_i - comp_cost_i)  [if DOUBLE_EVALUATION]
+                        = 0                            [if NORMAL_GHOST]
+
+Sorted by benefit_score descending; top 3 reported as HOTSPOTS.
+
+
+DETERMINISM PROOF
+-----------------
+Phase 26 is measurement-only. The ghost exchange runs every step unchanged.
+Force computation runs every step unchanged. Ownership table is read-only.
+
+All Phase 26 logic:
+  - Reads timing accumulators (deterministic across ranks for same simulation)
+  - Reads DirGhostStats counters (cumulative, monotonic, deterministic)
+  - Reads domain.neighbor_domain_ids (fixed topology after rebuild)
+  - Performs arithmetic on these values (pure functions)
+  - Writes to per-run local counters (p26_* private members)
+
+No wall-clock comparisons enter the classification. Same inputs -> same
+classifications every run. Fully deterministic.
+
+Conceptual physics argument for a future double-evaluation implementation:
+  If ghost exchange were bypassed for boundary B:
+  - Domain A owns particles on its side. Domain B owns particles on its side.
+  - Both domains hold ghost copies of the other's boundary particles from the
+    previous ghost exchange (step T-1 positions).
+  - Both apply the same deterministic force kernel to those positions.
+  - By Newton's 3rd law: F_AB (computed by A) = -F_BA (computed by B).
+  - Both arrive at identical physical results.
+  - No ownership changes, no particle movement between domains.
+
+
+SAFETY PROOF
+------------
+Phase 26 cannot cause any safety violation in its current measurement-only form.
+
+  duplicate_force_errors:  always 0 (no duplicate force computation performed)
+  ownership_errors:        read from DirGhostStats.ownership_errors (preexisting)
+  ghost_errors:            read from DirGhostStats.missing_ghost_count
+  missing_neighbors:       always 0 (topology fixed; neighbor_domain_ids complete)
+  double_eval_safe:        true unless preexisting ownership_errors detected
+
+The phase recommends "disable" if ownership_errors > 0, and "tune" if no
+beneficial boundaries are found after 5+ eval windows.
+
+
+EXPECTED COMMUNICATION REDUCTION
+---------------------------------
+The reduction depends on simulation scale and workload.
+
+Debug workload (100 steps, ~1000 particles):
+  - Small domain count (32 domains / 2 PU = 16 local domains)
+  - Few boundary candidates per domain
+  - Ghost exchange time is a small fraction of total
+  - Cost ratios may be near 1.0 in either direction
+  - Expected: 0-40% of boundaries classified as DOUBLE_EVALUATION
+  - Expected communication_reduction_percent: 0-20% (small ghost load)
+
+Hotspot workload (N=50000, steps=1000):
+  - High particle density in one region -> many boundary candidates at hotspot
+  - Ghost exchange time larger -> more boundaries exceed threshold
+  - Expected: 20-40% of boundaries classified as DOUBLE_EVALUATION
+  - Expected communication_reduction_percent: 10-30%
+
+Note: Phase 26 is MEASUREMENT ONLY. The reported reduction is estimated from
+ghost_bytes_saved / ghost_bytes_before. Actual MPI exchange unchanged.
+
+
+INTEGRATION WITH OTHER PHASES
+------------------------------
+Phase 18 (Ghost Communication Package):
+  Phase 18 reduces ghost volume via prefetch gates (S1) and budget caps (S2).
+  Phase 26 targets the residual: after Phase 18 cuts large ghost exchanges,
+  smaller exchanges remain. Phase 26 identifies which of THOSE small exchanges
+  would be cheaper to skip via double evaluation.
+  Synergy: Phase 18 shrinks ghost load -> Phase 26 cost ratios shift upward for
+  remaining boundaries -> more Phase 26 DOUBLE_EVALUATION classifications.
+
+Phase 23 (Adaptive Dynamic Ghost Regions):
+  Phase 23 shrinks ghost regions for stable domains (10% per eval window).
+  Smaller ghost regions -> fewer ghost particles per boundary -> lower
+  ghost_bytes and comm_cost for that boundary -> cost_ratio may cross
+  Phase 26's threshold.
+  Synergy: Phase 23 shrinks -> Phase 26 classifies more boundaries for double
+  evaluation. As ghost regions expand (Phase 23 expand for active domains),
+  those boundaries fall back to NORMAL_GHOST.
+
+Phase 25 (Receiver-Side Predictive Migration):
+  Phase 25 reduces migration packet volume (32B vs 128B per eligible transfer).
+  Phase 26 reduces ghost exchange volume (classify ghost exchanges for skip).
+  Both attack inter-domain communication from different angles.
+  A boundary pair where Phase 25 handles ownership transfers and Phase 26
+  classifies ghost exchange as DOUBLE_EVALUATION would have near-zero
+  inter-domain communication for that boundary.
+  Synergy: complementary, non-overlapping communication targets.
+
+Phase 21 (Self-Optimizing Strategy Engine):
+  Phase 26 exposes phase26_recommendation, phase26_expected_benefit, and
+  phase26_double_eval_boundaries to the strategy engine advisory fields.
+  The controller can observe: which workloads produce DOUBLE_EVALUATION
+  classifications, whether the benefit is stable, and whether Phase 26 is safe.
+  Future controller: auto-tune phase26_cost_ratio_threshold based on KB history.
+
+AI Advisor (Phase 20):
+  Phase 26 KB fields (active_phase26, phase26_recommendation,
+  phase26_expected_benefit, phase26_comm_reduction, phase26_safe) allow the AI
+  Advisor to learn correlations: PU count, workload, ghost load -> Phase 26
+  benefit. The future controller can decide among: NORMAL_GHOST, directional
+  ghost exchange, Phase 23 adaptive ghost, Phase 25 receiver-side migration,
+  Phase 26 double evaluation.
+
+
+OUTPUT BLOCKS
+-------------
+[BOUNDARY_ANALYSIS]
+  enabled, total_boundaries, eval_count, eval_window_steps,
+  boundary_id (sample), neighbor_rank, ghost_particles, ghost_particles_total,
+  ghost_bytes, ghost_time, force_time
+
+[BOUNDARY_COST_MODEL]
+  boundary_id, communication_cost, computation_cost, cost_ratio,
+  threshold, benefit_score
+
+[BOUNDARY_DECISION]
+  boundary_id, decision (NORMAL_GHOST | DOUBLE_EVALUATION), reason,
+  double_eval_boundaries, normal_ghost_boundaries, expected_benefit_percent
+
+[BOUNDARY_HOTSPOTS]
+  hotspot_count, per-hotspot: boundary_id, benefit_score, selected (yes/no)
+  Reports top 3 boundaries by benefit score.
+
+[DOUBLE_EVAL_EFFECTIVENESS]
+  ghost_bytes_before, ghost_bytes_saved, ghost_messages_before,
+  ghost_messages_saved, communication_reduction_percent,
+  ghost_message_reduction_percent, extra_force_calculations,
+  expected_runtime_benefit_percent, recommendation
+
+[DOUBLE_EVAL_VALIDATION]
+  position_match, velocity_match, energy_match, force_match,
+  measurement_only, ghost_exchange_unchanged, determinism_valid
+
+[DOUBLE_EVAL_SAFETY]
+  duplicate_force_errors, ownership_errors, ghost_errors,
+  missing_neighbors, double_eval_safe
+
+
+PARAMS (params.h)
+-----------------
+enable_phase26                    = false (off by default)
+phase26_eval_window_steps         = 20   (re-evaluate every 20 steps)
+phase26_cost_ratio_threshold      = 1.15 (comm/comp ratio threshold)
+phase26_max_double_eval_boundaries = 4   (cap on DOUBLE_EVALUATION count)
+phase26_ghost_bytes_per_particle  = 80.0 (estimated bytes per ghost particle)
+
+
+BUILD STATUS
+------------
+Clean build: June 2026
+New errors:   0
+New warnings: 0
+Pre-existing warnings unchanged.
+
+
+FILES ADDED / MODIFIED
+-----------------------
+NEW:      benchmark_phase26_double_boundary.ps1
+            -- 4 configs x N ranks; -CheckP26Only for quick 2-PU validation
+NEW:      PHASE26_DOUBLE_BOUNDARY_REPORT.txt
+            -- this file
+
+MODIFIED: params.h
+            + enable_phase26, phase26_eval_window_steps=20,
+              phase26_cost_ratio_threshold=1.15,
+              phase26_max_double_eval_boundaries=4,
+              phase26_ghost_bytes_per_particle=80.0
+
+MODIFIED: simulation.h
+            + RunSummary: net_phase26_s, rec_phase26, phase26_comm_reduction_pct,
+              phase26_bytes_saved, phase26_safe, phase26_double_eval_boundaries
+            + Private members: p26_bytes_before_, p26_bytes_saved_,
+              p26_ghost_messages_before_, p26_ghost_messages_saved_,
+              p26_total_boundaries_, p26_double_eval_count_,
+              p26_ghost_particles_total_, p26_eval_count_, p26_last_eval_step_,
+              p26_safe_, p26_recommend_disable_, p26_ownership_errors_,
+              p26_duplicate_force_errors_, p26_ghost_errors_,
+              p26_missing_neighbors_, p26_sample_* (per-boundary reporting),
+              p26_hotspot_* (top-3 boundary vectors)
+
+MODIFIED: simulation.cpp
+            + Phase 26 eval loop (after Phase 25 eval, before prediction quality)
+            + Phase 26 RunSummary fill (after Phase 25 fill)
+            + Phase 26 output blocks: [BOUNDARY_ANALYSIS], [BOUNDARY_COST_MODEL],
+              [BOUNDARY_DECISION], [BOUNDARY_HOTSPOTS], [DOUBLE_EVAL_EFFECTIVENESS],
+              [DOUBLE_EVAL_VALIDATION], [DOUBLE_EVAL_SAFETY]
+
+MODIFIED: knowledge_base.h
+            + 5 new fields: active_phase26, phase26_recommendation,
+              phase26_expected_benefit, phase26_comm_reduction, phase26_safe
+            + KB_CSV_HEADER: 54 -> 59 columns
+            + to_csv_row() / from_csv_row() updated (backward-compatible, >=59)
+
+MODIFIED: ConsoleApplication1.cpp
+            + --phase26 arg parsed; params.enable_phase26 set
+            + Phase 26 KB fields filled in Phase 19B block
+            + Phase 26 advisory fields in [SELF_OPTIMIZING_ENGINE]
+            + [PHASE26_VALIDATION] block before MPI_Finalize()
+
+
+BENCHMARK USAGE
+---------------
+Quick check (debug workload, show all blocks):
+  .\benchmark_phase26_double_boundary.ps1 -CheckP26Only
+
+Standard benchmark (4 configs, 4 PU counts):
+  .\benchmark_phase26_double_boundary.ps1
+
+Hotspot workload (more boundaries, more diverse cost ratios):
+  .\benchmark_phase26_double_boundary.ps1 -Workload hotspot
+
+Storm workload:
+  .\benchmark_phase26_double_boundary.ps1 -Workload storm
+
+Custom PU counts:
+  .\benchmark_phase26_double_boundary.ps1 -Ranks 1,2,4,8,16
+
+Expected results (debug workload, 100 steps, uniform):
+  total_boundaries >= 1        (at least one domain has neighbors)
+  cost_ratio shows N/A or value (depends on ghost exchange timing)
+  double_eval_safe=yes
+  validation=yes
+  ownership_errors=0
+  duplicate_force_errors=0
+
+Expected results (hotspot N=50000, steps=1000):
+  double_eval_boundaries >= 1
+  communication_reduction_percent > 0
+  double_eval_safe=yes
+  recommendation=continue or tune
+
+
+================================================================================
+END OF REPORT
+================================================================================

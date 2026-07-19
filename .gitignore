@@ -1,0 +1,54 @@
+﻿# Visual Studio temporary settings
+.vs/
+**/.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+ipch/
+
+# Compiler intermediate files
+*.obj
+*.o
+*.pch
+*.idb
+*.ilk
+*.pdb
+*.exp
+*.lib
+*.tlog
+*.lastbuildstate
+*.recipe
+
+# Debug builds
+**/Debug/
+**/x64/Debug/
+
+# Generated rank output folders
+output_rank*/
+**/output_rank*/
+
+# Temporary simulation files
+checkpoint_final.json
+checkpoint_*.json
+*.tmp
+*.temp
+core.*
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# Windows files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Generated simulation data
+ConsoleApplication1/x64/Release/output/
+ConsoleApplication1/x64/Release/frame_*.json
+ConsoleApplication1/x64/Release/checkpoint.json
+ConsoleApplication1/x64/Release/cell_anomaly.dat

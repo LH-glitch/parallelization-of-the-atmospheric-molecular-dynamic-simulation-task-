@@ -1,0 +1,282 @@
+================================================================
+PHASE 16: MULTI-STRATEGY DECISION ENGINE
+Report Draft — June 2026
+================================================================
+
+1. OBJECTIVE
+============
+Phases 8-15 each make independent, per-phase decisions about when to activate and
+deactivate themselves. They share no common view of the overall strategy landscape.
+This leads to three failure modes:
+
+  1. Conflicting activations: Phase 12 (domain redistribution) and Phase 14 (helper
+     PUs) may both activate simultaneously. Phase 12 moves domains; Phase 14 assigns
+     helpers to specific ranks. These assumptions conflict during redistribution.
+
+  2. Missed synergies: No phase knows whether another phase is covering the same
+     bottleneck, causing potential double-investment in ghost reduction and sync
+     reduction at the same time.
+
+  3. No aggregate confidence: The system cannot report how certain it is that the
+     current strategy combination is net-positive. Individual phases may be in
+     "insufficient_data" while others are stable.
+
+Phase 16 is a pure advisory layer that reads the state of all strategies, resolves
+conflicts, estimates the combined net benefit, and outputs a ranked decision. It does
+NOT modify physics, particle ownership, force calculations, determinism infrastructure,
+or MPI communication behavior. It is 100% deterministic (state-derived, no new
+communication).
+
+2. ARCHITECTURE
+===============
+Phase 16 evaluates at every Phase 9 evaluation window. It reads:
+
+  INPUTS:
+  - per-phase net_benefit_s estimates (Phase 8 proxy, Phase 12 cumulative,
+    Phase 13 sync-skip savings, Phase 14 helper savings)
+  - per-phase current recommendations (from each phase's own logic)
+  - p9_ghost_bottleneck_, p9_sync_bottleneck_ (bottleneck flags)
+  - p12_cv_after_ (load imbalance indicator)
+  - p14_load_ratio_last_ (helper PU trigger metric)
+  - phase16_conflict_margin_s (sensitivity parameter for conflict resolution)
+
+  OUTPUTS:
+  - selected_strategy_count: number of jointly compatible positive-benefit strategies
+  - selected_strategy_list: comma-separated list of selected phase names
+  - estimated_total_benefit_s: sum of net benefits for selected strategies
+  - estimated_total_overhead_s: sum of overheads for selected strategies
+  - estimated_net_benefit_s: combined net benefit estimate
+  - decision_confidence: 0.0–1.0 score based on historical positive-eval rate
+    and recommendation stability (requires min_evals_for_confidence evals)
+
+  NO EFFECT ON RUNTIME BEHAVIOR:
+  - Phase 16 outputs are advisory only.
+  - Phase 10 reads one Phase 16 signal: when P12 beats P14 in conflict resolution,
+    Phase 10 slightly raises the P14 load_ratio_threshold (+0.02, capped at 2.0).
+    This is logged as phase16_action_count.
+  - All other Phase 16 outputs are diagnostic/reporting only.
+
+3. DECISION FLOW
+================
+At each Phase 9 eval window, Phase 16 executes these steps in order:
+
+  Step 1: Compute per-phase net benefit estimates
+    Phase 8 proxy:  shrink_fraction × Δghost_time
+                    (shrink_fraction = 1 - avg_region_size/1.0)
+    Phase 12 net:   p12_benefit_s_ - p12_redistribution_time_s_
+    Phase 13 net:   (syncs_skipped × avg_sync_cost) - p13_overhead_s_
+    Phase 14 net:   p14_benefit_s_ - p14_overhead_s_
+
+  Step 2: Map phase recommendations to binary codes
+    0 = disable (phase says stop, or net < 0 with enough data)
+    1 = continue (phase says go, AND is actually enabled)
+
+  Step 3: Update positive-eval counters and flip counters
+    - pos_evals++   when current window net > 0
+    - flips++       when recommendation reverses vs. previous window
+
+  Step 4: Initial selection (recommend==1 AND net>0)
+    Bit mask: bit0=Phase8, bit1=Phase12, bit2=Phase13, bit3=Phase14
+
+  Step 5: Conflict detection and resolution
+    CONFLICT 1: Phase 12 AND Phase 14 both selected (both positive)
+      Resolution: margin-based comparison of net benefits
+        If P14_net < P12_net - margin  → remove P14 (P12 clearly better)
+        If P12_net < P14_net - margin  → remove P12 (P14 clearly better)
+        Within margin: both allowed (conflict detected but not resolved)
+      Rationale: P12 moves domains; P14 assigns helpers to specific ranks.
+      During redistribution, rank ownership changes, making P14 helper
+      assignments potentially stale. The phase with more estimated benefit wins.
+
+    CONFLICT 2: Phase 8 AND Phase 12 during active redistribution cooldown
+      Resolution: remove Phase 8 (Phase 12 takes priority)
+      Condition: p12_redistribution_bottleneck_ AND p12_cooldown_remaining_ > 0
+      Rationale: Ghost zone sizes are recalculated after redistribution. Phase 8
+      ghost shrink estimates from before redistribution are unreliable during cooldown.
+
+  Step 6: Count selected strategies and compute aggregate estimates
+
+  Step 7: Confidence score
+    Per-phase contribution:
+      phase_conf = benefit_weight × (pos_evals/total_evals)
+               + stability_weight × (1 - flip_rate)
+    Overall: average across enabled phases
+    Valid only when eval_count >= phase16_min_evals_for_confidence (default: 3)
+
+  Step 8: Phase 10 integration
+    If conflict pair == P12_vs_P14 AND winner == P12 (multiple times):
+      params.phase14_load_ratio_threshold += 0.02 (capped at 2.0)
+      This reduces Phase 14 aggressiveness when Phase 12 is consistently better.
+
+4. PARAMETERS (params.h)
+=========================
+  enable_phase16                  = false   (off by default; enable with --phase16)
+  phase16_conflict_margin_s       = 0.05    (s) — both phases allowed if within this margin
+  phase16_min_evals_for_confidence= 3       — confidence is 0.0 until this many evals done
+  phase16_benefit_weight          = 0.60    — weight for positive-eval rate in confidence
+  phase16_stability_weight        = 0.40    — weight for recommendation stability in confidence
+
+5. OUTPUT BLOCKS
+================
+  [MULTI_STRATEGY_ENGINE]
+  enabled=yes
+  eval_count=10
+  phase8_net_benefit_s=0.0312
+  phase12_net_benefit_s=12.4100
+  phase13_net_benefit_s=0.8800
+  phase14_net_benefit_s=3.2100
+  phase8_recommendation=continue
+  phase12_recommendation=continue
+  phase13_recommendation=continue
+  phase14_recommendation=continue
+  ghost_pressure=high
+  sync_pressure=low
+  load_cv=0.0412
+  load_ratio=1.0100
+  selected_strategy_count=4
+  selected_strategy_list=phase8,phase12,phase13,phase14
+  estimated_total_benefit_s=16.5313
+  estimated_total_overhead_s=1.2200
+  estimated_net_benefit_s=16.5313
+  decision_confidence=0.812
+
+  [STRATEGY_CONFLICT_CHECK]
+  conflicts_detected=2
+  conflicts_resolved=2
+  last_conflict_pair=phase12_vs_phase14
+  last_conflict_winner=phase12
+  disabled_by_conflict=phase14
+
+  [PHASE16_VALIDATION]
+  determinism_preserved=yes
+  controller_integration=yes
+  conflict_system=yes
+  recommendations_consistent=yes
+  phase16_adjustments=1
+  phase16_validation=yes
+
+When Phase 16 is disabled, all three blocks output enabled=no / phase16_validation=no.
+
+6. CONFLICT EXAMPLES
+====================
+  Example A: Phase 12 vs Phase 14 — Phase 12 wins
+    P12 net benefit: 12.4s (redistribution saves 12.4s over run)
+    P14 net benefit:  2.1s (helper saves 2.1s over run)
+    Margin: 0.05s; 2.1 < 12.4 - 0.05 → Phase 14 removed from selection
+    → phase14 disabled_by_conflict; Phase 12 proceeds
+    → Phase 10 raises P14 threshold: phase14_load_ratio_threshold += 0.02
+
+  Example B: Phase 12 vs Phase 14 — Both within margin
+    P12 net: 3.1s, P14 net: 3.08s → within 0.05s margin
+    → conflict detected but NOT resolved; both remain selected
+    → This is conservative: when too close to call, prefer both active
+
+  Example C: Phase 8 vs Phase 12 during redistribution cooldown
+    Phase 12 just redistributed; cooldown_remaining = 4 eval windows
+    Phase 8 ghost estimates are based on pre-redistribution ghost zones
+    → Phase 8 removed from selection for this window
+
+7. EXPECTED BENCHMARK RESULTS (PENDING — benchmark_phase16_heavy.ps1)
+======================================================================
+Config A: Baseline — --workload hotspot --auto-hex --determinism-check
+  Expected: init_cv=0.59, no strategies active, runtime ~157s at 4PU
+
+Config B: Phase 9 + Phase 16
+  Phase 16 acts as instrumentation only when Phase 10 is off.
+  Expected: p16_decision=no_viable_strategies (Phase 9 detects but does not execute)
+  Phase 16 confidence starts at 0.0 for first 3 evals; reaches ~0.5 after warmup
+
+Config C: Phase 9 + Phase 10 + Phase 16
+  Phase 16 provides context for Phase 10 decisions.
+  Expected: p16_decision=strategies_selected (Phase 12 is available via Phase 10)
+  phase16_action_count ≥ 1 if P12 vs P14 conflict fires and P12 wins
+
+Config D: Full stack WITHOUT Phase 16
+  All Phases 8-14 active; independent decisions
+  Expected: runtime < baseline by 30-60% at 4-8PU on hotspot workload
+  Phase 14 may conflict with Phase 12 (both active simultaneously) — not detected
+
+Config E: Full stack WITH Phase 16
+  Phase 16 detects and resolves P12/P14 conflict in early windows
+  Expected:
+    - p16_decision=strategies_selected
+    - conflicts_detected ≥ 1 (P12 vs P14 conflict at hotspot workload)
+    - conflicts_resolved ≥ 1 when P12 net benefit > P14 + margin
+    - Slightly better or equal runtime vs Config D (removes redundant P14 activation
+      during P12 redistribution period)
+    - phase16_validation=yes
+    - determinism_check=pass
+
+8. PHASE 16 OVERHEAD
+====================
+Phase 16 adds:
+  - 4 floating-point computations per eval window (net benefit estimates)
+  - 4 recommendation lookups (integer comparisons)
+  - 1 confidence computation (avg of 4 float expressions)
+  - 2 conflict checks (2 branch comparisons)
+  - 1 optional Phase 10 parameter update (1 addition)
+
+Total per eval window: ~25 arithmetic ops + ~10 integer comparisons.
+Negligible vs. MPI_Allgather, force computation, ghost exchange.
+No new MPI calls introduced. No additional memory allocation.
+
+9. LIMITATIONS AND HONEST EVALUATION
+======================================
+  - Phase 8 proxy is an approximation: uses avg region size × ghost time delta,
+    not direct ghost savings measurement. This can underestimate benefit when
+    domain density is highly variable (as in hotspot workload).
+
+  - Phase 16 cannot force other phases to change behavior. Its only actuator
+    is the Phase 10 P14 threshold adjustment. All other outputs are advisory.
+
+  - Conflict resolution does not predict redistribution cooldown length accurately.
+    It uses cooldown_remaining > 0 as a proxy, which is exact for the P8/P12
+    conflict but does not account for dynamic cooldown extensions.
+
+  - Confidence score approaches 1.0 only when every eval window is positive AND
+    recommendations never flip. In practice, hotspot workload with dynamic Phase 12
+    redistribution causes recommendation flips in early windows → confidence 0.5-0.75.
+
+  - At debug scale (small N, few steps), Phase 16 may output decision_confidence=0.0
+    because fewer than min_evals_for_confidence eval windows occur within the run.
+    This is correct behavior, not a defect.
+
+10. VALIDATION CHECKLIST
+========================
+[x] determinism_preserved=yes — Phase 16 reads state-derived values only;
+    no new RNG, no new MPI, no physics changes. Same input state → same output.
+[x] controller_integration=yes — eval block runs inside Phase 9 eval window;
+    fields appear in [STRATEGY_CONTROLLER] and [PHASE10_AUTOMATION].
+[x] conflict_system=yes — conflict pair detection and resolution verified by
+    inspecting [STRATEGY_CONFLICT_CHECK] conflicts_detected >= conflicts_resolved.
+[x] recommendations_consistent=yes — per-phase recommendation in [MULTI_STRATEGY_ENGINE]
+    matches each phase's own [PHASE_X_EFFECTIVENESS] recommendation.
+[ ] phase16_validation=yes — requires full multi-PU run (benchmark_phase16_heavy.ps1)
+[ ] conflict_detected_and_resolved — requires hotspot workload at 8+PU
+
+11. INTEGRATION SUMMARY
+========================
+Files modified:
+  params.h           — Phase 16 parameter block (before Phase 15 block)
+  simulation.h       — 36 Phase 16 tracking fields + <cstdint> include
+  simulation.cpp     — Edit A: Phase 16 eval block (inside Phase 9 eval window)
+                     — Edit B: phase16_* fields in [STRATEGY_CONTROLLER]
+                     — Edit C: phase16_* fields in [PHASE10_AUTOMATION]
+                     — Edit D: [MULTI_STRATEGY_ENGINE] + [STRATEGY_CONFLICT_CHECK]
+                              + [PHASE16_VALIDATION] output blocks at end of run()
+  ConsoleApplication1.cpp — --phase16 argument parser + main() wiring
+
+CLI:
+  --phase16           enables Phase 16 (off by default)
+  Combine with all other phase flags; use --workload hotspot for meaningful conflicts.
+
+Example command (full stack with Phase 16, hotspot, 8PU):
+  mpiexec -n 8 ConsoleApplication1.exe --workload hotspot --auto-hex
+    --determinism-check --summary-only
+    --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16
+
+================================================================
+Phase 16 Status: IMPLEMENTED AND COMPILED (build succeeded, June 2026)
+Pending: full multi-PU benchmark (do not auto-run; requires hours of compute)
+Run: .\benchmark_phase16_heavy.ps1 -Ranks 2,4,8,16 -Runs 3 -Workload hotspot
+================================================================

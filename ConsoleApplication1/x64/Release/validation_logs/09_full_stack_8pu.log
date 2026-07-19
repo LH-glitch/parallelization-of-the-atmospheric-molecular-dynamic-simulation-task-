@@ -1,0 +1,1703 @@
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+[Rank 7] started out of 8
+[Rank 5] started out of 8
+[Rank 7] after MPI_Init
+[Rank 3] started out of 8
+[Rank 5] after MPI_Init
+[Rank 7] world_size=8
+[Rank 3] after MPI_Init
+[Rank 2] started out of 8
+[Rank 4] started out of 8
+[Rank 5] world_size=8
+[Rank 7] entering initialization barrier
+[Rank 3] world_size=8
+[Rank 6] started out of 8
+[Rank 2] after MPI_Init
+[Rank 1] started out of 8
+[Rank 0] started out of 8
+[Rank 4] after MPI_Init
+[Rank 5] entering initialization barrier
+[Rank 3] entering initialization barrier
+[Rank 6] after MPI_Init
+[Rank 2] world_size=8
+[Rank 1] after MPI_Init
+[Rank 0] after MPI_Init
+[Rank 4] world_size=8
+[Rank 6] world_size=8
+[Rank 2] entering initialization barrier
+[Rank 1] world_size=8
+[Rank 0] world_size=8
+[Rank 4] entering initialization barrier
+[Rank 6] entering initialization barrier
+[Rank 1] entering initialization barrier
+[Rank 0] entering initialization barrier
+[Rank 3] passed initialization barrier
+[Rank 7] passed initialization barrier
+[Rank 1] passed initialization barrier
+[Rank 5] passed initialization barrier
+[Rank 0] passed initialization barrier
+[Rank 4] passed initialization barrier
+[Rank 2] passed initialization barrier
+[Rank 6] passed initialization barrier
+OMP_NUM_THREADS_env=unset
+omp_get_max_threads=16
+[DEBUG] domain_mode=0 auto_tune_hex=0
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 0 MB
+======================================
+
+[HEX_VERIFY]
+
+====== BENCHMARK CONFIGURATION ======
+Selected workload: DEBUG
+  N = 1000
+  steps = 100
+
+Selected domain mode: SMALL
+  LAT = 4, LON = 4, VERT = 2
+  total domains = 32
+Domain shape = HEXAGONAL_COLUMNS
+HEX_Q = 4, HEX_R = 4, VERTICAL_LAYERS = 2
+total domains = 32
+======================================
+
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 0 MB
+======================================
+
+[HEX_VERIFY]
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 0 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+total_domains=16
+total_domains=16
+hex_q=4
+hex_q=4
+hex_q=4
+hex_r=4
+hex_r=4
+hex_r=4
+vertical_layers=1
+vertical_layers=1
+vertical_layers=1
+covered_cells=128
+covered_cells=128
+covered_cells=128
+uncovered_cells=0
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 0 MB
+======================================
+
+[HEX_VERIFY]
+uncovered_cells=0
+uncovered_cells=0
+duplicate_cells=0
+total_domains=16
+duplicate_cells=0
+duplicate_cells=0
+coverage_percent=100.00
+hex_q=4
+coverage_percent=100.00
+coverage_percent=100.00
+neighbor_errors=0
+hex_r=4
+neighbor_errors=0
+neighbor_errors=0
+domains_with_no_sample_hits=0
+vertical_layers=1
+domains_with_no_sample_hits=0
+domains_with_no_sample_hits=0
+valid=yes
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 0 MB
+======================================
+
+[HEX_VERIFY]
+covered_cells=128
+valid=yes
+valid=yes
+total_domains=16
+uncovered_cells=0
+hex_q=4
+duplicate_cells=0
+hex_r=4
+coverage_percent=100.00
+vertical_layers=1
+neighbor_errors=0
+covered_cells=128
+domains_with_no_sample_hits=0
+uncovered_cells=0
+valid=yes
+duplicate_cells=0
+coverage_percent=100.00
+neighbor_errors=0
+domains_with_no_sample_hits=0
+valid=yes
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 0 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+hex_q=4
+hex_r=4
+vertical_layers=1
+covered_cells=128
+uncovered_cells=0
+duplicate_cells=0
+coverage_percent=100.00
+neighbor_errors=0
+domains_with_no_sample_hits=0
+valid=yes
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 0 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+hex_q=4
+hex_r=4
+vertical_layers=1
+covered_cells=128
+uncovered_cells=0
+duplicate_cells=0
+coverage_percent=100.00
+neighbor_errors=0
+domains_with_no_sample_hits=0
+valid=yes
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 0 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+hex_q=4
+hex_r=4
+vertical_layers=1
+covered_cells=128
+uncovered_cells=0
+duplicate_cells=0
+coverage_percent=100.00
+neighbor_errors=0
+domains_with_no_sample_hits=0
+valid=yes
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=1000 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=8000.000
+[LB] total_predicted_load=8800.000
+[LB] predicted_rank_load min=1047.200 max=1232.000 avg=1100.000
+[LB] predicted_movers=0
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=992
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=968
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=1000
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=984
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=1032
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=1120
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=952
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=952
+[FALLBACK_PARTICLE_MAP_REBUILT] local_particles=124 assign_ok=yes
+[FALLBACK_VALIDATION_FINAL] local_ownership_ok=yes no_snapshot=yes buffers_empty=yes
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 3] handles domains 6 -> 8
+[Rank 3] world_size=8
+Rank 3 owns domains: 6 7
+Rank 3 local owned particles: 123
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 123 particles -> output/particles/
+[Rank 3] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 1] handles domains 2 -> 4
+[Rank 1] world_size=8
+Rank 1 owns domains: 2 3
+Rank 1 local owned particles: 121
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 121 particles -> output/particles/
+[Rank 1] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 2] handles domains 4 -> 6
+[Rank 2] world_size=8
+Rank 2 owns domains: 4 5
+Rank 2 local owned particles: 125
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 125 particles -> output/particles/
+[Rank 2] entering pre-loop barrier
+[Rank 0] handles domains 0 -> 2
+[Rank 0] world_size=8
+Rank 0 owns domains: 0 1
+Rank 0 local owned particles: 124
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 124 particles -> output/particles/
+[Rank 0] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 6] handles domains 12 -> 14
+[Rank 6] world_size=8
+Rank 6 owns domains: 12 13
+Rank 6 local owned particles: 119
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 119 particles -> output/particles/
+[Rank 6] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 4] handles domains 8 -> 10
+[Rank 4] world_size=8
+Rank 4 owns domains: 8 9
+Rank 4 local owned particles: 129
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 129 particles -> output/particles/
+[Rank 4] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 5] handles domains 10 -> 12
+[Rank 5] world_size=8
+Rank 5 owns domains: 10 11
+Rank 5 local owned particles: 140
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 140 particles -> output/particles/
+[Rank 5] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 7] handles domains 14 -> 16
+[Rank 7] world_size=8
+Rank 7 owns domains: 14 15
+Rank 7 local owned particles: 119
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 119 particles -> output/particles/
+[Rank 7] entering pre-loop barrier
+[Rank 5] entering simulation loop
+[Rank 0] entering simulation loop
+[Rank 1] entering simulation loop
+[Rank 2] entering simulation loop
+[Rank 3] entering simulation loop
+[Rank 6] entering simulation loop
+[Rank 4] entering simulation loop
+[Rank 7] entering simulation loop
+[Rank 5] Simulation start
+[Rank 0] Simulation start
+[Rank 1] Simulation start
+[Rank 2] Simulation start
+[Rank 3] Simulation start
+[Rank 6] Simulation start
+[Rank 4] Simulation start
+[Rank 7] Simulation start
+[VERIFY_START] actual_N=1000
+[VERIFY_START] actual_steps=100
+[VERIFY_START] actual_total_particles_initialized=1000
+[VERIFY_START] actual_total_domains=16
+[VERIFY_START] actual_workload_enum=DEBUG
+[DIR_GHOST_CONFIG]
+filtering_enabled=no
+prediction_horizon_steps=3
+full_sync_interval_steps=10
+Checkpoint saved: checkpoint_rank6.json (step=50, time=0.5)
+Checkpoint saved: checkpoint_rank4.json (step=50, time=0.5)
+Checkpoint saved: checkpoint_rank7.json (step=50, time=0.5)
+Checkpoint saved: checkpoint_rank0.json (step=50, time=0.5)
+Checkpoint saved: checkpoint_rank3.json (step=50, time=0.5)
+Checkpoint saved: checkpoint_rank2.json (step=50, time=0.5)
+Checkpoint saved: checkpoint_rank1.json (step=50, time=0.5)
+Checkpoint saved: checkpoint_rank5.json (step=50, time=0.5)
+Checkpoint saved: checkpoint_rank2.json (step=100, time=1)
+Checkpoint saved: checkpoint_rank0.json (step=100, time=1)
+Checkpoint saved: checkpoint_final.json (step=101, time=1)
+[Rank 2] Simulation end
+[Rank 2] Runtime summary: steps=100 elapsed_s=8.81859
+Checkpoint saved: checkpoint_rank4.json (step=100, time=1)
+Checkpoint saved: checkpoint_final.json (step=101, time=1)
+[Rank 0] Simulation end
+[Rank 0] Runtime summary: steps=100 elapsed_s=8.82189
+Checkpoint saved: checkpoint_final.json (step=101, time=1)
+[Rank 4] Simulation end
+[Rank 4] Runtime summary: steps=100 elapsed_s=8.82487
+Checkpoint saved: checkpoint_rank1.json (step=100, time=1)
+Checkpoint saved: checkpoint_final.json (step=101, time=1)
+[Rank 1] Simulation end
+[Rank 1] Runtime summary: steps=100 elapsed_s=8.83276
+Checkpoint saved: checkpoint_rank5.json (step=100, time=1)
+Checkpoint saved: checkpoint_final.json (step=101, time=1)
+[Rank 5] Simulation end
+[Rank 5] Runtime summary: steps=100 elapsed_s=8.84239
+Checkpoint saved: checkpoint_rank6.json (step=100, time=1)
+Checkpoint saved: checkpoint_final.json (step=101, time=1)
+[Rank 6] Simulation end
+[Rank 6] Runtime summary: steps=100 elapsed_s=8.8581
+Checkpoint saved: checkpoint_rank3.json (step=100, time=1)
+Checkpoint saved: checkpoint_final.json (step=101, time=1)
+[Rank 3] Simulation end
+[Rank 3] Runtime summary: steps=100 elapsed_s=8.86313
+Checkpoint saved: checkpoint_rank7.json (step=100, time=1)
+Checkpoint saved: checkpoint_final.json (step=101, time=1)
+[Rank 7] Simulation end
+[Rank 7] Runtime summary: steps=100 elapsed_s=8.87219
+[Rank 0] particles_owned=124
+[Rank 0] domains_owned=2
+[Rank 0] migration_time=1.346840
+[Rank 0] ghost_exchange_time=4.266203
+[Rank 0] force_time=0.134358
+[Rank 0] sync_time=0.503112
+[Rank 0] total_runtime=8.821892
+[Rank 0] spec_predicted_force_used_count=0
+[Rank 0] spec_force_recompute_count=0
+[Rank 0] spec_average_prediction_error=0.000000
+[Rank 0] spec_saved_wait_time_estimate_s=0.000000
+[VERIFY_END] total_integrated_particle_updates=100000
+[VERIFY_END] total_steps_completed=100
+[MPI] migration_time min=1.09625 max=1.4733 avg=1.2855
+[MPI] ghost_exchange_time min=4.1244 max=4.32811 avg=4.22333
+[MPI] force_time min=0.105138 max=0.16615 avg=0.131604
+[MPI] sync_time min=0.310355 max=0.560715 avg=0.426489
+[MPI] total_step_time min=8.49099 max=8.59954 avg=8.54949
+[MPI] total_runtime min=8.81859 max=8.87219 avg=8.84174
+[MPI] particles_owned min=119 max=140 avg=125
+[MPI] domains_owned min=2 max=2 avg=2
+[SPEC] predicted_force_used_count=0
+[SPEC] force_recompute_count=0
+[SPEC] acceptance_rate=0%
+[SPEC] saved_wait_time_estimate_s=0
+[HYSTERESIS]
+avoided_migrations=671
+confirmed_migrations=0
+ghost_zone_holds=671
+migration_reduction_percent=100.00%
+[HYSTERESIS_LOCALITY_FIX]
+held_particles_integrated=671
+skipped_nonlocal_particles=0
+warnings_suppressed=671
+integration_ok=yes
+
+[OWNERSHIP_LOCALITY_VALIDATION]
+local_particles=124
+ghost_particles=136
+nonlocal_particles_skipped=0
+nonlocal_particles_integrated=0
+ownership_mismatch_count=0
+p12_rebalance_migrated=0
+validation=yes
+[DIR_GHOST_STATS]
+total_neighbor_checks=6666
+total_neighbors_sent=2756
+total_neighbors_skipped=3910
+total_particles_sent=83505
+total_particles_skipped=145485
+directional_send_ratio=41.34%
+neighbor_id=0 packets_sent=22 particles_sent=932
+neighbor_id=1 packets_sent=78 particles_sent=1492
+neighbor_id=2 packets_sent=89 particles_sent=3919
+neighbor_id=4 packets_sent=111 particles_sent=2039
+neighbor_id=5 packets_sent=20 particles_sent=934
+[DIR_GHOST_METRIC_AUDIT]
+predicted_unit=per-(particle,neighbor)-pair_decisions
+actual_unit=per-(particle,neighbor)-pair_decisions
+p2_total_pairs_checked=239489
+predicted_coverage_percent=75.55%
+actual_coverage_percent=75.55%
+comparison_valid=yes
+[DIR_GHOST_VALIDATE]
+predicted_neighbors=180939
+actual_neighbors=180939
+correct_predictions=180939
+false_positive_neighbors=0
+false_negative_neighbors=0
+prediction_accuracy_percent=100.00%
+prediction_recall_percent=100.00%
+prediction_precision_percent=100.00%
+safe_for_filtering=yes
+[DIR_GHOST_FILTER]
+filter_enabled=no
+baseline_particle_neighbor_sends=94004
+filtered_particle_neighbor_sends=83505
+skipped_by_filter=10499
+filter_reduction_percent=11.17%
+full_sync_steps=0
+safety_forced_sends=4052
+[DIR_GHOST_FILTER_VALIDATE]
+force_mismatch_count=0
+missing_ghost_count=0
+ownership_errors=0
+integration_ok=yes
+filter_safe=yes
+[PHASE4_FILTER]
+alignment_threshold=0.00
+boundary_safety_margin=0.30
+p4_total_pairs=239489
+p4_predicted_neighbors=198561
+p4_actual_neighbors=180939
+p4_correct_predictions=180939
+p4_false_positive_neighbors=17622
+p4_false_negative_neighbors=0
+skipped_by_filter=40928
+filter_reduction_percent=17.09%
+prediction_recall_percent=100.00%
+determinism_valid=not_checked
+safe_for_filtering=yes
+[PHASE4_TUNING]
+boundary_override_kept=198561
+future_position_override_kept=0
+alignment_skipped=12925
+alignment_only_kept=0
+[PHASE4_FALSE_NEGATIVE_BREAKDOWN]
+total_false_negatives=0
+boundary_margin=0 (0.0%)
+future_position=0 (0.0%)
+directional_exchange=0 (0.0%)
+other=0 (0.0%)
+[HIER_SYNC]
+enable_hier_sync=no
+group_size=4
+num_groups=2
+flat_call_count=33
+hier_call_count=0
+local_sync_time_s=0.000000
+leader_sync_time_s=0.000000
+bcast_sync_time_s=0.000000
+hier_sync_time_s=0.000000
+flat_sync_time_s=0.394853
+sync_reduction_percent=100.00%
+hier_sync_validation=yes
+[PHASE6A_SYNC_ANALYSIS]
+total_sync_calls=11
+first_sync_excluded=1
+eligible_for_skip=10
+potentially_skippable=0
+change_threshold_pct=1.00%
+potential_skip_percent=0.00%
+analysis_mode=yes
+[PHASE6B_ADAPTIVE_SYNC]
+enabled=no
+[RECEIVER_SIDE_MIGRATION]
+enabled=no
+[PHASE7_ANALYSIS]
+total_migration_attempts=0
+confirm_migrations=0
+full_migrations=0
+confirm_ratio=0.0000
+bytes_saved=0
+bytes_sent=0
+potential_bytes_saved=0
+phase7_analysis_valid=yes
+[ADAPTIVE_GHOST_REGION]
+enabled=no
+[STRATEGY_CONTROLLER]
+enabled=no
+[PHASE10_AUTOMATION]
+enabled=yes
+evaluation_windows=0
+automatic_adjustments=0
+phase6b_adjustments=0
+phase8_adjustments=0
+phase7_priority=n_a
+current_sync_interval=10
+current_ghost_aggressiveness=0.0000
+restorations_to_default=0
+controller_actions_applied=0
+phase11_adjustments=0
+phase11_action_count=0
+phase12_adjustments=0
+phase12_action_count=0
+phase13_adjustments=0
+phase13_action_count=0
+phase14_adjustments=0
+phase14_action_count=0
+phase16_adjustments=0
+phase16_action_count=0
+phase17_adjustments=0
+phase17_action_count=0
+phase18_adjustments=0
+phase18_action_count=0
+automation_validation=yes
+[HEX_ADAPTATION]
+enabled=no
+[HEX_REDISTRIBUTION]
+enabled=no
+[EVENT_SYNC]
+enabled=no
+[PHASE13_EFFECTIVENESS]
+enabled=no
+[HELPER_PU]
+enabled=no
+[PHASE14_EFFECTIVENESS]
+enabled=no
+[PHASE14_THEORETICAL_ANALYSIS]
+enabled=no
+[HOTSPOT_WORKLOAD]
+enabled=no
+
+[GHOST_PREFETCH_S1]
+enabled=yes
+prefetch_interval=1
+steps_skipped=0
+predicted_ghosts=0
+confirmed_ghosts=1
+false_prefetches=0
+prefetch_accuracy_percent=100.0
+prefetch_bytes=0
+useful_prefetch_bytes=192
+wasted_prefetch_bytes=0
+prefetch_overhead_s=0
+
+[GHOST_SEND_BUDGET_S2]
+enabled=yes
+budget_bytes=1000000000
+budget_hits=0
+total_required_bytes=1764864
+total_optional_bytes=0
+bytes_saved_budget=0
+save_percent=0.0
+safety_forced_sends=0
+
+[GHOST_COMPACT_PACKING_S3]
+enabled=yes
+baseline_bytes=1764864
+compact_bytes_estimate=588288
+compact_saving_percent=66.7
+imp_percent=0.00
+note=measurement_only_no_behavior_change
+
+[GHOST_REUSE_CACHE_S4]
+enabled=yes
+reuse_threshold_fraction=0.05
+cache_hits=8617
+cache_misses=187
+cache_total_checks=8804
+reuse_rate_percent=97.9
+bytes_reused_estimate=1654464
+bytes_resent=35904
+imp_percent=0.00
+note=measurement_only_no_behavior_change
+
+[GHOST_AGGRESSIVENESS_S5]
+enabled=yes
+phase8_coupled=no
+aggr_adjustments=0
+last_aggr_reason=none
+false_negative_neighbors=0
+current_aggressiveness=0.0000
+phase8_ghost_region_min=-1.0000
+aggr_step_size=0.0500
+aggr_min_floor=0.5000
+safety_action=raise_floor_on_fn
+imp_note=safety_guard_only_no_proactive_tuning
+
+[GHOST_DECISION_GATE_S6]
+enabled=yes
+selected_mode=full
+benefit_est_s=0.0000
+overhead_est_s=0.0000
+gate_net_est_s=0.0000
+gate_confidence=0.0000
+imp_percent=0.00
+note=advisory_only_no_behavior_change
+
+[PHASE18_GHOST_VALIDATION]
+determinism_preserved=yes
+false_negative_neighbors=0
+ghost_safe=yes
+required_ghosts_always_sent=yes
+force_mismatch_count=0
+missing_ghost_count=0
+ownership_errors=0
+physics_unchanged=yes
+ownership_timing_unchanged=yes
+net_benefit_s=0.0000
+total_overhead_s=0.0009
+p10_adjustments=0
+phase18_validation=yes
+[PREDICTIVE_MIGRATION]
+enabled=yes
+scan_count=20
+predicted_migrations=0
+confirmed_migrations=0
+false_predictions=0
+prediction_accuracy_percent=0.0
+migration_prepare_count=0
+bytes_prepared=0
+bytes_saved=0
+latency_before_s=0.013815
+latency_after_s=0.012048
+overhead_s=0.0004
+net_benefit_s=0.0000
+recommendation=insufficient_data
+[PHASE17_VALIDATION]
+determinism_preserved=yes
+ownership_timing_unchanged=yes
+physics_unchanged=yes
+prediction_logic_active=yes
+phase17_validation=yes
+[MULTI_STRATEGY_ENGINE]
+enabled=no
+[STRATEGY_CONFLICT_CHECK]
+enabled=no
+[PHASE16_VALIDATION]
+phase16_validation=no
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+[Rank 0] entering pre-finalize barrier
+[Rank 4] particles_owned=129
+[Rank 4] domains_owned=2
+[Rank 4] migration_time=1.096248
+[Rank 4] ghost_exchange_time=4.258173
+[Rank 4] force_time=0.150054
+[Rank 4] sync_time=0.310355
+[Rank 4] total_runtime=8.824867
+[Rank 4] spec_predicted_force_used_count=0
+[Rank 4] spec_force_recompute_count=0
+[Rank 4] spec_average_prediction_error=0.000000
+[Rank 4] spec_saved_wait_time_estimate_s=0.000000
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+[Rank 4] entering pre-finalize barrier
+[Rank 5] particles_owned=140
+[Rank 5] domains_owned=2
+[Rank 5] migration_time=1.101647
+[Rank 5] ghost_exchange_time=4.131599
+[Rank 5] force_time=0.152104
+[Rank 5] sync_time=0.320180
+[Rank 5] total_runtime=8.842393
+[Rank 5] spec_predicted_force_used_count=0
+[Rank 5] spec_force_recompute_count=0
+[Rank 5] spec_average_prediction_error=0.000000
+[Rank 5] spec_saved_wait_time_estimate_s=0.000000
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+[Rank 5] entering pre-finalize barrier
+[Rank 7] particles_owned=119
+[Rank 7] domains_owned=2
+[Rank 7] migration_time=1.231915
+[Rank 7] ghost_exchange_time=4.169229
+[Rank 7] force_time=0.128955
+[Rank 7] sync_time=0.344272
+[Rank 7] total_runtime=8.872188
+[Rank 7] spec_predicted_force_used_count=0
+[Rank 7] spec_force_recompute_count=0
+[Rank 7] spec_average_prediction_error=0.000000
+[Rank 7] spec_saved_wait_time_estimate_s=0.000000
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+[Rank 7] entering pre-finalize barrier
+[Rank 2] particles_owned=125
+[Rank 2] domains_owned=2
+[Rank 2] migration_time=1.473298
+[Rank 2] ghost_exchange_time=4.239724
+[Rank 2] force_time=0.105667
+[Rank 2] sync_time=0.560715
+[Rank 2] total_runtime=8.818591
+[Rank 2] spec_predicted_force_used_count=0
+[Rank 2] spec_force_recompute_count=0
+[Rank 2] spec_average_prediction_error=0.000000
+[Rank 2] spec_saved_wait_time_estimate_s=0.000000
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+[Rank 2] entering pre-finalize barrier
+[Rank 3] particles_owned=123
+[Rank 3] domains_owned=2
+[Rank 3] migration_time=1.362408
+[Rank 3] ghost_exchange_time=4.328106
+[Rank 3] force_time=0.110409
+[Rank 3] sync_time=0.557106
+[Rank 3] total_runtime=8.863125
+[Rank 3] spec_predicted_force_used_count=0
+[Rank 3] spec_force_recompute_count=0
+[Rank 3] spec_average_prediction_error=0.000000
+[Rank 3] spec_saved_wait_time_estimate_s=0.000000
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+[Rank 3] entering pre-finalize barrier
+[Rank 1] particles_owned=121
+[Rank 1] domains_owned=2
+[Rank 1] migration_time=1.436467
+[Rank 1] ghost_exchange_time=4.269236
+[Rank 1] force_time=0.105138
+[Rank 1] sync_time=0.493143
+[Rank 1] total_runtime=8.832757
+[Rank 1] spec_predicted_force_used_count=0
+[Rank 1] spec_force_recompute_count=0
+[Rank 1] spec_average_prediction_error=0.000000
+[Rank 1] spec_saved_wait_time_estimate_s=0.000000
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+[Rank 1] entering pre-finalize barrier
+[Rank 6] particles_owned=119
+[Rank 6] domains_owned=2
+[Rank 6] migration_time=1.235189
+[Rank 6] ghost_exchange_time=4.124399
+[Rank 6] force_time=0.166150
+[Rank 6] sync_time=0.323030
+[Rank 6] total_runtime=8.858097
+[Rank 6] spec_predicted_force_used_count=0
+[Rank 6] spec_force_recompute_count=0
+[Rank 6] spec_average_prediction_error=0.000000
+[Rank 6] spec_saved_wait_time_estimate_s=0.000000
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+[Rank 6] entering pre-finalize barrier
+[Rank 0] finished successfully
+[Rank 4] finished successfully
+[Rank 2] finished successfully
+[Rank 6] finished successfully
+[Rank 1] finished successfully
+[Rank 3] finished successfully
+[Rank 5] finished successfully
+[Rank 7] finished successfully
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+
+[NONLOCAL_INTEGRATION_WARNINGS]
+warnings_count=0
+first_rank=-1
+first_domain=-1
+first_particle_index=-1
+integration_safe=yes
+
+[LOW_PU_INTEGRATION_DIAGNOSIS]
+pu_count=8
+domains_per_rank=2
+integration_ok=yes
+warnings_count=0
+first_warning_rank=-1
+first_warning_domain=-1
+first_warning_particle=-1
+p12_rebalance_migrated=0
+suspected_phase=none
+
+[KNOWLEDGE_BASE]
+kb_path=optimization_knowledge_base.csv
+records_before=69
+records_after=70
+record_added=yes
+ai_active=no
+manual_mode=no
+run_id=70
+timestamp=2026-07-15 00:45:11
+workload_type=DEBUG
+mpi_ranks=8
+omp_threads=16
+runtime_seconds=8.872188
+ghost_exchange_time=4.328106
+migration_time=1.473298
+sync_time=0.560715
+force_time=0.166150
+load_ratio=1.0000
+net_phase12=0.0000
+net_phase13=0.0000
+net_phase14=0.0000
+net_phase17=0.0000
+net_phase18=0.0000
+
+[BOTTLENECK_CLASSIFICATION]
+primary_bottleneck=ghost_communication
+bottleneck_time_s=4.328106
+bottleneck_fraction_percent=66.30
+secondary_bottleneck=migration
+secondary_time_s=1.473298
+
+[AI_INTERFACE]
+phase12_recommendation=not_evaluated
+phase13_recommendation=not_evaluated
+phase14_recommendation=not_evaluated
+phase17_recommendation=continue
+phase18_recommendation=continue
+top_benefit_phase=phase12
+top_benefit_s=0.0000
+enable_phase12_suggested=no
+enable_phase13_suggested=no
+enable_phase14_suggested=no
+enable_phase17_suggested=yes
+enable_phase18_suggested=yes
+
+[KNOWLEDGE_BASE_VALIDATION]
+csv_append_safe=yes
+kb_file_path=optimization_knowledge_base.csv
+determinism_valid=no
+integration_ok=yes
+data_collection_only=yes
+physics_unchanged=yes
+record_count_valid=yes
+kb_validation=yes
+
+[AI_MANAGER]
+mode=WARMUP
+evaluation_window=50
+current_state=215
+chosen_action=ENABLE_P12
+expected_reward=0.000000
+actual_reward=0.000000
+q_value_before=0.000000
+q_value_after=0.000000
+confidence=0.0000
+knowledge_entries=0
+windows_evaluated=2
+learning_rate=0.2
+discount_factor=0.9
+warmup_windows=2
+state_space=243
+action_space=12
+algorithm=Q_LEARNING_ONLINE
+deterministic=yes
+phase33_safe=yes
+integration_ok=yes
+determinism_valid=no
+
+[AI_REASONING]
+state_description=load_cv*ghost_frac*mig_frac*sync_frac*bnd_frac
+chosen_action=ENABLE_P12
+expected_benefit=0.0000
+confidence=0.0000
+previous_similar_situations=0
+exploration_policy=epsilon_greedy_decaying
+q_table_states=243
+q_table_actions=12
+managed_phases=P29,P31B,P32,P31B_horizon,P12
+safety_rule=never_disable_if_validation_failed
+learning_status=warmup
+
+[AI_MANAGER_VALIDATION]
+learning_active=no
+physics_changed=no
+determinism_valid=no
+integration_ok=yes
+no_external_libs=yes
+no_neural_network=yes
+q_learning_pure_online=yes
+safety_gates_active=yes
+ai_manager_validation=yes
+recommendation=warmup
+
+[PHASE33_GLOBAL_DECISION]
+rank0_state=215
+selected_action=ENABLE_P12
+global_state_used=yes
+broadcast_success=yes
+applied_on_all_ranks=yes
+global_decisions=2
+
+[PHASE33_MPI_SAFETY_VALIDATION]
+phase33_global_decision=yes
+all_ranks_same_enable_phase29=yes
+all_ranks_same_enable_phase31=yes
+all_ranks_same_enable_phase31b=yes
+all_ranks_same_enable_phase32=yes
+all_ranks_same_enable_phase35=yes
+collective_safety_preserved=yes
+mpi_bcast_after_action=yes
+global_state_aggregation=MPI_Allreduce_SUM_avg
+flag_consistency_checked=yes
+integration_ok=yes
+determinism_valid=no
+phase33_mpi_safe=yes
+
+[AI_PARAMETER_TUNING]
+enabled=yes
+memory_loaded=no
+parameters_considered=16
+parameters_changed=15
+epsilon=0.3
+reward=-3.758
+safe=yes
+memory_file=ai_param_table.csv
+reset_mode=no
+
+[AI_PARAM_DECISION]
+phase=p29
+parameter=phase29_max_interval
+old_value=5.000000
+new_value=4.000000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p29
+parameter=phase29_safety_fraction
+old_value=0.150000
+new_value=0.100000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p30
+parameter=phase30_shrink_threshold
+old_value=0.300000
+new_value=0.200000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p30
+parameter=phase30_expand_threshold
+old_value=0.700000
+new_value=0.600000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p30
+parameter=phase30_safety_margin
+old_value=0.500000
+new_value=0.300000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p30
+parameter=phase30_min_fraction_multiple
+old_value=0.500000
+new_value=0.400000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p31
+parameter=phase31_horizon_steps
+old_value=3.000000
+new_value=2.000000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p31
+parameter=phase31_latency_fraction
+old_value=0.150000
+new_value=0.100000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p31b
+parameter=phase31b_confidence_threshold
+old_value=0.800000
+new_value=0.600000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p31b
+parameter=phase31b_feedback_interval
+old_value=20.000000
+new_value=10.000000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p31b
+parameter=phase31b_use_threshold
+old_value=0.500000
+new_value=0.400000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p32
+parameter=phase32_coarsen_threshold
+old_value=0.600000
+new_value=0.500000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p32
+parameter=phase32_cooldown_windows
+old_value=3.000000
+new_value=2.000000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p32
+parameter=phase32_refine_windows_req
+old_value=2.000000
+new_value=1.000000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAM_DECISION]
+phase=p32
+parameter=phase32_confidence_min
+old_value=0.700000
+new_value=0.600000
+trials=1
+avg_reward=-3.758135
+
+[AI_PARAMETER_VALIDATION]
+integration_ok=yes
+determinism_valid=no
+all_parameters_in_safe_range=yes
+unsafe_reverts=0
+ai_parameter_validation=yes
+
+[AI_COMBO_MANAGER]
+enabled=yes
+memory_loaded=yes
+context_key=pu=8_wl=DEBUG
+selected_combo_mask=0
+selected_phases=none
+combo_trials=1
+combo_avg_reward=53.6528
+combo_best_reward=53.6528
+combo_current_reward=53.6528
+recommended_combo_mask=0
+recommended_phases=none
+recommended_trials=1
+recommended_avg_reward=53.6528
+recommended_confidence=0.2000
+safe_default_used=no
+unsafe_combos_rejected=0
+reason=highest_avg_reward_safe_combo
+
+[AI_COMBO_REASONING]
+disabled_phases=Phase8|Phase12|Phase23|Phase27|Phase29|Phase30|Phase31|Phase31B|Phase32|Phase35
+enabled_phases=none
+why_disabled=Phase31:low_prediction_accuracy_expected;Phase31B:low_prediction_accuracy_expected;Phase32:balanced_workload_no_split_benefit;Phase35:insufficient_comm_overhead_to_hide
+why_enabled=learned_highest_reward_safe_combo
+expected_runtime_effect=0.0000
+confidence=0.2000
+current_combo_reward=53.6528
+recommended_combo_reward=53.6528
+integration_ok=yes
+
+[AI_COMBO_VALIDATION]
+integration_ok=yes
+determinism_valid=no
+selected_combo_safe=yes
+unsafe_combo_rejected=no
+combo_table_updated=yes
+physics_changed=no
+advisory_only=yes
+ai_combo_validation=yes
+
+[RUNTIME_AI_PHASE36_RECOMMENDATION]
+source=phase36
+category=CombinationChange
+action=SwitchCombo
+requested_combo_mask=0
+previous_combo_mask=0
+expected_gain=0.0000
+recommendation_confidence=0.2000
+decision_mode=Exploitation
+applies=next_execution
+persisted=yes
+applied_live=no
+
+[AI_RUNTIME_MANAGER]
+enabled=yes
+disable_ai_control=no
+memory_loaded=yes
+context_key=pu=8_wl=DEBUG
+total_windows_evaluated=0
+phase_changes=0
+parameter_changes=0
+rollbacks=0
+current_configuration=none
+confidence=0.0000
+physics_changed=no
+safe_switching=yes
+
+[AI_RUNTIME_VALIDATION]
+integration_ok=yes
+determinism_valid=no
+physics_changed=no
+decisions_logged=0
+every_decision_reversible=yes
+ai_runtime_validation=yes
+
+[RUNTIME_AI_MANAGER]
+window=0
+plan_sequence=1
+recommendations_received=16
+recommendations_valid=16
+recommendations_accepted=16
+recommendations_rejected=0
+phase33_recommendations=0
+phase34_recommendations=16
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=0
+final_action=APPLY
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=16
+rollback_planned=no
+decision_hash=5399490679647511687
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=no
+validation=no
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=0
+source=phase34
+category=ParameterChange
+target=phase29_max_interval
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=1
+source=phase34
+category=ParameterChange
+target=phase29_min_interval
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=2
+source=phase34
+category=ParameterChange
+target=phase29_safety_fraction
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=3
+source=phase34
+category=ParameterChange
+target=phase30_shrink_threshold
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=4
+source=phase34
+category=ParameterChange
+target=phase30_expand_threshold
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=5
+source=phase34
+category=ParameterChange
+target=phase30_safety_margin
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=6
+source=phase34
+category=ParameterChange
+target=phase30_min_fraction_multiple
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=7
+source=phase34
+category=ParameterChange
+target=phase31_horizon_steps
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=8
+source=phase34
+category=ParameterChange
+target=phase31_latency_fraction
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=9
+source=phase34
+category=ParameterChange
+target=phase31b_confidence_threshold
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=10
+source=phase34
+category=ParameterChange
+target=phase31b_feedback_interval
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=11
+source=phase34
+category=ParameterChange
+target=phase31b_use_threshold
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=12
+source=phase34
+category=ParameterChange
+target=phase32_coarsen_threshold
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=13
+source=phase34
+category=ParameterChange
+target=phase32_cooldown_windows
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=14
+source=phase34
+category=ParameterChange
+target=phase32_refine_windows_req
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=15
+source=phase34
+category=ParameterChange
+target=phase32_confidence_min
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER_SUMMARY]
+plans_created=1
+plans_broadcast=1
+plans_applied=1
+rollbacks_created=0
+recommendations_received=16
+recommendations_accepted=16
+recommendations_rejected=0
+conflicts_detected=0
+conflicts_resolved=0
+illegal_runtime_flag_writes=0
+illegal_runtime_parameter_writes=0
+duplicate_applications=0
+rank_consistency_failures=0
+runtime_ai_manager_validation=yes
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+
+
+=== FINALIZING ATMOSPHERE ANALYZER ===
+All analysis files closed
+======================================
+

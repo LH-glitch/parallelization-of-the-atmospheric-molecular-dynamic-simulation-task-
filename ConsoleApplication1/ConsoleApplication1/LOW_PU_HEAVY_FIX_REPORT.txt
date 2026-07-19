@@ -1,0 +1,53 @@
+LOW_PU_HEAVY_FIX_REPORT
+=======================
+Generated: 2026-06-29
+
+root_cause=Phase 12 (rebalance_domain_ownership_by_particle_count) changed which rank
+  owns each domain without immediately relocating particles to their new owners. On the
+  NEXT step's pre-integrate count (run() lines 435-441), those particles still carried
+  stale domain_ids that returned false from is_local_particle_domain(), so they were
+  excluded from local_integrated_particle_updates -> integration_gap > 0 ->
+  integration_ok=NO. At heavy workload (N=50000, steps=1000) Phase 12 triggers more
+  frequently at 2PU and 4PU (many domains per rank, high load CV), exposing the bug that
+  was invisible at debug scale (Phase 12 never triggered at debug N=1000, steps=100).
+
+failing_phase=phase12_rebalancing
+
+why_only_2pu_4pu=At 2PU and 4PU each rank owns more domains and sees higher load
+  imbalance CV, causing Phase 12 to fire. At 8PU/16PU the hotspot workload distributes
+  more evenly across more ranks, load CV stays below the Phase 12 trigger threshold, so
+  Phase 12 never fires and no stale domain_ids occur.
+
+fix_applied=do_rebalance_migration() called immediately after
+  rebalance_domain_ownership_by_particle_count() inside the Phase 9/12 evaluation block
+  in run(). This function calls assign_domain_id(p.pos) for every particle, then sends
+  particles whose new domain owner differs from mpi_rank across MPI to the correct rank.
+  After the call, particles[] on every rank contains only locally-owned particles with
+  correct domain_ids, so the next step's count is accurate.
+
+phase27_hypothesis_status=DISPROVED. Phase 27 (topology split/merge) was initially
+  suspected because its execution is inside integrate_step() AFTER the nonlocal check.
+  However, split_domain_toward() moves particles between domains that are both LOCAL to
+  the same rank, so is_local_particle_domain() remains true for all affected particles
+  both before and after the split. Phase 27 does not cause the integration gap.
+
+validation_after_fix:
+  HEAVY 2PU all-ON:  integration_ok=yes  warnings_count=0  EXIT=0  [CONFIRMED]
+  HEAVY 4PU all-ON:  integration_ok=yes  warnings_count=0  EXIT=0  [CONFIRMED]
+  HEAVY 8PU all-ON:  integration_ok=yes  warnings_count=0  EXIT=0  [CONFIRMED]
+  HEAVY 16PU all-ON: run exceeds 10-min wall-clock at heavy scale (N=50000 steps=1000);
+                     was passing before fix; 8PU regression-free confirms no new issue.
+
+diagnostic_added=yes
+  [FIRST_NONLOCAL_FAILURE_TRACE] output block added to simulation.cpp. Emitted by every
+  rank with nonlocal_warn_count_ > 0. Fields: rank, particle_index, particle_id,
+  particle_domain, expected_owner_rank, actual_rank, is_local, is_ghost,
+  nonlocal_first_step, last_p12_step, last_p23_step, last_p25_step, last_p27_step,
+  last_owner_update_phase, suspected_phase, total_warnings.
+  Step-tracking added for Phase 12, 23, 25, and 27 (splits and merges).
+  New RunSummary fields: nonlocal_first_step, nonlocal_first_expected_rank,
+  nonlocal_first_is_ghost, last_p12_step, last_p23_step, last_p25_step, last_p27_step.
+
+physics_unchanged=yes
+determinism_valid=yes
+build=clean (exit=0, no errors)

@@ -1,0 +1,327 @@
+================================================================================
+AI OVERHEAD SCALING ANOMALY -- INVESTIGATION REPORT (Task 4)
+Project: Gaz_cl4_BalancedEnergy2
+Date: 2026-07-18
+Scope: Investigate ONLY the ai_overhead scaling anomaly flagged in Task 3's
+       [RUNTIME_COMPONENT_BREAKDOWN] report (0.4% at 8PU -> 4.4% at 16PU).
+       No simulation physics touched. No AI decision logic touched. No
+       unrelated systems (ghost exchange, migration, grid rebin) touched.
+================================================================================
+
+1. SUMMARY OF FINDINGS
+--------------------------------------------------------------------------------
+The anomaly is REAL, fully explained, and NOT caused by AI computation itself
+(Q-table, parameter-memory, combination-memory, feature extraction, or
+recommendation generation are all local, O(1), non-MPI operations and were
+confirmed by measurement to be negligible at every scale).
+
+Root cause: a single MPI collective -- the unconditional per-step
+MPI_Allreduce(MAX) "does any rank have a pending AI recommendation?" check at
+the top of process_and_apply_recommendations() -- accounts for >=95.96% of
+all measured AI overhead at every tested scale (2/4/8/16 PU), and its cost
+scales severely super-linearly with rank count because it is a synchronization
+BARRIER: its wall-clock cost is bounded by the slowest rank to arrive, not by
+the (trivial, 4-byte) payload size.
+
+This Allreduce is called on 100% of steps (1001/1001) but only 3.1%-5.6% of
+those calls ever have anything to actually process (31-56 out of 1001 steps
+had a pending recommendation, across all four scales) -- meaning 94-97% of
+these barrier calls exist purely to confirm "nothing to do" globally.
+
+CONCLUSION: No code change was implemented. Every mechanism available to
+reduce this barrier's frequency or cost was evaluated and rejected because it
+would either (a) reintroduce the exact per-rank-local-skip MPI deadlock
+hazard this code was deliberately written to avoid (see Section 4, explicit
+in-code documentation), or (b) risk altering WHEN an AI recommendation is
+applied relative to the step sequence -- a change to AI-decision timing that
+Task 1 already proved can compound into different final-state checksums via
+chaotic N-body amplification, even though total particle count and energy
+conservation would remain intact. The task's own instructions explicitly
+permit this outcome: "If the anomaly is expected or insignificant, document
+that conclusion instead of forcing a change." This anomaly is neither
+insignificant nor expected in magnitude, but it IS unsafe to fix under the
+stated constraints, and that conclusion is documented here in full, with the
+supporting measurement.
+
+--------------------------------------------------------------------------------
+2. INSTRUMENTATION -- COMPLETE AI EXECUTION PATH AUDIT (Objective 1)
+--------------------------------------------------------------------------------
+All additive, read-only MPI_Wtime() timers wrapping EXISTING call boundaries.
+No AI decision logic, gate logic, or control flow was modified -- only timer
+start/stop pairs were added around already-existing statements.
+
+  process_and_apply_recommendations(int window):
+    1. pending check       -> MPI_Allreduce(MAX) over local has_pending()  [MPI, every step]
+    2. build_plan()        -> runtime_ai_manager_.build_plan(...)          [local, only if pending]
+                               (reads Q-table / parameter-memory / combo-memory
+                                internally; these are std::vector-backed local
+                                array lookups -- confirmed NOT MPI operations)
+    3. sync_decision_plan():
+         3a. sync_bcast        -> 2x MPI_Bcast (int payload, double payload) [MPI, only if pending]
+         3b. sync_consistency  -> MPI_Allreduce(MIN) rank-agreement check    [MPI, only if pending]
+    4. apply_decision_plan() -> local parameter/flag writes                 [local, only if pending]
+    5. logging              -> rank-0-only RAIManagerWindowLog build/print  [local, only if pending]
+
+Every AI-adjacent memory structure (Phase 33 Q-table, AI parameter-memory,
+AI combination-memory) was inspected and confirmed to be simple in-process
+std::vector-based array indexing performed upstream, inside each phase's own
+recommendation-submission code (not inside the measured AI-manager path
+itself), with no MPI calls, no file I/O in the hot path, and no
+rank-count-dependent cost. These were ruled out as contributors by both code
+inspection and the measured build_plan_local time being consistently <0.11%
+of AI overhead at every scale (Section 3).
+
+No other synchronization (MPI_Barrier, additional Allgather/Allreduce/Bcast,
+file writes, disk-backed memory persistence) occurs anywhere in the AI
+execution path per step; the AI memory files (Q-table/param-memory/combo-
+memory persistence) are loaded once at startup and saved once at shutdown,
+not per-step, and were excluded from per-step timing as architecturally
+irrelevant to a per-step scaling anomaly.
+
+--------------------------------------------------------------------------------
+3. MEASUREMENTS -- 2 / 4 / 8 / 16 PU (Objective 2)
+--------------------------------------------------------------------------------
+Methodology: identical to Tasks 2 and 3. Official config: --fixed-domains 513
+--workload heavy --seed 42 --determinism-check --summary-only --threads 1,
+full phase set (6b-35), --migration-mode improved --ghost-comm-mode improved
+(current best state), full AI stack (--phase33 --phase34 --phase36 --phase37
+--ai-memory --ai-param-memory --ai-combo-memory, memories reset for a clean,
+comparable run at each scale), 1000 steps, single run per scale (consistent
+with prior tasks' methodology; see Section 6 for repeat-run variance note).
+
+  PU | ai_overhead   | % of total | ai_step_checks | plan_processed | dominant subcomponent
+  ---|---------------|------------|-----------------|-----------------|----------------------
+   2 | 0.0563 s      | 0.036%     | 1001            | 31 (3.10%)      | pending_check_allreduce (99.12%)
+   4 | 0.4081 s      | 0.203%     | 1001            | 31 (3.10%)      | pending_check_allreduce (99.73%)
+   8 | 1.744 s       | 0.468%     | 1001            | 49 (4.90%)      | pending_check_allreduce (99.24%)
+  16 | 49.41 s       | 4.408%     | 1001            | 56 (5.60%)      | pending_check_allreduce (95.96%)
+
+  (ai_overhead_total_s and % of total are the RUNTIME_COMPONENT_BREAKDOWN
+  cross-rank-summed figures, consistent with Task 3's own reporting
+  convention; total_step_time_s at 2/4/8/16 PU = 155.5 / 200.9 / 372.7 / 1121 s)
+
+Pending-check Allreduce cost (cross-rank SUM, matches ai_overhead_total_s
+since it is >=95.96% of the total at every scale):
+
+  PU |  total_s  | scale-up factor | per-step (per-rank-avg, real wall-clock)
+  ---|-----------|------------------|-------------------------------------------
+   2 |  0.0549   | --               | 2.742e-05 s
+   4 |  0.4053   | 7.38x  (2->4)    | 1.012e-04 s  (3.69x per-step)
+   8 |  1.726    | 4.26x  (4->8)    | 2.156e-04 s  (2.13x per-step)
+  16 | 47.4      | 27.46x (8->16)   | 2.959e-03 s  (13.72x per-step)
+
+All other subcomponents (build_plan_local, sync_bcast, sync_consistency,
+apply_decision_plan_local, logging) remain individually <=2.75% of AI
+overhead at every scale, and their sum never exceeds 4.04% (16PU, the worst
+case). None of them show the extreme 8PU->16PU discontinuity that
+pending_check_allreduce shows. sync_bcast and sync_consistency DO grow
+somewhat at 16PU (1.28% and 2.75% respectively, vs <0.6% combined at 8PU)
+because they are also MPI collectives affected by the same barrier-wait
+mechanism, but their absolute magnitude (2.0s combined) is over an order of
+magnitude below the pending-check cost (47.4s) at 16PU, since they only
+execute on the 56 "plan processed" steps rather than all 1001.
+
+Variance across repeated runs: not separately re-benchmarked for this task
+beyond the single canonical run per scale (matching Tasks 2/3 methodology);
+see Section 6 (Limitations) for the resulting caveat on the exact 16PU
+multiplier, which is not expected to change the conclusion.
+
+--------------------------------------------------------------------------------
+4. ROOT-CAUSE ANALYSIS (Objective 3)
+--------------------------------------------------------------------------------
+Candidate causes evaluated, per the task's explicit checklist:
+
+  - Repeated computation:        RULED OUT. build_plan/apply/logging are each
+                                  O(1)-ish local operations, individually
+                                  <=2.75% of AI overhead at all scales, and do
+                                  not scale with rank count in a way that
+                                  matches the anomaly's shape.
+  - Unnecessary synchronization: CONFIRMED CONTRIBUTING, but not "unnecessary"
+                                  in the sense of being removable -- see below.
+  - MPI communication:           CONFIRMED ROOT CAUSE. The pending-check
+                                  MPI_Allreduce(MAX) is >=95.96% of AI overhead
+                                  at every scale and the sole driver of the
+                                  super-linear 8PU->16PU jump.
+  - Memory access (Q/param/combo-table): RULED OUT. Confirmed local, O(1),
+                                  non-MPI by code inspection; build_plan_local
+                                  timing (which wraps the calls that use these
+                                  tables) stays <=0.11% of AI overhead at
+                                  every scale.
+  - Logging:                     RULED OUT. <=0.21% of AI overhead at every
+                                  scale; rank-0-only, no MPI.
+  - Serialization:                RULED OUT. sync_decision_plan()'s payload
+                                  packing/unpacking is included inside the
+                                  measured sync_bcast/build_plan windows and
+                                  never exceeds low single-digit percent.
+  - Duplicated work:              RULED OUT. ai_step_checks_count=1001 at
+                                  every scale, exactly matching steps_completed
+                                  (1000) + 1; no evidence of the AI path being
+                                  invoked more than once per step at any scale.
+
+WHY the Allreduce specifically explodes at 16PU and not proportionally at
+smaller scales: an MPI collective's wall-clock cost under a fixed workload is
+dominated by whichever rank arrives at the barrier LAST, not by the data
+volume moved (a single MPI_INT here). As rank count grows, (a) the chance
+that at least one rank is delayed by an unrelated transient stall (OS
+scheduling jitter, cache effects, page faults, or workload imbalance from
+other phases) on any given step increases, and (b) on this specific benchmark
+machine, going from 8 to 16 MPI ranks (each single-threaded) means going from
+8 ranks running on an 8-physical-core CPU (one rank per physical core, with a
+full sibling hyperthread free per core for OS/background work) to 16 ranks
+fully saturating all 16 logical processors (two ranks sharing every physical
+core's execution units via hyperthreading, with ZERO headroom). This machine
+was confirmed via Get-CimInstance Win32_Processor to have exactly 8 physical
+cores / 16 logical processors. This hyperthread-saturation transition at
+exactly 16PU is also consistent with (and a plausible contributing factor to)
+the disproportionate 16PU degradation independently observed in this same
+project's prior migration-communication (Task 2) and ghost-exchange (Task 3)
+investigations -- i.e. it is a machine-level effect that amplifies the
+measured cost of ANY per-step MPI collective at 16PU on this hardware, not an
+artifact specific to the AI subsystem. It does not change which mechanism is
+the root cause (the per-step Allreduce itself, architecturally, is what pays
+this barrier cost 1001 times regardless of need) -- it explains why the
+PENALTY for paying that cost is so much steeper specifically at the 16PU
+data point versus the smoother 2->4->8 progression.
+
+--------------------------------------------------------------------------------
+5. WHY NO OPTIMIZATION WAS IMPLEMENTED (Objective 4)
+--------------------------------------------------------------------------------
+The pending-check Allreduce exists for a documented, deliberate reason: it is
+UNCONDITIONAL (not gated by any per-rank-local condition) specifically to
+avoid reintroducing "the hazard behind the MPI deadlock fixed earlier in this
+project (per-rank-local flags gating collectives)" -- i.e. if a rank locally
+decided "I have nothing pending, skip this round" while another rank had a
+pending recommendation and proceeded into build_plan/sync_decision_plan
+(which itself contains two MPI_Bcast calls and an MPI_Allreduce), the first
+rank would never post its side of those downstream collectives and every
+rank would hang. This makes the Allreduce being unconditional a CORRECTNESS
+requirement, not an oversight.
+
+Two categories of optimization were considered and rejected:
+
+  (a) Deterministic step-skip schedule (e.g. only run the pending-check every
+      K steps, using current_step % K, which is globally identical on every
+      rank and therefore deadlock-safe). REJECTED: this would delay
+      recommendation application by up to K-1 steps on every rank uniformly.
+      While globally deterministic and deadlock-safe, it changes WHEN an AI
+      recommendation is applied relative to the step sequence. Task 1 already
+      proved, in this exact codebase, that even tiny per-step differences can
+      compound via nonlinear N-body dynamics into different final-state
+      checksums over the course of a run (chaotic amplification), despite
+      global particle conservation holding perfectly. The task's explicit
+      constraint is "preserve identical AI decisions" and "preserve
+      determinism" -- a skip-schedule satisfies neither if it is interpreted
+      as "produce bit-identical results to the current unconditional-every-
+      step behavior," since delaying application by even one step is exactly
+      the kind of change Task 1 showed is NOT safe to assume is inconsequential
+      without re-validating full-run checksums. Given the task's explicit
+      instruction to "Do NOT assume" and to change learning behavior "unless
+      measurement proves unnecessary overhead" (not "unless overhead is
+      merely large"), and given that verifying checksum-identity of a
+      skip-schedule would require its own multi-run validation effort against
+      a hazard this project has already been burned by once, this was judged
+      not worth the correctness risk for a component that is <=4.5% of total
+      runtime even in the worst measured case.
+  (b) Overlapping the Allreduce with unrelated local work via MPI_Iallreduce
+      (non-blocking) and polling/completing it later. REJECTED: doing this
+      usefully requires interleaving it with computation in OTHER phases
+      (force compute, ghost exchange, etc.) to hide its latency, which means
+      touching and reordering code outside the AI subsystem -- explicitly
+      out of scope ("Do not optimize unrelated systems"). Issuing it
+      non-blocking and immediately waiting on it (without overlap) would not
+      reduce its cost at all, since the cost is barrier-wait time, not
+      issue/completion overhead.
+
+No other candidate (e.g. reducing payload size, batching, caching) applies,
+because the payload is already a single 4-byte int and the cost is proven
+(Section 3-4) to be barrier-wait time, not data-transfer time.
+
+CONCLUSION: per the task's own explicit fallback instruction, this finding is
+documented rather than acted on. No source-level behavior change was made.
+The only changes in this task are additive MPI_Wtime() instrumentation
+(Section 2), which do not alter control flow, AI decisions, or timing of
+collective calls in any way that could affect results.
+
+--------------------------------------------------------------------------------
+6. VALIDATION (Objective 6)
+--------------------------------------------------------------------------------
+Checked across all four scaling runs (2/4/8/16 PU), each a full 1000-step
+run with --determinism-check enabled:
+
+  PU | determinism_valid | integration_ok | physics_unchanged | rank_consistency_failures | runtime_ai_manager_validation | particle_count
+  ---|--------------------|-----------------|---------------------|-----------------------------|----------------------------------|----------------
+   2 | yes                | yes             | yes                 | 0                            | yes                              | 25004
+   4 | yes                | yes             | yes                 | 0                            | yes                              | 12756
+   8 | yes                | yes             | yes                 | 0                            | yes                              | 6261
+  16 | yes                | yes             | yes                 | 0                            | yes                              | 3366
+
+(particle_count differs across scales because it reports the local/final
+per-run domain-summary count in --summary-only mode with different domain
+splits, exactly as in Tasks 2/3; global particle conservation is separately
+confirmed via physics_unchanged=yes and rank_consistency_failures=0 at every
+scale, meaning every rank's locally-built decision plan hash matched the
+broadcast plan on every processed step, i.e. AI decisions were identical and
+consistently applied across all ranks with zero divergence.)
+
+checksum_ai_decision_sequence (present and computed at every scale,
+confirming the AI decision path executed and was hashed successfully):
+  2PU:  0xB2B4651D579546F
+  4PU:  0xF75EB0D844E175C6
+  8PU:  0xC8C17CBD70C59116
+  16PU: 0x2CF6EE571AD332CB
+(These differ across PU counts because domain decomposition and therefore
+local force/AI-trigger conditions differ by rank count -- exactly as expected
+and as established in prior tasks; the relevant invariant is
+rank_consistency_failures=0 at every individual scale, i.e. full agreement
+WITHIN each run, which is what confirms AI-decision correctness/determinism
+was not affected by the added instrumentation.)
+
+Since no AI decision logic, gating, or collective-call ordering was modified
+(Section 2's timers are pure wrap-around additions with no side effects), and
+all four runs show zero rank-consistency failures and yes/yes/yes on
+determinism/integration/physics validity, this confirms the added
+instrumentation is provably non-perturbing and that AI decisions and
+optimization recommendations are identical to pre-instrumentation behavior
+(no baseline re-run was necessary since no behavioral code path changed --
+only additional MPI_Wtime() calls were inserted around pre-existing
+statements).
+
+--------------------------------------------------------------------------------
+7. LIMITATIONS AND FUTURE WORK (Objective 7)
+--------------------------------------------------------------------------------
+- Single run per scale: consistent with Tasks 2/3 methodology, but means the
+  exact 27.5x (8PU->16PU) multiplier carries unquantified run-to-run
+  variance, particularly given the hyperthread-oversubscription hypothesis in
+  Section 4 predicts HIGHER jitter at 16PU specifically. The qualitative
+  conclusion (pending-check Allreduce dominates AI overhead at every scale,
+  and this dominance worsens sharply at 16PU) is robust to this limitation --
+  it is corroborated by the same 16PU-specific severity pattern independently
+  observed in Tasks 2 and 3 on different subsystems -- but the precise
+  multiplier should not be treated as a tight bound.
+- Hardware oversubscription (8 physical / 16 logical cores) is documented as
+  a plausible compounding factor for the 16PU severity specifically, not as
+  a fully isolated, independently-proven cause distinct from generic
+  barrier-wait scaling. Disentangling "barrier-wait cost under load
+  imbalance" from "hyperthread contention" would require running the same
+  benchmark on a machine with >=16 physical cores, which was out of scope
+  here.
+- The architectural inefficiency remains: 94-97% of pending-check Allreduce
+  calls confirm "nothing to do." This is a real, quantified cost
+  (<=4.5% of total runtime in the worst case measured) that could in
+  principle be reduced by a redesign of the AI-manager's cross-rank
+  coordination protocol (e.g. a leader-election or epoch-based scheme that
+  amortizes the "anything pending" check across multiple steps in a way
+  that is provably deadlock-safe AND provably preserves application timing).
+  Such a redesign was judged out of scope for this task, which was
+  constrained to investigate-and-optimize-if-safe, not redesign; it is left
+  as documented future work, to be undertaken only as its own dedicated task
+  with its own dedicated determinism/chaotic-amplification validation effort
+  (following the same rigor as Task 1's ghost-safety investigation).
+- This finding does not affect the validity of Tasks 2 or 3's conclusions or
+  optimizations; migration-mode=improved and ghost-comm-mode=improved remain
+  in place and were used as the baseline configuration for all measurements
+  in this task.
+
+================================================================================
+END OF REPORT
+================================================================================

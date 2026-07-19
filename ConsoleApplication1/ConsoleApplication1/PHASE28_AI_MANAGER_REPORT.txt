@@ -1,0 +1,153 @@
+PHASE 28: GLOBAL AI OPTIMIZATION MANAGER
+=========================================
+Design Report -- June 2026
+
+GOAL
+----
+Transform the project into a complete Self-Optimizing Distributed Simulation
+Platform. All optimization phases (23-27) are evaluated as combinations, not
+individually. The AI selects the globally optimal strategy set and learns from
+outcomes across runs.
+
+APPROACH
+--------
+The GlobalOptimizationManager operates entirely in ConsoleApplication1.cpp
+after the simulation completes. It is analysis-only: no physics, forces,
+particle counts, or MPI topology are changed.
+
+COMBINATION SEARCH
+------------------
+Optional phases for combination search: {23, 24, 25, 26, 27}
+All 2^5 - 1 = 31 non-empty subsets are evaluated.
+
+Score function:
+  score = benefit_estimate - interaction_penalty + historical_bonus + confidence_bonus
+
+  benefit_estimate  = sum of per-phase KB average benefits
+                      (70% current run + 30% KB history when both available)
+  interaction_penalty = sum of pairwise penalties between phases in combo:
+      23+24: 0.05s  (both optimize ghost exchange -- mild overlap)
+      23+26: 0.03s  (both touch boundary evaluation)
+      25+27: 0.05s  (both touch migration boundaries)
+      26+27: 0.05s  (boundary cost model conflict)
+  historical_bonus  = min(0.10, avg_actual_gain * 0.05) for combos seen before
+  confidence_bonus  = (KB_safety_ratio - 0.5) * 0.05
+
+SAFETY GATE
+-----------
+Before scoring, each phase in a candidate is checked:
+  - KB history: any record with active_phaseP=1 and phase_safe=0 -> exclude
+  - Current run: if phase is active and run_summary.phaseP_safe=false -> exclude
+
+A phase failing safety is excluded from ALL combinations. Safety check runs
+BEFORE scoring. No unsafe combination is ever scored or recommended.
+
+LEARNING MECHANISM
+------------------
+Every run stores in KB:
+  p28_selected_combo     = recommended combo for next run (highest safe score)
+  p28_predicted_gain     = model prediction for current run's combo
+  p28_actual_gain        = sum of active phase benefits this run
+  p28_prediction_error   = |predicted - actual|
+  p28_combination_success = 1 if actual >= 0.5 * predicted
+
+Future runs load KB history -> compute average actual_gain per combo ->
+apply as historical_bonus. Combos with consistent positive results receive
+a bonus; combos with zero or negative results receive no bonus.
+
+WORKLOAD SPECIALIZATION
+-----------------------
+For each workload type (DEBUG, MEDIUM, HEAVY, hotspot, storm, etc.):
+  Filter KB records by workload_type, find combo with highest average
+  actual_gain -> output as workload_specific_recommendation.
+
+PU SPECIALIZATION
+-----------------
+Same approach filtered by mpi_ranks:
+  Filter KB records by mpi_ranks == current world_size, find best combo ->
+  output as pu_specific_recommendation.
+
+BOTTLENECK DETECTION
+--------------------
+From current run timings (ghost_exchange_time_s, migration_time_s,
+sync_time_s, force_time_s): max -> primary bottleneck label.
+Output in AI_REASONING.bottleneck_detected.
+
+OUTPUT BLOCKS
+-------------
+[AI_REASONING]
+  current_workload, current_pu_count, current_combination,
+  kb_records_analyzed, bottleneck_detected, candidates_evaluated,
+  safe_candidates, chosen_combination, predicted_gain_s, confidence,
+  rejected[0..2], reason, learning_status
+
+[GLOBAL_OPTIMIZATION]
+  selected_combination, expected_runtime_gain_s, actual_gain_current_run_s,
+  prediction_error_s, combination_confidence, combination_success,
+  workload_specific_recommendation, pu_specific_recommendation,
+  interaction_aware, history_learning
+
+[SELF_OPTIMIZING_PLATFORM]
+  active_combination, recommended_next_combination, primary_bottleneck,
+  workload_type, pu_count, ai_confidence, kb_records, strategies_evaluated,
+  controller_status, workload_specialized_rec, pu_specialized_rec,
+  safety_gate_active, determinism_preserved, physics_unchanged,
+  platform_status
+
+[PHASE28_VALIDATION]
+  physics_unchanged, determinism_valid, integration_ok, combination_valid,
+  knowledge_updated, ai_learning_valid, safety_gate_never_bypassed,
+  no_physics_modification, combination_success, validation
+
+KNOWLEDGE BASE EXTENSION
+------------------------
+KB columns: 70 -> 75 (+5)
+  from_csv_row guard: fields.size() >= 75
+
+New fields:
+  p28_selected_combo      string  recommended combination (e.g. "23+24+27")
+  p28_predicted_gain      double  model prediction for current combo (s)
+  p28_actual_gain         double  measured benefit from active phases (s)
+  p28_prediction_error    double  |predicted - actual|
+  p28_combination_success int     1=actual >= 0.5*predicted, 0=underperformed
+
+FLAG
+----
+--phase28  enables GlobalOptimizationManager (post-simulation only)
+
+HONEST IMPLEMENTATION NOTES
+----------------------------
+- Cold start: zero KB history -> historical_bonus = 0 for all combos.
+  Score = benefit_estimate - penalty + confidence_bonus only.
+  "cold_start" reported in AI_REASONING.learning_status.
+
+- Single-phase combos will outscore multi-phase at cold start due to
+  smaller interaction penalties. This is correct behavior.
+
+- Learning takes effect from run 2 onward as KB accumulates history.
+  Benefit improves non-linearly as history grows.
+
+- The recommended combination (p28_selected_combo in KB) is for the
+  NEXT run. It cannot improve the current run's performance.
+  Use [GLOBAL_OPTIMIZATION].selected_combination to plan next invocation.
+
+INTEGRATION
+-----------
+Phase 28 does NOT replace or disable Phases 20 (AI Advisor), 21 (Strategy
+Engine), or any other phase. It reads their outputs via KB and produces a
+meta-recommendation. All existing phase outputs continue to appear.
+
+The platform stack is:
+  KB (19B) -> AI Advisor (20) -> Strategy Engine (21) ->
+  Specialized Optimizers (22-27B) -> Global Manager (28)
+
+SAFETY INVARIANTS
+-----------------
+- Physics, forces, integration: unchanged. Phase 28 never calls simulation internals.
+- Determinism: Phase 28 is fully deterministic (same KB + same run -> same combo).
+- No MPI calls in Phase 28 analysis (rank==0 only).
+- Rollback: not applicable (Phase 28 makes no topology or state changes).
+
+BUILD
+-----
+build=clean June 2026 (exit 0; pre-existing C4267/C4266 warnings only)

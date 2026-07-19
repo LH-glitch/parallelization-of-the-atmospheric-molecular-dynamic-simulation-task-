@@ -1,0 +1,204 @@
+================================================================================
+PHASE 22: ADAPTIVE HEX REFINEMENT / COARSENING ANALYSIS
+Report generated: June 2026
+================================================================================
+
+SUMMARY
+-------
+Phase 22 implements an analysis-only layer that inspects the hex domain topology
+after each simulation run and recommends whether to refine (split) overloaded
+domains, coarsen (merge) underloaded clusters, or hold the current topology.
+
+Hard invariant: topology_unchanged=yes
+No domains are split, merged, or moved. No particles are redistributed.
+No physics, forces, integration, ownership, ghost comm, or MPI are modified.
+
+
+DESIGN GOALS
+------------
+1. Detect load imbalance in the hex domain grid.
+2. Generate deterministic split/merge plans for candidate domains.
+3. Score each plan (expected load reduction vs. communication overhead).
+4. Issue a recommendation that the AI Advisor (Phase 20) and Controller (Phase 21)
+   can accumulate evidence for over multiple runs.
+5. Write Phase 22 fields to the KB so the AI layer can learn when refinement
+   consistently improves performance.
+
+Why analysis-first:
+  The analysis runs in ConsoleApplication1.cpp AFTER run() returns and all MPI
+  collectives complete. It reads immutable data (kb_run_summary + params) and
+  cannot corrupt in-flight physics. If the analysis crashes, the KB record is
+  already safely persisted. Actual topology mutation (Phase 23) will only be
+  enabled after 10+ consistent KB records confirm benefit.
+
+
+DETECTION ALGORITHM
+-------------------
+Refinement candidate detection (load_ratio > 1.30):
+  - Estimate number of overloaded domains from aggregate load_ratio.
+  - Enumerate candidates deterministically: equatorial lat band first (spherical
+    atmosphere puts more particles at the equator), then outward by lat distance,
+    then lon=0,1,..., then z=0,1,...
+  - Cap at 25% of total domains to prevent over-fragmentation.
+
+Coarsening candidate detection (load_ratio < 0.70):
+  - Requires migration_time < 10% of total runtime (low particle flux).
+  - One cluster: polar region (lat=0, lon=0, z=0) with up to 6 neighbors.
+    Polar regions carry fewer particles in a spherical atmospheric simulation.
+
+Both detectors run even when the other fires; make_decision() picks the best.
+
+
+DETERMINISM
+-----------
+All IDs and plans are pure functions of geometry:
+
+  domain_id(lat, lon, z)     = lat * num_lon * num_z + lon * num_z + z
+  child_id(parent, idx)      = parent * 2 + idx       (2-way split)
+  cluster_id                 = center_hex_id
+  neighbor list              = sorted ascending by domain_id
+
+Given identical (num_lat_bands, num_lon_sectors, num_z_layers, N, mpi_ranks,
+kb_run_summary timing fields), Phase 22 produces byte-identical output every run.
+No clock reads, no random numbers, no inter-rank communication.
+
+
+SPLIT PLAN SCORING
+------------------
+For each refinement candidate (2-way lat split):
+  - expected_particle_distribution = 50% per child (uniform estimate)
+  - expected_extra_boundary_percent = 16.7%  (1 new boundary / 6 original faces)
+  - expected_load_reduction_percent = (excess / load_ratio) * 50%
+  - net_benefit = load_reduction - extra_boundary
+
+A split is recommended (decision=refine) when:
+  net_benefit > 0.0 AND split_safe=yes (total_domains * 2 <= 1024)
+
+MERGE PLAN SCORING
+------------------
+For a coarsening cluster of size N+1 (center + N neighbors):
+  - expected_communication_reduction_percent = (N / (N+1)) * 100
+  - expected_load_increase_percent = N * 100
+  - net_benefit = comm_reduction - load_increase
+
+A merge is almost never net-positive (load increases dominate) unless the
+simulation is severely underloaded. This is intentional: coarsening is rare.
+
+
+OUTPUT BLOCKS
+-------------
+[HEX_REFINEMENT_CANDIDATES]
+  - total_domains, avg_particles_per_domain, estimated_max_particle_ratio
+  - load_ratio, refine_threshold, candidate_count, refinement_triggered
+  - per-candidate: hex_id, lat_band, lon_sector, z_layer, est_load_ratio, split_safe
+
+[HEX_SPLIT_PLAN]
+  - plan_count; per plan: parent_hex_id, child_count, child_ids, particle_distribution,
+    extra_boundary_pct, load_reduction_pct, split_safe
+
+[HEX_COARSENING_CANDIDATES]
+  - load_ratio, coarsen_threshold, cluster_count, coarsening_triggered
+  - per cluster: cluster_id, center_lat/lon/z, neighbor_count, merge_safe
+
+[HEX_MERGE_PLAN]
+  - plan_count; per plan: cluster_id, center_hex_id, neighbor_count,
+    comm_reduction_pct, load_increase_pct, merge_safe
+
+[HEX_TOPOLOGY_DECISION]
+  - decision (refine|coarsen|hold), confidence, reason, expected_net_benefit_percent
+  - topology_unchanged=yes (hard invariant)
+  - automatic_control_enabled=no (hard invariant)
+  - phase22_recommendation, phase22_confidence, phase22_expected_benefit,
+    phase22_controller_ready=yes
+
+[PHASE22_VALIDATION]
+  - topology_unchanged=yes, physics_unchanged=yes, ownership_unchanged=yes
+  - split_plan_deterministic=yes, merge_plan_deterministic=yes
+  - kb_fields_written=yes
+  - determinism_valid, integration_ok, phase22_validation
+
+
+KNOWLEDGE BASE INTEGRATION
+---------------------------
+Five new fields appended to optimization_knowledge_base.csv (backward-compatible):
+  active_phase22           -- 1 if --phase22 was passed
+  phase22_decision         -- refine | coarsen | hold | ""
+  phase22_candidate_count  -- estimated overloaded domain count
+  phase22_expected_benefit -- net_benefit_percent from make_decision()
+  phase22_recommendation   -- enable_refinement | enable_coarsening | continue
+
+Old 34-column rows still load correctly (new fields default to 0/"").
+New rows have 39 columns.
+
+AI ADVISOR INTEGRATION (Phase 20/21)
+--------------------------------------
+When --phase21 --phase22 are both passed, [SELF_OPTIMIZING_ENGINE] gains:
+  phase22_recommendation     -- advisory from this run's analysis
+  phase22_confidence         -- analyzer confidence
+  phase22_expected_benefit   -- expected net benefit percent
+  phase22_controller_ready=yes  -- the advisory loop is wired
+
+Phase 21 does NOT act on Phase 22 recommendations. The controllable_phases()
+list in strategy_engine.h does not include phase22. Phase 22 is purely advisory
+until Phase 23 is implemented and validated.
+
+
+PREREQUISITES FOR PHASE 23 (actual topology mutation)
+------------------------------------------------------
+Before Phase 23 may split or merge any domain:
+1. Per-domain particle counts must be exposed from simulation.cpp (not estimates).
+2. A mid-step boundary condition must be proved safe (no double-counting).
+3. The deterministic per-particle RNG must survive domain re-assignment.
+4. Ghost-zone rebuild after split must produce the same neighbor list as a cold
+   start with the new topology.
+5. At least 10 KB records with phase22_decision=refine and
+   phase22_expected_benefit > 5.0, with integration_ok=yes on the following run.
+
+
+BUILD STATUS
+------------
+Clean build: June 2026
+New errors: 0
+New warnings: 0
+Pre-existing warnings unchanged: C4267 (size_t to int), C4566 (unicode literals)
+in atmosphere_analyzer.cpp, simulation.cpp, grid.cpp, flow_tracker.cpp.
+
+
+FILES ADDED / MODIFIED
+-----------------------
+NEW:      hex_analysis.h                     -- HexRefinementAnalyzer header-only class
+NEW:      benchmark_phase22_hex_analysis.ps1 -- 4 configs x N PU benchmark script
+NEW:      PHASE22_HEX_ADAPTATION_REPORT.txt  -- this file
+
+MODIFIED: knowledge_base.h
+            + active_phase22, phase22_decision, phase22_candidate_count,
+              phase22_expected_benefit, phase22_recommendation fields
+            + CSV header: 34 -> 39 columns
+            + to_csv_row() / from_csv_row() updated (backward-compatible)
+
+MODIFIED: ConsoleApplication1.cpp
+            + #include "hex_analysis.h"
+            + --phase22 argument parsed
+            + P22Results struct + HexRefinementAnalyzer call (pre-Phase-19B)
+            + Phase 22 KB fields filled in Phase 19B block
+            + Phase 22 advisory fields appended to [SELF_OPTIMIZING_ENGINE]
+            + Phase 22 output blocks before MPI_Finalize()
+
+
+BENCHMARK USAGE
+---------------
+Quick check (1 debug run, show all blocks):
+  .\benchmark_phase22_hex_analysis.ps1 -CheckHexOnly
+
+Standard benchmark (4 configs, 4 PU counts):
+  .\benchmark_phase22_hex_analysis.ps1
+
+Hotspot workload to trigger refine decision:
+  .\benchmark_phase22_hex_analysis.ps1 -Workload hotspot
+
+Custom PU counts:
+  .\benchmark_phase22_hex_analysis.ps1 -Ranks 1,2,4,8,16
+
+================================================================================
+END OF REPORT
+================================================================================

@@ -1,0 +1,58 @@
+================================================================================
+SOURCE AUDIT RESULT -- Task 6 (Final Submission Preparation)
+Date: 2026-07-19
+================================================================================
+
+SCOPE: This task (Task 6) is submission-packaging only. No source file was
+edited during this task. This audit confirms that.
+
+Grep for leftover debug/temp markers across all .cpp/.h files
+(patterns: DEBUG_P35, TODO_TASK, FIXME_TEMP, XXX_REMOVE): NONE FOUND.
+(DEBUG_P35 was a temporary diagnostic added and then removed within Task 5,
+ prior to this task; its absence is confirmed here.)
+
+Files touched THIS task: none (.cpp/.h). Only new artifacts created:
+  - ConsoleApplication1/run_hybrid_thread_matrix.ps1   (new benchmark-orchestration script)
+  - ConsoleApplication1/make_charts.ps1                (new chart-generation script)
+  - x64/Release/hybrid_thread_matrix_results/*         (new benchmark output, additive)
+  - x64/Release/Final_Submission/*                     (this submission package)
+None of these affect ConsoleApplication1.exe's behavior; the binary used for
+every benchmark in this task is the same one built from the unmodified
+source tree carried over from Task 5's final state.
+
+Cumulative source changes across the whole task series (Tasks 1-5, for
+context -- NOT made in this task):
+  - domain_decomposition.h/.cpp: ghost_comm_fallback_triggered_,
+    ghost_blocking_mpi_wait_time_s_ (Task 5), get_potential_migration_peer_ranks()
+    reuse for ghost peer discovery, independent ghost-safety oracle repair.
+  - simulation.h/.cpp: RUNTIME_COMPONENT_BREAKDOWN, AI_OVERHEAD_BREAKDOWN,
+    CPU_UTILIZATION, GHOST_WAIT_BREAKDOWN, LOAD_IMBALANCE_DETAIL timers and
+    print blocks (all additive, read-only instrumentation); migration static
+    peer-set integration.
+  - params.h: migration_mode, ghost_comm_mode, ghost_safety_mode CLI-exposed
+    fields (all default to legacy/safe values, confirmed in build_validation.txt).
+  - ConsoleApplication1.cpp: corresponding CLI flag parsing for the above.
+All of the above were validated, in their respective tasks, against physical
+checksums, particle conservation, and RuntimeAIManager compatibility before
+being accepted; none were modified, reverted, or extended in this task.
+
+Stray-file check (x64/Release, non-result directories):
+  bench_256domains, bench_513domains, bench_ghost_safety_513 -- raw per-run
+    logs and rank output directories from Task 1's controlled/ghost-safety
+    benchmarks. PRESERVED (not deleted per this task's scope restrictions);
+    referenced by controlled_benchmark_results and ghost_safety_benchmark_results.
+  id_smoke.txt, smoke_test/ -- small leftover scratch artifacts from early
+    task iterations, harmless, left in place (not deleted; scope restriction
+    forbids deleting previous benchmark results, and these are not proven to
+    be disposable scratch vs. a referenced artifact, so left untouched out of
+    caution).
+  bench_hybrid_thread_matrix/, bench_hw_sw_scaling/, bench_ai_overhead/ --
+    raw per-run logs backing this task's and Task 4/5's *_results directories
+    (the *_results directories are the copied, stable, citable versions).
+
+CONCLUSION: no incomplete or stray temporary SOURCE changes exist. The
+project is in a clean, fully-built, fully-validated state suitable for
+submission.
+================================================================================
+END
+================================================================================

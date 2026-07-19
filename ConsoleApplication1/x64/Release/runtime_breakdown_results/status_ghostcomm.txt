@@ -1,0 +1,21 @@
+﻿START 2026-07-18T14:05:04.1746181-07:00
+STAGE A_legacy START 2026-07-18T14:05:04.1887159-07:00
+CMD mpiexec -n 16 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved --ghost-comm-mode legacy
+STAGE A_legacy END 2026-07-18T14:06:21.2677648-07:00 elapsed_s=77.0630591 exit=0 completed=True
+STAGE BCD_improved_1 START 2026-07-18T14:06:21.2797813-07:00
+CMD mpiexec -n 16 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved --ghost-comm-mode improved
+STAGE BCD_improved_1 END 2026-07-18T14:07:27.3696793-07:00 elapsed_s=66.0845866 exit=0 completed=True
+STAGE BCD_improved_2 START 2026-07-18T14:07:27.3754941-07:00
+CMD mpiexec -n 16 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved --ghost-comm-mode improved
+STAGE BCD_improved_2 END 2026-07-18T14:08:33.3007643-07:00 elapsed_s=65.9213568 exit=0 completed=True
+STAGE BCD_improved_3 START 2026-07-18T14:08:33.3048997-07:00
+CMD mpiexec -n 16 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved --ghost-comm-mode improved
+STAGE BCD_improved_3 END 2026-07-18T14:09:37.6578916-07:00 elapsed_s=64.3503096 exit=0 completed=True
+STAGE E_8pu_legacy START 2026-07-18T14:09:37.6619087-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved --ghost-comm-mode legacy
+STAGE E_8pu_legacy END 2026-07-18T14:10:36.3200550-07:00 elapsed_s=58.644202 exit=0 completed=True
+STAGE E_8pu_improved START 2026-07-18T14:10:36.3237955-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved --ghost-comm-mode improved
+STAGE E_8pu_improved END 2026-07-18T14:11:34.8515862-07:00 elapsed_s=58.5308337 exit=0 completed=True
+ALL STAGES DONE 2026-07-18T14:11:34.8600327-07:00
+SUMMARY A=True B=True C=True D=True E_legacy=True E_improved=True

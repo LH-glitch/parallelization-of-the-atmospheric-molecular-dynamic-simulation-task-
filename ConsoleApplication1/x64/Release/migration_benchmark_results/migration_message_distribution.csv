@@ -1,0 +1,7 @@
+run,mode,ranks,messages_1_particle,messages_2_to_4,messages_5_to_16,messages_17_to_64,messages_over_64,percent_messages_small,percent_bytes_in_small_messages,average_particles_per_message,maximum_particles_per_message,global_message_count,global_payload_bytes
+A_legacy_baseline,legacy,16,2153,127,0,0,0,100,56.53,1.058,4,2280,709824
+B_legacy_instrumented,legacy,16,2153,127,0,0,0,100,56.53,1.058,4,2280,709824
+C_improved_1,improved,16,2153,127,0,0,0,100,56.53,1.058,4,2280,709824
+D_improved_2,improved,16,2153,127,0,0,0,100,56.53,1.058,4,2280,709824
+E_improved_3,improved,16,2153,127,0,0,0,100,56.53,1.058,4,2280,709824
+F_8pu_improved,improved,8,1176,99,0,0,0,100,61.32,1.081,4,1275,365920

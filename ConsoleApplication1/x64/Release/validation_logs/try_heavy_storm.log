@@ -1,0 +1,182 @@
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+[Rank 1] started out of 2
+[Rank 0] started out of 2
+[Rank 1] after MPI_Init
+[Rank 0] after MPI_Init
+[Rank 1] world_size=2
+[Rank 0] world_size=2
+[Rank 1] entering initialization barrier
+[Rank 0] entering initialization barrier
+[Rank 0] passed initialization barrier
+[Rank 1] passed initialization barrier
+OMP_NUM_THREADS_env=unset
+omp_get_max_threads=16
+[DEBUG] domain_mode=0 auto_tune_hex=0
+
+====== BENCHMARK CONFIGURATION ======
+Selected workload: HEAVY
+  N = 50000
+  steps = 1000
+
+Selected domain mode: SMALL
+  LAT = 4, LON = 4, VERT = 2
+  total domains = 32
+Domain shape = HEXAGONAL_COLUMNS
+HEX_Q = 4, HEX_R = 4, VERTICAL_LAYERS = 2
+total domains = 32
+======================================
+
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 18 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+hex_q=4
+hex_r=4
+vertical_layers=1
+covered_cells=128
+uncovered_cells=0
+duplicate_cells=0
+coverage_percent=100.00
+neighbor_errors=0
+domains_with_no_sample_hits=0
+valid=yes
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 18 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+hex_q=4
+hex_r=4
+vertical_layers=1
+covered_cells=128
+uncovered_cells=0
+duplicate_cells=0
+coverage_percent=100.00
+neighbor_errors=0
+domains_with_no_sample_hits=0
+valid=yes
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 1] handles domains 0 -> 9
+[Rank 1] world_size=2
+Rank 1 owns domains: 0 1 2 3 4 5 6 8
+Rank 1 local owned particles: 24963
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 500 particles -> output/particles/
+[Rank 1] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=100000.000
+[LB] total_predicted_load=110000.000
+[LB] predicted_rank_load min=54927.400 max=55072.600 avg=55000.000
+[LB] predicted_movers=34
+[LB] cross_rank_edges before=7 after=7 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=8 valid=yes
+[LB] rank=0 domains_owned=8 particles_owned=50074
+[LB_VALIDATE] rank=1 domains=8 valid=yes
+[LB] rank=1 domains_owned=8 particles_owned=49926
+[Rank 0] handles domains 7 -> 16
+[Rank 0] world_size=2
+Rank 0 owns domains: 7 9 10 11 12 13 14 15
+Rank 0 local owned particles: 25037
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 500 particles -> output/particles/
+[Rank 0] entering pre-loop barrier
+[Rank 1] entering simulation loop
+[Rank 0] entering simulation loop
+[Rank 1] Simulation start
+[Rank 0] Simulation start
+[VERIFY_START] actual_N=50000
+[VERIFY_START] actual_steps=1000
+[VERIFY_START] actual_total_particles_initialized=50000
+[VERIFY_START] actual_total_domains=16
+[VERIFY_START] actual_workload_enum=HEAVY
+[DIR_GHOST_CONFIG]
+filtering_enabled=no
+prediction_horizon_steps=3
+full_sync_interval_steps=10
+
+job aborted:
+[ranks] message
+
+[0] process exited without calling finalize
+
+[1] terminated
+
+---- error analysis -----
+
+[0] on DESKTOP-B5JPEF9
+./ConsoleApplication1.exe ended prematurely and may have crashed. exit code 143
+
+---- error analysis -----

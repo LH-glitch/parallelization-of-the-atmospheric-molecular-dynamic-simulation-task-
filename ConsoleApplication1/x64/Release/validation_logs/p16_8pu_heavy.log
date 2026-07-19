@@ -1,0 +1,596 @@
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): ./ConsoleApplication1.exe
+[Rank 7] started out of 8
+[Rank 6] started out of 8
+[Rank 5] started out of 8
+[Rank 7] after MPI_Init
+[Rank 3] started out of 8
+[Rank 6] after MPI_Init
+[Rank 4] started out of 8
+[Rank 1] started out of 8
+[Rank 5] after MPI_Init
+[Rank 7] world_size=8
+[Rank 3] after MPI_Init
+[Rank 6] world_size=8
+[Rank 2] started out of 8
+[Rank 0] started out of 8
+[Rank 4] after MPI_Init
+[Rank 1] after MPI_Init
+[Rank 5] world_size=8
+[Rank 7] entering initialization barrier
+[Rank 3] world_size=8
+[Rank 6] entering initialization barrier
+[Rank 2] after MPI_Init
+[Rank 0] after MPI_Init
+[Rank 4] world_size=8
+[Rank 1] world_size=8
+[Rank 5] entering initialization barrier
+[Rank 3] entering initialization barrier
+[Rank 2] world_size=8
+[Rank 0] world_size=8
+[Rank 4] entering initialization barrier
+[Rank 1] entering initialization barrier
+[Rank 2] entering initialization barrier
+[Rank 0] entering initialization barrier
+[Rank 0] passed initialization barrier
+[Rank 1] passed initialization barrier
+[Rank 4] passed initialization barrier
+[Rank 2] passed initialization barrier
+[Rank 3] passed initialization barrier
+[Rank 5] passed initialization barrier
+[Rank 7] passed initialization barrier
+[Rank 6] passed initialization barrier
+OMP_NUM_THREADS_env=unset
+omp_get_max_threads=16
+[DEBUG] domain_mode=0 auto_tune_hex=0
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 18 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+hex_q=4
+hex_r=4
+vertical_layers=1
+covered_cells=128
+uncovered_cells=0
+duplicate_cells=0
+coverage_percent=100.00
+neighbor_errors=0
+domains_with_no_sample_hits=0
+valid=yes
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 18 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+hex_q=4
+hex_r=4
+vertical_layers=1
+covered_cells=128
+uncovered_cells=0
+duplicate_cells=0
+coverage_percent=100.00
+neighbor_errors=0
+domains_with_no_sample_hits=0
+valid=yes
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 18 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+hex_q=4
+hex_r=4
+vertical_layers=1
+covered_cells=128
+uncovered_cells=0
+duplicate_cells=0
+coverage_percent=100.00
+neighbor_errors=0
+domains_with_no_sample_hits=0
+valid=yes
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 18 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+hex_q=4
+hex_r=4
+vertical_layers=1
+covered_cells=128
+uncovered_cells=0
+duplicate_cells=0
+coverage_percent=100.00
+neighbor_errors=0
+domains_with_no_sample_hits=0
+valid=yes
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 18 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 18 MB
+======================================
+
+[HEX_VERIFY]
+hex_q=4
+total_domains=16
+hex_r=4
+hex_q=4
+vertical_layers=1
+hex_r=4
+covered_cells=128
+vertical_layers=1
+uncovered_cells=0
+covered_cells=128
+duplicate_cells=0
+uncovered_cells=0
+coverage_percent=100.00
+duplicate_cells=0
+neighbor_errors=0
+coverage_percent=100.00
+domains_with_no_sample_hits=0
+neighbor_errors=0
+valid=yes
+domains_with_no_sample_hits=0
+valid=yes
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 18 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+hex_q=4
+hex_r=4
+vertical_layers=1
+covered_cells=128
+uncovered_cells=0
+duplicate_cells=0
+coverage_percent=100.00
+neighbor_errors=0
+domains_with_no_sample_hits=0
+valid=yes
+
+====== BENCHMARK CONFIGURATION ======
+Selected workload: HEAVY
+  N = 50000
+  steps = 1000
+
+Selected domain mode: SMALL
+  LAT = 4, LON = 4, VERT = 2
+  total domains = 32
+Domain shape = HEXAGONAL_COLUMNS
+HEX_Q = 4, HEX_R = 4, VERTICAL_LAYERS = 2
+total domains = 32
+======================================
+
+[DEBUG] params.summary_only=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 18 MB
+======================================
+
+[HEX_VERIFY]
+total_domains=16
+hex_q=4
+hex_r=4
+vertical_layers=1
+covered_cells=128
+uncovered_cells=0
+duplicate_cells=0
+coverage_percent=100.00
+neighbor_errors=0
+domains_with_no_sample_hits=0
+valid=yes
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=50000 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=400000.000
+[LB] total_predicted_load=440000.000
+[LB] predicted_rank_load min=54375.200 max=56100.000 avg=55000.000
+[LB] predicted_movers=168
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=50584
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=49440
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=49880
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=49432
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=51008
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=49824
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=49672
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=50160
+[FALLBACK_PARTICLE_MAP_REBUILT] local_particles=6323 assign_ok=yes
+[FALLBACK_VALIDATION_FINAL] local_ownership_ok=yes no_snapshot=yes buffers_empty=yes
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 7] handles domains 14 -> 16
+[Rank 7] world_size=8
+Rank 7 owns domains: 14 15
+Rank 7 local owned particles: 6270
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 500 particles -> output/particles/
+[Rank 7] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 6] handles domains 12 -> 14
+[Rank 6] world_size=8
+Rank 6 owns domains: 12 13
+Rank 6 local owned particles: 6209
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 500 particles -> output/particles/
+[Rank 6] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 2] handles domains 4 -> 6
+[Rank 2] world_size=8
+Rank 2 owns domains: 4 5
+Rank 2 local owned particles: 6235
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 500 particles -> output/particles/
+[Rank 2] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 1] handles domains 2 -> 4
+[Rank 1] world_size=8
+Rank 1 owns domains: 2 3
+Rank 1 local owned particles: 6180
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 500 particles -> output/particles/
+[Rank 1] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 4] handles domains 8 -> 10
+[Rank 4] world_size=8
+Rank 4 owns domains: 8 9
+Rank 4 local owned particles: 6376
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 500 particles -> output/particles/
+[Rank 4] entering pre-loop barrier
+[Rank 0] handles domains 0 -> 2
+[Rank 0] world_size=8
+Rank 0 owns domains: 0 1
+Rank 0 local owned particles: 6323
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 500 particles -> output/particles/
+[Rank 0] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 3] handles domains 6 -> 8
+[Rank 3] world_size=8
+Rank 3 owns domains: 6 7
+Rank 3 local owned particles: 6179
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 500 particles -> output/particles/
+[Rank 3] entering pre-loop barrier
+
+=== INITIALIZING ATMOSPHERE ANALYZER ===
+Created analysis directories
+Initialized atmosphere analysis
+Height bins: 20
+Latitude bins: 36
+Longitude bins: 36
+Sectors: 32 (4 lat × 4 lon × 2 layers)
+========================================
+
+[Rank 5] handles domains 10 -> 12
+[Rank 5] world_size=8
+Rank 5 owns domains: 10 11
+Rank 5 local owned particles: 6228
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+Particle tracking initialized: 500 particles -> output/particles/
+[Rank 5] entering pre-loop barrier
+[Rank 3] entering simulation loop
+[Rank 0] entering simulation loop
+[Rank 4] entering simulation loop
+[Rank 7] entering simulation loop
+[Rank 6] entering simulation loop
+[Rank 1] entering simulation loop
+[Rank 2] entering simulation loop
+[Rank 5] entering simulation loop
+[Rank 3] Simulation start
+[Rank 0] Simulation start
+[Rank 4] Simulation start
+[Rank 7] Simulation start
+[Rank 6] Simulation start
+[Rank 1] Simulation start
+[Rank 2] Simulation start
+[Rank 5] Simulation start
+[VERIFY_START] actual_N=50000
+[VERIFY_START] actual_steps=1000
+[VERIFY_START] actual_total_particles_initialized=50000
+[VERIFY_START] actual_total_domains=16
+[VERIFY_START] actual_workload_enum=HEAVY
+[DIR_GHOST_CONFIG]
+filtering_enabled=no
+prediction_horizon_steps=3
+full_sync_interval_steps=10
+
+job aborted:
+[ranks] message
+
+[0] process exited without calling finalize
+
+[1-7] terminated
+
+---- error analysis -----
+
+[0] on DESKTOP-B5JPEF9
+./ConsoleApplication1.exe ended prematurely and may have crashed. exit code 143
+
+---- error analysis -----

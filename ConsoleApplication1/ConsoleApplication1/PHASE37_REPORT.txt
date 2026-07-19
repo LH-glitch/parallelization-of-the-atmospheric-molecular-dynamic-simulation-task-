@@ -1,0 +1,220 @@
+================================================================================
+PHASE 37: AUTONOMOUS AI RUNTIME CONTROLLER — IMPLEMENTATION REPORT
+================================================================================
+Project : Gaz_cl4_BalancedEnergy2 (MPI+OpenMP Atmospheric MD Simulation)
+Location: ConsoleApplication1\ConsoleApplication1\
+Date    : 2026-07-03
+Build   : Clean (0 errors, warnings pre-existing)
+Flag    : --phase37   (optional; also --disable-ai-control)
+================================================================================
+
+OVERVIEW
+--------
+Phase 37 transforms the AI stack from advisory-only to a live runtime controller.
+At every eval_window_steps (default 50), it:
+  1. Computes a window reward from current timing fractions and load balance
+  2. Looks up the ai_combo_table.csv for the best known combo in the current context
+  3. Applies the combo as actual phase flag changes mid-run (SWITCH_COMBO)
+  4. Rolls back to the last known good combo if 3 consecutive windows worsen by >=10%
+  5. Broadcasts all decisions via MPI_Bcast so all ranks stay in sync
+
+Phase 37 runs AFTER Phase 33 (Q-learning) inside the step loop; its decisions
+override Phase 33 flag changes for the same window.
+
+
+PHASES CONTROLLED (10-bit bitmask, same as Phase 36)
+-----------------------------------------------------
+  Bit 0  = Phase 8   (Adaptive Ghost Shrink)
+  Bit 1  = Phase 12  (Domain Redistribution)
+  Bit 2  = Phase 23  (Per-Domain Bidirectional Ghost)
+  Bit 3  = Phase 27  (Adaptive Hex Split/Merge)
+  Bit 4  = Phase 29  (Ghost Communication Scheduling)
+  Bit 5  = Phase 30  (Velocity-Based Ghost Width)
+  Bit 6  = Phase 31  (Receiver Migration Prediction)
+  Bit 7  = Phase 31B (Gaussian Migration Model)
+  Bit 8  = Phase 32  (Multi-Neighbor Split/Merge)
+  Bit 9  = Phase 35  (Non-Blocking Ghost Overlap)
+
+
+DECISION PROCESS (per eval window)
+-----------------------------------
+1. Compute window metrics:
+     ghost_frac = delta_ghost_time / max(delta_total, 1e-12)
+     mig_frac   = delta_mig_time   / max(delta_total, 1e-12)
+     load_cv    = std::abs(load_ratio - 1.0)   [clamped to [0,1]]
+     reward     = (1-ghost_frac)*25 + (1-mig_frac)*25 + (1-load_cv)*10
+                  + 15 - active_phases * 0.5
+
+2. Rollback check:
+     if reward < prev_window_reward * 0.90 → increment consecutive_worse_counter
+     else → reset counter; update last_good_combo and last_good_reward
+     if counter >= rollback_threshold (3) → action = ROLLBACK
+
+3. Combo search (if not rolling back):
+     Scan ai_combo_table.csv entries for current context_key.
+     Eligible entry: val_fail==0 AND confidence >= p37_min_confidence (0.40).
+     Confidence = min(1.0, trials/5.0)  → requires >=2 trials to act.
+     Select entry with highest avg_reward.
+     If chosen combo != current combo → action = SWITCH_COMBO, else NOOP.
+
+4. Apply:
+     Flip params.enable_phaseX flags according to new combo bits.
+     Broadcast new combo to all MPI ranks.
+     Record P37Decision for output block and RunSummary.
+
+
+CONTEXT KEY FORMAT
+------------------
+  "pu=<world_size>_wl=<workload_label>"
+
+workload_label = params.workload_label, set in ConsoleApplication1.cpp immediately
+after benchmark_preset is computed. This matches Phase 36's context key exactly,
+allowing Phase 37 to exploit Phase 36's learned combo table.
+
+  Example: "pu=8_wl=DEBUG"   (debug workload, 8 MPI ranks)
+           "pu=2_wl=HEAVY"   (heavy workload, 2 MPI ranks)
+
+
+KEY PARAMETERS (params.h)
+--------------------------
+  enable_phase37         = false    (CLI: --phase37)
+  disable_ai_control     = false    (CLI: --disable-ai-control; logs only)
+  p37_eval_window_steps  = 50       (steps per evaluation window)
+  p37_rollback_threshold = 3        (consecutive bad windows before rollback)
+  p37_min_confidence     = 0.40     (min(1.0, trials/5.0) >= 0.40 → >=2 trials)
+  workload_label         = "standard"  (overridden from benchmark_preset.label)
+
+
+FILES MODIFIED
+--------------
+  params.h           — Phase 37 parameters + workload_label field
+  simulation.h       — P37ComboRec, P37Decision structs; RunSummary fields;
+                        private simulation member variables
+  simulation.cpp     — Phase 37 step-loop eval block + RunSummary fill
+  knowledge_base.h   — 7 KB fields (cols 145-151), header, to_csv_row,
+                        from_csv_row (guard >= 152 for 152-field rows)
+  ConsoleApplication1.cpp — CLI flag parsing, workload_label assignment,
+                             KB fill, output blocks
+
+
+KNOWLEDGE BASE FIELDS (7 new fields, 0-indexed cols 145-151)
+--------------------------------------------------------------
+  Col  Field                      Type    Notes
+  ---  -------------------------  ------  --------------------------------
+  145  active_phase37             int     1 when Phase 37 ran
+  146  p37_phase_changes          int     number of SWITCH_COMBO events
+  147  p37_parameter_changes      int     reserved (always 0 for now)
+  148  p37_rollbacks              int     number of rollback events
+  149  p37_current_configuration  string  pipe-separated phases at run end
+  150  p37_confidence             double  confidence of last chosen combo
+  151  p37_validation             int     1 = integration_ok + no unsafe acts
+
+Total KB columns: 152 (Phases 8-37)
+
+
+OUTPUT BLOCKS (rank 0 only)
+----------------------------
+[AI_RUNTIME_DECISION]          — printed per eval window with action taken
+  window, bottleneck, expected_gain, chosen_action, reason, confidence,
+  safe_switch, prev_configuration, new_configuration, reward
+
+[AI_RUNTIME_MANAGER]           — summary at end of run
+  enabled, disable_ai_control, memory_loaded, context_key,
+  total_windows_evaluated, phase_changes, parameter_changes, rollbacks,
+  current_configuration, confidence, physics_changed, safe_switching
+
+[AI_RUNTIME_VALIDATION]        — final validation block
+  integration_ok, determinism_valid, physics_changed, decisions_logged,
+  every_decision_reversible, ai_runtime_validation
+
+
+VALIDATION RESULTS
+------------------
+1PU test  (--workload debug --phase8 --phase12 --phase37):
+  memory_loaded=no (no prior combo table for pu=1_wl=DEBUG)
+  action=NOOP, ai_runtime_validation=yes  ✓
+
+2PU test  (--workload debug --phase8 --phase12 --phase36 --phase37 --ai-combo-memory):
+  memory_loaded=yes, context_key=pu=2_wl=DEBUG
+  confidence too low (trials < 2) → action=NOOP, ai_runtime_validation=yes  ✓
+
+8PU test  (2 Phase 36 runs first to build trials=2, then Phase 37):
+  memory_loaded=yes, context_key=pu=8_wl=DEBUG
+  window=1 : SWITCH_COMBO, prev=Phase8|Phase12, new=Phase8|Phase12|Phase29|Phase35
+  confidence=0.4000, reason=higher_avg_reward_in_table
+  p37_phase_changes=1, p37_rollbacks=0, ai_runtime_validation=yes  ✓
+
+Raw KB verification (0-indexed positions in last row):
+  [145] active_phase37             = 1
+  [146] p37_phase_changes          = 1
+  [147] p37_parameter_changes      = 0
+  [148] p37_rollbacks              = 0
+  [149] p37_current_configuration  = Phase8|Phase12|Phase29|Phase35
+  [150] p37_confidence             = 0.4000
+  [151] p37_validation             = 1
+
+
+TEST COMMANDS
+-------------
+# Prerequisite: build at least 2 Phase 36 runs so ai_combo_table.csv has trials >= 2
+$EXE = "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe"
+
+# Build combo table (run twice for confidence >= 0.40):
+mpiexec -n 8 $EXE --workload debug --phase8 --phase12 --phase36 --ai-combo-memory
+mpiexec -n 8 $EXE --workload debug --phase8 --phase12 --phase36 --ai-combo-memory
+
+# Run Phase 37 (reads combo table, switches mid-run):
+mpiexec -n 8 $EXE --workload debug --phase8 --phase12 --phase36 --phase37 --ai-combo-memory
+
+# Run Phase 37 only (without Phase 36 managing per-step):
+mpiexec -n 8 $EXE --workload debug --phase8 --phase12 --phase37 --ai-combo-memory
+
+# Disable actual control (observe-only mode):
+mpiexec -n 8 $EXE --workload debug --phase8 --phase12 --phase37 --ai-combo-memory --disable-ai-control
+
+# Full stack (all prior phases + Phase 37):
+mpiexec -n 8 $EXE --workload debug --phase8 --phase12 --phase23 --phase27 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --phase36 --phase37 --ai-combo-memory --phase33 --phase33b --phase34
+
+# Heavy benchmark (N=50000, steps=1000):
+mpiexec -n 8 $EXE --workload heavy --N 50000 --steps 1000 --phase8 --phase12 --phase36 --phase37 --ai-combo-memory
+
+
+DESIGN DECISIONS
+----------------
+- Phase 37 reads ai_combo_table.csv (Phase 36's file), not its own file. This
+  leverages Phase 36's existing learning without a separate memory file.
+
+- Combo search is context-scoped (pu + workload), so 2-PU decisions do not
+  pollute 8-PU table entries.
+
+- MPI_Bcast (rank 0 → all) ensures all ranks flip the same flags simultaneously,
+  preserving determinism.
+
+- Rollback target is last_good_combo (not the initial combo). If the initial run
+  was already well-optimised, rollback naturally returns to it.
+
+- p37_min_confidence = 0.40 corresponds to exactly 2 trials (min(1.0,2/5)=0.40).
+  This prevents acting on a single-sample outlier.
+
+- Parameter changes (p37_parameter_changes) are reserved at 0 for now. Phase 34
+  already tunes parameters; Phase 37 focuses on phase-combination switching only.
+
+
+HONEST LIMITATIONS
+------------------
+- At debug scale (N=1000, steps=100), the eval window (50 steps) is large relative
+  to total steps, so only 1-2 windows occur per run. Effectiveness is best measured
+  at production scale (N=50000+, steps=1000+).
+
+- The combo table must have prior entries (>=2 trials) before Phase 37 can act.
+  Cold starts always produce NOOP.
+
+- Phase 37 does not tune individual parameters (thresholds, intervals, widths) —
+  that remains Phase 34's domain.
+
+- The `physics_changed=no` label in the output refers to the physical MD model
+  remaining unchanged. Only algorithmic phase activation changes.
+
+================================================================================
+END OF PHASE 37 REPORT
+================================================================================

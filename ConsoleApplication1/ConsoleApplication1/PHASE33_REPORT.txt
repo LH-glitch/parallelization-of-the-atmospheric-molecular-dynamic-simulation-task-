@@ -1,0 +1,142 @@
+PHASE 33 REPORT: AI Optimization Manager (Q-Learning)
+========================================================
+Build: clean (June 2026)
+Flag: --phase33
+
+GOAL
+----
+Replace rule-based optimization decisions with a real online Q-learning agent
+that continuously learns which phases to enable/disable/tune at runtime.
+
+DESIGN
+------
+Algorithm: Tabular Q-learning (no neural networks, no external libraries)
+States:    5 discretized metrics x 3 bins each = 3^5 = 243 states
+Actions:   12 phase control decisions (see ACTION SPACE below)
+Updates:   Online, every eval_window steps (default 50)
+Warmup:    2 windows of observation before first action
+
+STATE ENCODING
+--------------
+Metric 0: ghost_frac      = timing_ghost / total_wall (3 bins: <0.20, 0.20-0.40, >0.40)
+Metric 1: mig_frac        = timing_migration / total_wall (3 bins: <0.10, 0.10-0.25, >0.25)
+Metric 2: sync_frac       = timing_sync / total_wall (3 bins: <0.05, 0.05-0.15, >0.15)
+Metric 3: load_cv         = coefficient of variation of per-domain particle counts
+                            (3 bins: <0.10, 0.10-0.30, >0.30)
+Metric 4: boundary_frac   = fraction of local particles in boundary regions
+                            (3 bins: <0.15, 0.15-0.35, >0.35)
+
+State index = b0 + 3*b1 + 9*b2 + 27*b3 + 81*b4  (where each b_i in {0,1,2})
+
+ACTION SPACE (12 actions)
+-------------------------
+ 0: NOOP                  - no change
+ 1: ENABLE_P29            - enable Phase 29 (adaptive ghost scheduling)
+ 2: DISABLE_P29           - disable Phase 29
+ 3: ENABLE_P31B           - enable Phase 31B (Gaussian receiver prediction)
+ 4: DISABLE_P31B          - disable Phase 31B
+ 5: ENABLE_P32            - enable Phase 32 (adaptive hex refinement)
+ 6: DISABLE_P32           - disable Phase 32
+ 7: TIGHTEN_P32           - lower Phase 32 refine threshold (-0.10, floor 1.10)
+ 8: LOOSEN_P32            - raise Phase 32 refine threshold (+0.10, cap 2.00)
+ 9: INCREASE_P31B_HORIZON - increase Phase 31B horizon_max (+1, cap 10)
+10: DECREASE_P31B_HORIZON - decrease Phase 31B horizon_max (-1, floor 2)
+11: ENABLE_P12            - enable Phase 12 (domain redistribution)
+
+REWARD FUNCTION
+---------------
+reward = 5.0 * load_improvement
+       - 2.0 * max(0, ghost_frac_delta - 0.20)
+       - 1.5 * max(0, mig_frac_delta   - 0.10)
+       - 1.0 * max(0, sync_frac_delta  - 0.05)
+
+Where load_improvement = (prev_load_cv - current_load_cv) / max(prev_load_cv, 0.01)
+and *_frac_delta = current_frac - prev_frac (positive = got worse)
+
+Q-UPDATE
+--------
+Q(s,a) += alpha * (reward + gamma * max_{a'} Q(s',a') - Q(s,a))
+alpha = 0.20, gamma = 0.90
+
+EXPLORATION
+-----------
+Policy:  epsilon-greedy with decaying epsilon
+epsilon: starts at 0.40, multiplied by 0.95 each window, floor at 0.05
+RNG:     deterministic LCG (seed 0xDEADBEEFCAFE1337)
+         state = 6364136223846793005 * state + 1442695040888963407
+
+SAFETY GATES
+------------
+- Never disable a phase if its run_summary_.phaseXX_safe == false
+- Never modify physics (force equations, integration, ownership)
+- Action applied only if enabled phase is actually flagged on
+
+DETERMINISM
+-----------
+All ranks compute identical state from globally consistent metrics.
+No cross-rank communication needed for Q-learning decisions.
+LCG seed is fixed = same exploration sequence across all runs.
+
+WARMUP BEHAVIOR
+---------------
+First params.phase33_warmup_windows windows (default=2): observe only.
+No Q-updates, no actions applied during warmup.
+mode=WARMUP in output block during this period.
+
+OUTPUT BLOCKS
+-------------
+[AI_MANAGER]
+  mode, evaluation_window, current_state, chosen_action, expected_reward,
+  actual_reward, q_value_before, q_value_after, confidence,
+  knowledge_entries, windows_evaluated
+
+[AI_REASONING]
+  chosen_action, expected_benefit, confidence,
+  previous_similar_situations, exploration_policy
+
+[AI_MANAGER_VALIDATION]
+  learning_active, determinism_valid, integration_ok,
+  physics_changed, ai_manager_validation
+
+KNOWLEDGE BASE FIELDS (7 new, columns 115-122)
+-----------------------------------------------
+active_phase33, ai_state, ai_action, ai_reward, ai_q_before,
+ai_q_after, ai_confidence, ai_learning_iteration
+
+BENCHMARK RESULTS
+-----------------
+Validation runs (debug scale: N=2000, steps=100):
+
+2PU:  integration_ok=yes  determinism_valid=yes  ai_manager_validation=yes
+4PU:  integration_ok=yes  determinism_valid=yes  ai_manager_validation=yes
+8PU:  integration_ok=yes  determinism_valid=yes  ai_manager_validation=yes
+
+Sample 4PU output:
+  mode=WARMUP
+  evaluation_window=50
+  current_state=215
+  chosen_action=ENABLE_P12
+  expected_reward=0.000000
+  actual_reward=0.000000
+  q_value_before=0.000000
+  q_value_after=0.000000
+  confidence=0.0000
+  knowledge_entries=0
+  windows_evaluated=2
+  learning_active=no   (correct: still in warmup at 100 steps / 50-step window)
+  physics_changed=no
+
+HONEST ASSESSMENT
+-----------------
+At debug scale (N=2000, steps=100, 2 eval windows): the agent completes
+exactly 2 warmup windows and issues 0 learning updates. This is correct
+behavior: learning_active=no during warmup. To observe actual Q-updates,
+run with steps >= 150 (3+ eval windows at window=50).
+
+For observable learning: --steps 500 --phase33 yields ~10 windows.
+The Q-table accumulates state-action values over the course of a full run.
+Across multiple runs, the KB captures (ai_state, ai_action, ai_reward) to
+enable offline analysis of which actions proved beneficial at each state.
+
+The agent does not persist the Q-table across runs (in-memory only).
+Cross-run learning is handled by the KB CSV append mechanism.

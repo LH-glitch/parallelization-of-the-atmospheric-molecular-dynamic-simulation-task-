@@ -1,0 +1,4796 @@
+﻿OMP_NUM_THREADS_env=unset
+omp_get_max_threads=1
+[DEBUG] domain_mode=4 auto_tune_hex=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+[FALLBACK_REBUILD_START] total_domains=513 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=50000 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=800000.000
+[LB] total_predicted_load=880000.000
+[LB] predicted_rank_load min=49297.600 max=61899.200 avg=55000.000
+[LB] predicted_movers=1616
+[LB] cross_rank_edges before=555 after=555 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=33 valid=yes
+[LB] rank=0 domains_owned=33 particles_owned=53632
+[LB_VALIDATE] rank=1 domains=32 valid=yes
+[LB] rank=1 domains_owned=32 particles_owned=44816
+[LB_VALIDATE] rank=2 domains=32 valid=yes
+[LB] rank=2 domains_owned=32 particles_owned=47424
+[LB_VALIDATE] rank=3 domains=32 valid=yes
+[LB] rank=3 domains_owned=32 particles_owned=55472
+[LB_VALIDATE] rank=4 domains=32 valid=yes
+[LB] rank=4 domains_owned=32 particles_owned=47968
+[LB_VALIDATE] rank=5 domains=32 valid=yes
+[LB] rank=5 domains_owned=32 particles_owned=47392
+[LB_VALIDATE] rank=6 domains=32 valid=yes
+[LB] rank=6 domains_owned=32 particles_owned=55984
+[LB_VALIDATE] rank=7 domains=32 valid=yes
+[LB] rank=7 domains_owned=32 particles_owned=47792
+[LB_VALIDATE] rank=8 domains=32 valid=yes
+[LB] rank=8 domains_owned=32 particles_owned=46032
+[LB_VALIDATE] rank=9 domains=32 valid=yes
+[LB] rank=9 domains_owned=32 particles_owned=56288
+[LB_VALIDATE] rank=10 domains=32 valid=yes
+[LB] rank=10 domains_owned=32 particles_owned=48224
+[LB_VALIDATE] rank=11 domains=32 valid=yes
+[LB] rank=11 domains_owned=32 particles_owned=45184
+[LB_VALIDATE] rank=12 domains=32 valid=yes
+[LB] rank=12 domains_owned=32 particles_owned=54512
+[LB_VALIDATE] rank=13 domains=32 valid=yes
+[LB] rank=13 domains_owned=32 particles_owned=52016
+[LB_VALIDATE] rank=14 domains=32 valid=yes
+[LB] rank=14 domains_owned=32 particles_owned=45600
+[LB_VALIDATE] rank=15 domains=32 valid=yes
+[LB] rank=15 domains_owned=32 particles_owned=51664
+[FALLBACK_PARTICLE_MAP_REBUILT] local_particles=3352 assign_ok=yes
+[FALLBACK_VALIDATION_FINAL] local_ownership_ok=yes no_snapshot=yes buffers_empty=yes
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+
+[FIXED_DOMAIN_CONFIG]
+fixed_mode=yes
+requested_domains=513
+actual_domains=513
+hex_q=19
+hex_r=27
+vertical_layers=1
+decomposition_score=46.0080
+mapping_method=exact_factor_pair_search
+auto_tune_disabled=yes
+configuration_valid=yes
+validation_error=
+
+[CONTROLLED_BENCHMARK_IDENTITY]
+particles=50000
+steps=1000
+workload=HEAVY
+mpi_pus=16
+omp_threads_per_rank=1
+total_execution_threads=16
+requested_domains=513
+actual_domains=513
+random_seed=42
+initial_state_checksum=0xb01c9e4a7088bc07
+phase_configuration_checksum=0x1a94c4a99e768e82
+parameter_configuration_checksum=0x3ca3b4b0b2924b4b
+ai_memory_snapshot_checksum=0x80706c52fdfb0e3a
+ai_memory_status=populated
+auto_tune_enabled=no
+identity_hash=0xb31e07cac0cd0d3f
+comparison_valid=yes
+[VERIFY_START] actual_N=50000
+[VERIFY_START] actual_steps=1000
+[VERIFY_START] actual_total_particles_initialized=50000
+[VERIFY_START] actual_total_domains=513
+[VERIFY_START] actual_workload_enum=HEAVY
+[DIR_GHOST_CONFIG]
+filtering_enabled=no
+prediction_horizon_steps=3
+full_sync_interval_steps=10
+[FALLBACK_REBUILD_START] total_domains=513 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=3360 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=3085.500 max=3851.100 avg=3437.500
+[LB] predicted_movers=10176
+[LB] cross_rank_edges before=555 after=555 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=33 valid=yes
+[LB] rank=0 domains_owned=33 particles_owned=3360
+[LB_VALIDATE] rank=1 domains=32 valid=yes
+[LB] rank=1 domains_owned=32 particles_owned=2818
+[LB_VALIDATE] rank=2 domains=32 valid=yes
+[LB] rank=2 domains_owned=32 particles_owned=2951
+[LB_VALIDATE] rank=3 domains=32 valid=yes
+[LB] rank=3 domains_owned=32 particles_owned=3474
+[LB_VALIDATE] rank=4 domains=32 valid=yes
+[LB] rank=4 domains_owned=32 particles_owned=2994
+[LB_VALIDATE] rank=5 domains=32 valid=yes
+[LB] rank=5 domains_owned=32 particles_owned=2966
+[LB_VALIDATE] rank=6 domains=32 valid=yes
+[LB] rank=6 domains_owned=32 particles_owned=3487
+[LB_VALIDATE] rank=7 domains=32 valid=yes
+[LB] rank=7 domains_owned=32 particles_owned=3033
+[LB_VALIDATE] rank=8 domains=32 valid=yes
+[LB] rank=8 domains_owned=32 particles_owned=2831
+[LB_VALIDATE] rank=9 domains=32 valid=yes
+[LB] rank=9 domains_owned=32 particles_owned=3533
+[LB_VALIDATE] rank=10 domains=32 valid=yes
+[LB] rank=10 domains_owned=32 particles_owned=2991
+[LB_VALIDATE] rank=11 domains=32 valid=yes
+[LB] rank=11 domains_owned=32 particles_owned=2845
+[LB_VALIDATE] rank=12 domains=32 valid=yes
+[LB] rank=12 domains_owned=32 particles_owned=3403
+[LB_VALIDATE] rank=13 domains=32 valid=yes
+[LB] rank=13 domains_owned=32 particles_owned=3274
+[LB_VALIDATE] rank=14 domains=32 valid=yes
+[LB] rank=14 domains_owned=32 particles_owned=2854
+[LB_VALIDATE] rank=15 domains=32 valid=yes
+[LB] rank=15 domains_owned=32 particles_owned=3186
+[FALLBACK_REBUILD_START] total_domains=513 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=3349 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=3073.400 max=3863.200 avg=3437.500
+[LB] predicted_movers=1537
+[LB] cross_rank_edges before=555 after=555 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=33 valid=yes
+[LB] rank=0 domains_owned=33 particles_owned=3349
+[LB_VALIDATE] rank=1 domains=32 valid=yes
+[LB] rank=1 domains_owned=32 particles_owned=2806
+[LB_VALIDATE] rank=2 domains=32 valid=yes
+[LB] rank=2 domains_owned=32 particles_owned=2987
+[LB_VALIDATE] rank=3 domains=32 valid=yes
+[LB] rank=3 domains_owned=32 particles_owned=3479
+[LB_VALIDATE] rank=4 domains=32 valid=yes
+[LB] rank=4 domains_owned=32 particles_owned=2977
+[LB_VALIDATE] rank=5 domains=32 valid=yes
+[LB] rank=5 domains_owned=32 particles_owned=2956
+[LB_VALIDATE] rank=6 domains=32 valid=yes
+[LB] rank=6 domains_owned=32 particles_owned=3492
+[LB_VALIDATE] rank=7 domains=32 valid=yes
+[LB] rank=7 domains_owned=32 particles_owned=2999
+[LB_VALIDATE] rank=8 domains=32 valid=yes
+[LB] rank=8 domains_owned=32 particles_owned=2873
+[LB_VALIDATE] rank=9 domains=32 valid=yes
+[LB] rank=9 domains_owned=32 particles_owned=3506
+[LB_VALIDATE] rank=10 domains=32 valid=yes
+[LB] rank=10 domains_owned=32 particles_owned=3001
+[LB_VALIDATE] rank=11 domains=32 valid=yes
+[LB] rank=11 domains_owned=32 particles_owned=2851
+[LB_VALIDATE] rank=12 domains=32 valid=yes
+[LB] rank=12 domains_owned=32 particles_owned=3396
+[LB_VALIDATE] rank=13 domains=32 valid=yes
+[LB] rank=13 domains_owned=32 particles_owned=3287
+[LB_VALIDATE] rank=14 domains=32 valid=yes
+[LB] rank=14 domains_owned=32 particles_owned=2864
+[LB_VALIDATE] rank=15 domains=32 valid=yes
+[LB] rank=15 domains_owned=32 particles_owned=3177
+[FALLBACK_REBUILD_START] total_domains=513 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=3363 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=3082.200 max=3851.100 avg=3437.500
+[LB] predicted_movers=1526
+[LB] cross_rank_edges before=555 after=555 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=33 valid=yes
+[LB] rank=0 domains_owned=33 particles_owned=3363
+[LB_VALIDATE] rank=1 domains=32 valid=yes
+[LB] rank=1 domains_owned=32 particles_owned=2793
+[LB_VALIDATE] rank=2 domains=32 valid=yes
+[LB] rank=2 domains_owned=32 particles_owned=2989
+[LB_VALIDATE] rank=3 domains=32 valid=yes
+[LB] rank=3 domains_owned=32 particles_owned=3482
+[LB_VALIDATE] rank=4 domains=32 valid=yes
+[LB] rank=4 domains_owned=32 particles_owned=2988
+[LB_VALIDATE] rank=5 domains=32 valid=yes
+[LB] rank=5 domains_owned=32 particles_owned=2936
+[LB_VALIDATE] rank=6 domains=32 valid=yes
+[LB] rank=6 domains_owned=32 particles_owned=3513
+[LB_VALIDATE] rank=7 domains=32 valid=yes
+[LB] rank=7 domains_owned=32 particles_owned=2995
+[LB_VALIDATE] rank=8 domains=32 valid=yes
+[LB] rank=8 domains_owned=32 particles_owned=2861
+[LB_VALIDATE] rank=9 domains=32 valid=yes
+[LB] rank=9 domains_owned=32 particles_owned=3505
+[LB_VALIDATE] rank=10 domains=32 valid=yes
+[LB] rank=10 domains_owned=32 particles_owned=2998
+[LB_VALIDATE] rank=11 domains=32 valid=yes
+[LB] rank=11 domains_owned=32 particles_owned=2855
+[LB_VALIDATE] rank=12 domains=32 valid=yes
+[LB] rank=12 domains_owned=32 particles_owned=3399
+[LB_VALIDATE] rank=13 domains=32 valid=yes
+[LB] rank=13 domains_owned=32 particles_owned=3292
+[LB_VALIDATE] rank=14 domains=32 valid=yes
+[LB] rank=14 domains_owned=32 particles_owned=2857
+[LB_VALIDATE] rank=15 domains=32 valid=yes
+[LB] rank=15 domains_owned=32 particles_owned=3174
+[FALLBACK_REBUILD_START] total_domains=513 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=3361 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=3077.800 max=3863.200 avg=3437.500
+[LB] predicted_movers=1734
+[LB] cross_rank_edges before=555 after=555 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=33 valid=yes
+[LB] rank=0 domains_owned=33 particles_owned=3361
+[LB_VALIDATE] rank=1 domains=32 valid=yes
+[LB] rank=1 domains_owned=32 particles_owned=2802
+[LB_VALIDATE] rank=2 domains=32 valid=yes
+[LB] rank=2 domains_owned=32 particles_owned=2987
+[LB_VALIDATE] rank=3 domains=32 valid=yes
+[LB] rank=3 domains_owned=32 particles_owned=3491
+[LB_VALIDATE] rank=4 domains=32 valid=yes
+[LB] rank=4 domains_owned=32 particles_owned=2969
+[LB_VALIDATE] rank=5 domains=32 valid=yes
+[LB] rank=5 domains_owned=32 particles_owned=2947
+[LB_VALIDATE] rank=6 domains=32 valid=yes
+[LB] rank=6 domains_owned=32 particles_owned=3503
+[LB_VALIDATE] rank=7 domains=32 valid=yes
+[LB] rank=7 domains_owned=32 particles_owned=3012
+[LB_VALIDATE] rank=8 domains=32 valid=yes
+[LB] rank=8 domains_owned=32 particles_owned=2850
+[LB_VALIDATE] rank=9 domains=32 valid=yes
+[LB] rank=9 domains_owned=32 particles_owned=3505
+[LB_VALIDATE] rank=10 domains=32 valid=yes
+[LB] rank=10 domains_owned=32 particles_owned=3006
+[LB_VALIDATE] rank=11 domains=32 valid=yes
+[LB] rank=11 domains_owned=32 particles_owned=2847
+[LB_VALIDATE] rank=12 domains=32 valid=yes
+[LB] rank=12 domains_owned=32 particles_owned=3391
+[LB_VALIDATE] rank=13 domains=32 valid=yes
+[LB] rank=13 domains_owned=32 particles_owned=3291
+[LB_VALIDATE] rank=14 domains=32 valid=yes
+[LB] rank=14 domains_owned=32 particles_owned=2858
+[LB_VALIDATE] rank=15 domains=32 valid=yes
+[LB] rank=15 domains_owned=32 particles_owned=3180
+[FALLBACK_REBUILD_START] total_domains=513 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=3360 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=3084.400 max=3862.100 avg=3437.500
+[LB] predicted_movers=1659
+[LB] cross_rank_edges before=555 after=555 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=33 valid=yes
+[LB] rank=0 domains_owned=33 particles_owned=3360
+[LB_VALIDATE] rank=1 domains=32 valid=yes
+[LB] rank=1 domains_owned=32 particles_owned=2799
+[LB_VALIDATE] rank=2 domains=32 valid=yes
+[LB] rank=2 domains_owned=32 particles_owned=2980
+[LB_VALIDATE] rank=3 domains=32 valid=yes
+[LB] rank=3 domains_owned=32 particles_owned=3497
+[LB_VALIDATE] rank=4 domains=32 valid=yes
+[LB] rank=4 domains_owned=32 particles_owned=2970
+[LB_VALIDATE] rank=5 domains=32 valid=yes
+[LB] rank=5 domains_owned=32 particles_owned=2951
+[LB_VALIDATE] rank=6 domains=32 valid=yes
+[LB] rank=6 domains_owned=32 particles_owned=3491
+[LB_VALIDATE] rank=7 domains=32 valid=yes
+[LB] rank=7 domains_owned=32 particles_owned=3011
+[LB_VALIDATE] rank=8 domains=32 valid=yes
+[LB] rank=8 domains_owned=32 particles_owned=2846
+[LB_VALIDATE] rank=9 domains=32 valid=yes
+[LB] rank=9 domains_owned=32 particles_owned=3511
+[LB_VALIDATE] rank=10 domains=32 valid=yes
+[LB] rank=10 domains_owned=32 particles_owned=3004
+[LB_VALIDATE] rank=11 domains=32 valid=yes
+[LB] rank=11 domains_owned=32 particles_owned=2858
+[LB_VALIDATE] rank=12 domains=32 valid=yes
+[LB] rank=12 domains_owned=32 particles_owned=3394
+[LB_VALIDATE] rank=13 domains=32 valid=yes
+[LB] rank=13 domains_owned=32 particles_owned=3286
+[LB_VALIDATE] rank=14 domains=32 valid=yes
+[LB] rank=14 domains_owned=32 particles_owned=2855
+[LB_VALIDATE] rank=15 domains=32 valid=yes
+[LB] rank=15 domains_owned=32 particles_owned=3187
+[FALLBACK_REBUILD_START] total_domains=513 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=3357 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=3082.200 max=3863.200 avg=3437.500
+[LB] predicted_movers=1640
+[LB] cross_rank_edges before=555 after=555 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=33 valid=yes
+[LB] rank=0 domains_owned=33 particles_owned=3357
+[LB_VALIDATE] rank=1 domains=32 valid=yes
+[LB] rank=1 domains_owned=32 particles_owned=2798
+[LB_VALIDATE] rank=2 domains=32 valid=yes
+[LB] rank=2 domains_owned=32 particles_owned=2972
+[LB_VALIDATE] rank=3 domains=32 valid=yes
+[LB] rank=3 domains_owned=32 particles_owned=3508
+[LB_VALIDATE] rank=4 domains=32 valid=yes
+[LB] rank=4 domains_owned=32 particles_owned=2965
+[LB_VALIDATE] rank=5 domains=32 valid=yes
+[LB] rank=5 domains_owned=32 particles_owned=2959
+[LB_VALIDATE] rank=6 domains=32 valid=yes
+[LB] rank=6 domains_owned=32 particles_owned=3491
+[LB_VALIDATE] rank=7 domains=32 valid=yes
+[LB] rank=7 domains_owned=32 particles_owned=3001
+[LB_VALIDATE] rank=8 domains=32 valid=yes
+[LB] rank=8 domains_owned=32 particles_owned=2858
+[LB_VALIDATE] rank=9 domains=32 valid=yes
+[LB] rank=9 domains_owned=32 particles_owned=3508
+[LB_VALIDATE] rank=10 domains=32 valid=yes
+[LB] rank=10 domains_owned=32 particles_owned=3003
+[LB_VALIDATE] rank=11 domains=32 valid=yes
+[LB] rank=11 domains_owned=32 particles_owned=2847
+[LB_VALIDATE] rank=12 domains=32 valid=yes
+[LB] rank=12 domains_owned=32 particles_owned=3405
+[LB_VALIDATE] rank=13 domains=32 valid=yes
+[LB] rank=13 domains_owned=32 particles_owned=3281
+[LB_VALIDATE] rank=14 domains=32 valid=yes
+[LB] rank=14 domains_owned=32 particles_owned=2856
+[LB_VALIDATE] rank=15 domains=32 valid=yes
+[LB] rank=15 domains_owned=32 particles_owned=3191
+[FALLBACK_REBUILD_START] total_domains=513 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=3349 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=3092.100 max=3861.000 avg=3437.500
+[LB] predicted_movers=1569
+[LB] cross_rank_edges before=555 after=555 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=33 valid=yes
+[LB] rank=0 domains_owned=33 particles_owned=3349
+[LB_VALIDATE] rank=1 domains=32 valid=yes
+[LB] rank=1 domains_owned=32 particles_owned=2803
+[LB_VALIDATE] rank=2 domains=32 valid=yes
+[LB] rank=2 domains_owned=32 particles_owned=2977
+[LB_VALIDATE] rank=3 domains=32 valid=yes
+[LB] rank=3 domains_owned=32 particles_owned=3511
+[LB_VALIDATE] rank=4 domains=32 valid=yes
+[LB] rank=4 domains_owned=32 particles_owned=2958
+[LB_VALIDATE] rank=5 domains=32 valid=yes
+[LB] rank=5 domains_owned=32 particles_owned=2968
+[LB_VALIDATE] rank=6 domains=32 valid=yes
+[LB] rank=6 domains_owned=32 particles_owned=3485
+[LB_VALIDATE] rank=7 domains=32 valid=yes
+[LB] rank=7 domains_owned=32 particles_owned=3002
+[LB_VALIDATE] rank=8 domains=32 valid=yes
+[LB] rank=8 domains_owned=32 particles_owned=2858
+[LB_VALIDATE] rank=9 domains=32 valid=yes
+[LB] rank=9 domains_owned=32 particles_owned=3507
+[LB_VALIDATE] rank=10 domains=32 valid=yes
+[LB] rank=10 domains_owned=32 particles_owned=2997
+[LB_VALIDATE] rank=11 domains=32 valid=yes
+[LB] rank=11 domains_owned=32 particles_owned=2855
+[LB_VALIDATE] rank=12 domains=32 valid=yes
+[LB] rank=12 domains_owned=32 particles_owned=3409
+[LB_VALIDATE] rank=13 domains=32 valid=yes
+[LB] rank=13 domains_owned=32 particles_owned=3274
+[LB_VALIDATE] rank=14 domains=32 valid=yes
+[LB] rank=14 domains_owned=32 particles_owned=2847
+[LB_VALIDATE] rank=15 domains=32 valid=yes
+[LB] rank=15 domains_owned=32 particles_owned=3200
+[FALLBACK_REBUILD_START] total_domains=513 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=3353 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=3097.600 max=3864.300 avg=3437.500
+[LB] predicted_movers=1633
+[LB] cross_rank_edges before=555 after=555 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=33 valid=yes
+[LB] rank=0 domains_owned=33 particles_owned=3353
+[LB_VALIDATE] rank=1 domains=32 valid=yes
+[LB] rank=1 domains_owned=32 particles_owned=2811
+[LB_VALIDATE] rank=2 domains=32 valid=yes
+[LB] rank=2 domains_owned=32 particles_owned=2982
+[LB_VALIDATE] rank=3 domains=32 valid=yes
+[LB] rank=3 domains_owned=32 particles_owned=3508
+[LB_VALIDATE] rank=4 domains=32 valid=yes
+[LB] rank=4 domains_owned=32 particles_owned=2950
+[LB_VALIDATE] rank=5 domains=32 valid=yes
+[LB] rank=5 domains_owned=32 particles_owned=2974
+[LB_VALIDATE] rank=6 domains=32 valid=yes
+[LB] rank=6 domains_owned=32 particles_owned=3474
+[LB_VALIDATE] rank=7 domains=32 valid=yes
+[LB] rank=7 domains_owned=32 particles_owned=3018
+[LB_VALIDATE] rank=8 domains=32 valid=yes
+[LB] rank=8 domains_owned=32 particles_owned=2852
+[LB_VALIDATE] rank=9 domains=32 valid=yes
+[LB] rank=9 domains_owned=32 particles_owned=3494
+[LB_VALIDATE] rank=10 domains=32 valid=yes
+[LB] rank=10 domains_owned=32 particles_owned=3021
+[LB_VALIDATE] rank=11 domains=32 valid=yes
+[LB] rank=11 domains_owned=32 particles_owned=2848
+[LB_VALIDATE] rank=12 domains=32 valid=yes
+[LB] rank=12 domains_owned=32 particles_owned=3397
+[LB_VALIDATE] rank=13 domains=32 valid=yes
+[LB] rank=13 domains_owned=32 particles_owned=3270
+[LB_VALIDATE] rank=14 domains=32 valid=yes
+[LB] rank=14 domains_owned=32 particles_owned=2859
+[LB_VALIDATE] rank=15 domains=32 valid=yes
+[LB] rank=15 domains_owned=32 particles_owned=3189
+[FALLBACK_REBUILD_START] total_domains=513 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=3358 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=3103.100 max=3854.400 avg=3437.500
+[LB] predicted_movers=1624
+[LB] cross_rank_edges before=555 after=555 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=33 valid=yes
+[LB] rank=0 domains_owned=33 particles_owned=3358
+[LB_VALIDATE] rank=1 domains=32 valid=yes
+[LB] rank=1 domains_owned=32 particles_owned=2820
+[LB_VALIDATE] rank=2 domains=32 valid=yes
+[LB] rank=2 domains_owned=32 particles_owned=2966
+[LB_VALIDATE] rank=3 domains=32 valid=yes
+[LB] rank=3 domains_owned=32 particles_owned=3510
+[LB_VALIDATE] rank=4 domains=32 valid=yes
+[LB] rank=4 domains_owned=32 particles_owned=2957
+[LB_VALIDATE] rank=5 domains=32 valid=yes
+[LB] rank=5 domains_owned=32 particles_owned=2962
+[LB_VALIDATE] rank=6 domains=32 valid=yes
+[LB] rank=6 domains_owned=32 particles_owned=3481
+[LB_VALIDATE] rank=7 domains=32 valid=yes
+[LB] rank=7 domains_owned=32 particles_owned=3022
+[LB_VALIDATE] rank=8 domains=32 valid=yes
+[LB] rank=8 domains_owned=32 particles_owned=2855
+[LB_VALIDATE] rank=9 domains=32 valid=yes
+[LB] rank=9 domains_owned=32 particles_owned=3497
+[LB_VALIDATE] rank=10 domains=32 valid=yes
+[LB] rank=10 domains_owned=32 particles_owned=3020
+[LB_VALIDATE] rank=11 domains=32 valid=yes
+[LB] rank=11 domains_owned=32 particles_owned=2843
+[LB_VALIDATE] rank=12 domains=32 valid=yes
+[LB] rank=12 domains_owned=32 particles_owned=3399
+[LB_VALIDATE] rank=13 domains=32 valid=yes
+[LB] rank=13 domains_owned=32 particles_owned=3265
+[LB_VALIDATE] rank=14 domains=32 valid=yes
+[LB] rank=14 domains_owned=32 particles_owned=2867
+[LB_VALIDATE] rank=15 domains=32 valid=yes
+[LB] rank=15 domains_owned=32 particles_owned=3178
+[FALLBACK_REBUILD_START] total_domains=513 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=3359 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1252, avg = -0.0198785
+  Cells with v_zonal ? 0: 1252, avg = 0.00715801
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1325, avg = 0.00217846
+  Cells with v_zonal ? 0: 1325, avg = -0.000471865
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1292, avg = -0.00671026
+  Cells with v_zonal ? 0: 1292, avg = -0.0173922
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1354, avg = 0.0024932
+  Cells with v_zonal ? 0: 1354, avg = -0.00202687
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1289, avg = 0.0248726
+  Cells with v_zonal ? 0: 1289, avg = -0.0153821
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1329, avg = 0.0118853
+  Cells with v_zonal ? 0: 1329, avg = -0.00699048
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1419, avg = -0.00290257
+  Cells with v_zonal ? 0: 1419, avg = -0.0010366
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1299, avg = 0.0163551
+  Cells with v_zonal ? 0: 1299, avg = 0.00403849
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1509, avg = 0.00161383
+  Cells with v_zonal ? 0: 1509, avg = -0.00491704
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=3096.500 max=3854.400 avg=3437.500
+[LB] predicted_movers=1527
+[LB] cross_rank_edges before=555 after=555 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=33 valid=yes
+[LB] rank=0 domains_owned=33 particles_owned=3359
+[LB_VALIDATE] rank=1 domains=32 valid=yes
+[LB] rank=1 domains_owned=32 particles_owned=2822
+[LB_VALIDATE] rank=2 domains=32 valid=yes
+[LB] rank=2 domains_owned=32 particles_owned=2960
+[LB_VALIDATE] rank=3 domains=32 valid=yes
+[LB] rank=3 domains_owned=32 particles_owned=3510
+[LB_VALIDATE] rank=4 domains=32 valid=yes
+[LB] rank=4 domains_owned=32 particles_owned=2964
+[LB_VALIDATE] rank=5 domains=32 valid=yes
+[LB] rank=5 domains_owned=32 particles_owned=2965
+[LB_VALIDATE] rank=6 domains=32 valid=yes
+[LB] rank=6 domains_owned=32 particles_owned=3475
+[LB_VALIDATE] rank=7 domains=32 valid=yes
+[LB] rank=7 domains_owned=32 particles_owned=3021
+[LB_VALIDATE] rank=8 domains=32 valid=yes
+[LB] rank=8 domains_owned=32 particles_owned=2854
+[LB_VALIDATE] rank=9 domains=32 valid=yes
+[LB] rank=9 domains_owned=32 particles_owned=3489
+[LB_VALIDATE] rank=10 domains=32 valid=yes
+[LB] rank=10 domains_owned=32 particles_owned=3027
+[LB_VALIDATE] rank=11 domains=32 valid=yes
+[LB] rank=11 domains_owned=32 particles_owned=2838
+[LB_VALIDATE] rank=12 domains=32 valid=yes
+[LB] rank=12 domains_owned=32 particles_owned=3405
+[LB_VALIDATE] rank=13 domains=32 valid=yes
+[LB] rank=13 domains_owned=32 particles_owned=3264
+[LB_VALIDATE] rank=14 domains=32 valid=yes
+[LB] rank=14 domains_owned=32 particles_owned=2871
+[LB_VALIDATE] rank=15 domains=32 valid=yes
+[LB] rank=15 domains_owned=32 particles_owned=3176
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1374, avg = 0.02277
+  Cells with v_zonal ? 0: 1374, avg = 0.007888
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1335, avg = 0.017987
+  Cells with v_zonal ? 0: 1335, avg = -0.0102223
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1387, avg = -0.00900069
+  Cells with v_zonal ? 0: 1387, avg = -0.00778349
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1363, avg = 0.00441853
+  Cells with v_zonal ? 0: 1363, avg = 0.00859566
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1310, avg = 0.00866746
+  Cells with v_zonal ? 0: 1310, avg = 0.0268614
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1356, avg = 0.00161043
+  Cells with v_zonal ? 0: 1356, avg = 0.0313413
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1559, avg = -0.0116937
+  Cells with v_zonal ? 0: 1559, avg = -0.00591756
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+[VERIFY_END] total_integrated_particle_updates=50000000
+[VERIFY_END] total_steps_completed=1000
+[MPI] migration_time min=17 max=19.16 avg=18.17
+[MPI] ghost_exchange_time min=31.35 max=33.02 avg=32.08
+[MPI] force_time min=4.429 max=6.575 avg=5.404
+[MPI] sync_time min=2.869 max=3.555 avg=3.23
+[MPI] total_step_time min=73.42 max=73.59 avg=73.5
+[MPI] total_runtime min=74.55 max=74.6 avg=74.57
+[MPI] particles_owned min=2814 max=3508 avg=3125
+[MPI] domains_owned min=32 max=33 avg=32.06
+[MIGRATION_PIPELINE_PROFILE]
+candidate_detection_time_s=6.392
+hysteresis_time_s=0.7418
+prediction_time_s=0.004188
+confirmation_time_s=43.61
+packing_time_s=0.03786
+mpi_post_time_s=0 (0 under legacy blocking Sendrecv -- post and wait are fused; see mpi_wait_time_s)
+mpi_wait_time_s=2.79
+unpacking_time_s=0.2243
+ownership_remove_time_s=fused_into_packing_time_s_zero_marginal_cost
+ownership_insert_time_s=0.2243 (fused with unpacking_time_s -- same loop)
+map_update_time_s=0 (no incremental path exists in legacy/instrumented modes)
+map_rebuild_time_s=9.877
+ghost_invalidation_time_s=3.312 (subset of map_rebuild_time_s)
+migration_sync_time_s=135.2
+total_migration_pipeline_time_s=198.8
+migration_attempts=5665457 (global, full-run, particle units)
+confirmed_migrations=8348 (global, full-run, particle units)
+avoided_migrations=5657109 (global, full-run, particle units -- hysteresis-deferred)
+prediction_hits=1483 (global, full-run, particle units)
+prediction_misses=1121 (global, full-run, particle units)
+false_predictions=1121 (global, full-run, particle units)
+confirmation_requests=1543 (global, full-run, particle units)
+confirmation_responses=1543 (global, full-run, particle units)
+particle_records_sent=1739 (global, full-run, particle units -- full-migration path only, excludes CONFIRM)
+global_payload_bytes=503568 (global, full-run, includes both full-migration and CONFIRM payloads)
+global_message_count=1661 (global, full-run, particle-destination-pair units -- one Sendrecv payload call per peer per step)
+average_message_bytes=303.2
+small_message_count=1661 (1-4 particles)
+batched_message_count=0 (5+ particles)
+destinations_per_step_avg=0.1038
+primary_migration_sub_bottleneck=sync
+migration_mode=improved
+migration_fallback_triggered=yes
+validation=yes
+[MIGRATION_WAIT_BREAKDOWN]
+sender_wait_time_s=fused_with_receiver_see_point_to_point_wait_time_s
+receiver_wait_time_s=fused_with_sender_see_point_to_point_wait_time_s
+collective_wait_time_s=135.2
+point_to_point_wait_time_s=2.79
+ranks_idle_before_receive_s=not_separately_measured_under_blocking_sendrecv
+ranks_idle_after_receive_s=not_separately_measured_under_blocking_sendrecv
+max_rank_wait_s=0.2251
+min_rank_wait_s=0.1008
+avg_rank_wait_s=0.1744
+wait_imbalance_ratio=2.233
+dominant_wait_reason=collective_synchronization
+validation=yes
+[MIGRATION_MESSAGE_DISTRIBUTION]
+messages_1_particle=1586
+messages_2_to_4=75
+messages_5_to_16=0
+messages_17_to_64=0
+messages_over_64=0
+percent_messages_small=100
+percent_bytes_in_small_messages=58.05
+average_particles_per_message=1.047
+maximum_particles_per_message=3
+validation=yes
+[OWNERSHIP_MAP_PROFILE]
+full_rebuild_count=16000 (global, full-run -- one per step per rank, unconditional)
+incremental_update_count=0
+particles_updated=50000000 (global, full-run, particle units -- ALL locally-owned particles reprocessed every rebuild)
+unchanged_particles_reprocessed=49991652 (global, full-run, particle units -- avoidable work: reprocessed but did not migrate)
+full_rebuild_time_s=9.877
+incremental_update_time_s=0 (no incremental path exists in legacy/instrumented modes)
+avoidable_rebuilds=16000 (every rebuild reprocesses unchanged particles; see primary_map_cost)
+primary_map_cost=full_rebuild_dominates_over_detection_and_packing_combined
+validation=yes
+[PREDICTIVE_MIGRATION_PROFILE]
+predictions_created=7379 (global, full-run, particle-destination-pair units)
+predictions_sent=7379 (== predictions_created; prefetch is local, not wire-sent)
+receiver_cache_hits=1483
+receiver_cache_misses=4775
+correct_predictions=6258 (global, full-run, particle units)
+false_predictions=1121 (global, full-run, particle units)
+late_predictions=not_separately_tracked
+unused_predictions=1121 (== false_predictions -- discarded, never confirmed)
+average_prediction_horizon=2
+minimum_prediction_horizon=1
+maximum_prediction_horizon=10
+horizon_increases=not_separately_tracked
+horizon_decreases=not_separately_tracked
+confirmation_avoided=1483
+latency_saved_estimate_s=41.91
+prediction_overhead_s=0.004188
+net_estimated_benefit_s=41.91
+prediction_hit_rate_percent=20.1
+usefulness=harmful
+validation=yes
+[MIGRATION_CONSERVATION_SUMMARY]
+steps_checked=1000
+steps_failed=0
+validation=yes
+[RUNTIME_COMPONENT_BREAKDOWN]
+mpi_world_size=16
+steps_completed=1000
+total_step_time_s=1176 (global sum across ranks, full-run)
+force_compute_total_s=86.46
+force_compute_per_step_s=0.005404
+force_compute_percent=7.352%
+ghost_exchange_total_s=513.3
+ghost_exchange_per_step_s=0.03208
+ghost_exchange_percent=43.65%
+migration_total_s=290.8
+migration_per_step_s=0.01817
+migration_percent=24.72%
+sync_barriers_total_s=51.69
+sync_barriers_per_step_s=0.00323
+sync_barriers_percent=4.395%
+domain_management_total_s=9.877
+domain_management_per_step_s=0.0006173
+domain_management_percent=0.8398%
+load_balancing_total_s=3.044
+load_balancing_per_step_s=0.0001902
+load_balancing_percent=0.2588%
+ai_overhead_total_s=52.56
+ai_overhead_per_step_s=0.003285
+ai_overhead_percent=4.469%
+memory_grid_rebin_total_s=126
+memory_grid_rebin_per_step_s=0.007878
+memory_grid_rebin_percent=10.72%
+unaccounted_other_total_s=42.27
+unaccounted_other_per_step_s=0.002642
+unaccounted_other_percent=3.595%
+idle_imbalance_lower_bound_s=1.463
+idle_imbalance_percent=0.1244%
+dominant_component=ghost_exchange
+ghost_comm_mode=improved
+ghost_comm_fallback_triggered=yes
+validation=yes
+[CPU_UTILIZATION]
+mpi_world_size=16
+cpu_utilization_percent_min=79.82
+cpu_utilization_percent_max=88.95
+cpu_utilization_percent_mean=84.16
+cpu_utilization_percent_stddev=2.372
+cpu_utilization_percent_rank0=84.83
+cpu_utilization_percent_rank1=79.82
+cpu_utilization_percent_rank2=80.76
+cpu_utilization_percent_rank3=82.4
+cpu_utilization_percent_rank4=87.34
+cpu_utilization_percent_rank5=83.86
+cpu_utilization_percent_rank6=82.32
+cpu_utilization_percent_rank7=88.95
+cpu_utilization_percent_rank8=85.95
+cpu_utilization_percent_rank9=85.01
+cpu_utilization_percent_rank10=84.66
+cpu_utilization_percent_rank11=84.38
+cpu_utilization_percent_rank12=84.42
+cpu_utilization_percent_rank13=82.98
+cpu_utilization_percent_rank14=87.02
+cpu_utilization_percent_rank15=81.78
+measurement_method=GetProcessTimes(kernel+user)/wall_time_of_run(), Windows-only, per-rank process
+validation=yes
+[GHOST_WAIT_BREAKDOWN]
+mpi_world_size=16
+ghost_exchange_total_s=513.3 (global sum, matches ghost_exchange_total_s in RUNTIME_COMPONENT_BREAKDOWN)
+active_ghost_path=legacy_blocking_sendrecv (Phase 35 is an AI-controllable feature flag; disabled by the AI manager under the full Phase 34 stack in this configuration)
+mpi_wait_time_s=108.1 (combined: MPI_Waitall [Phase 35 path, if active] + MPI_Sendrecv [legacy blocking path, if active] -- only one path is active per run)
+mpi_wait_time_phase35_waitall_s=0
+mpi_wait_time_legacy_sendrecv_s=108.1
+mpi_wait_percent_of_ghost=21.06%
+overlap_compute_time_s=0 (Phase 35 only: interior/boundary classification done WHILE MPI data in flight)
+overlap_compute_percent_of_ghost=0%
+other_local_compute_time_s=405.2 (packing/serialization + deliver/unpack local compute, whichever path is active)
+other_local_compute_percent_of_ghost=78.94%
+mpi_wait_time_min=1.523 max=12.73 avg=6.757 stddev=3.557 (per-rank cumulative MPI-wait time, full-run, combined across both possible paths)
+mpi_wait_imbalance_ratio=8.357 (max/min across ranks -- large values indicate synchronization-barrier cost driven by load imbalance, not raw compute volume)
+phase35_fallback_used=no (meaningful only when active_ghost_path=phase35_nonblocking_overlap)
+validation=yes
+[LOAD_IMBALANCE_DETAIL]
+mpi_world_size=16
+total_step_time_s_min=73.42 max=73.59 mean=73.5 stddev=0.04327
+total_step_time_imbalance_ratio=1.002 (max/min per-rank total step time)
+total_step_time_coefficient_of_variation=0.0005886 (stddev/mean across ranks)
+total_step_time_rank0=73.59
+total_step_time_rank1=73.49
+total_step_time_rank2=73.54
+total_step_time_rank3=73.53
+total_step_time_rank4=73.46
+total_step_time_rank5=73.44
+total_step_time_rank6=73.51
+total_step_time_rank7=73.42
+total_step_time_rank8=73.51
+total_step_time_rank9=73.54
+total_step_time_rank10=73.5
+total_step_time_rank11=73.45
+total_step_time_rank12=73.55
+total_step_time_rank13=73.51
+total_step_time_rank14=73.5
+total_step_time_rank15=73.49
+validation=yes
+[AI_OVERHEAD_BREAKDOWN]
+mpi_world_size=16
+ai_step_checks_count=1001 (calls to process_and_apply_recommendations(), should equal steps_completed)
+ai_plan_processed_count=47 (subset where something was actually pending -- build_plan/sync/apply/logging ran)
+pending_check_allreduce_total_s=50.11
+pending_check_allreduce_percent_of_ai_overhead=95.39%
+build_plan_local_total_s=0.00456
+build_plan_local_percent_of_ai_overhead=0.008679%
+sync_bcast_total_s=0.5271
+sync_bcast_percent_of_ai_overhead=1.003%
+sync_consistency_allreduce_total_s=1.89
+sync_consistency_allreduce_percent_of_ai_overhead=3.597%
+apply_decision_plan_local_total_s=0.0003601
+apply_decision_plan_local_percent_of_ai_overhead=0.0006854%
+logging_total_s=0.0005137
+logging_percent_of_ai_overhead=0.0009778%
+sync_total_s=2.417 (sync_bcast + sync_consistency_allreduce, i.e. sync_decision_plan() total)
+ai_overhead_reconstructed_total_s=52.54 (should approximately equal timing_ai_overhead_s's own global sum)
+pending_check_per_step_s=0.003129
+dominant_ai_subcomponent=pending_check_allreduce
+validation=yes
+[SPEC] predicted_force_used_count=0
+[SPEC] force_recompute_count=0
+[SPEC] acceptance_rate=0%
+[SPEC] saved_wait_time_estimate_s=0
+[HYSTERESIS]
+avoided_migrations=5657109
+confirmed_migrations=8348
+ghost_zone_holds=5657109
+migration_reduction_percent=99.85%
+[HYSTERESIS_LOCALITY_FIX]
+held_particles_integrated=5657109
+skipped_nonlocal_particles=0
+warnings_suppressed=5657109
+integration_ok=yes
+
+[OWNERSHIP_LOCALITY_VALIDATION]
+local_particles=3366
+ghost_particles=2740
+nonlocal_particles_skipped=0
+nonlocal_particles_integrated=0
+ownership_mismatch_count=0
+p12_rebalance_migrated=479
+validation=yes
+[DIR_GHOST_STATS]
+total_neighbor_checks=2898896
+total_neighbors_sent=1034450
+total_neighbors_skipped=1864446
+total_particles_sent=44851302
+total_particles_skipped=95691019
+directional_send_ratio=35.68%
+neighbor_id=0 packets_sent=1325 particles_sent=19051
+neighbor_id=1 packets_sent=2617 particles_sent=39182
+neighbor_id=2 packets_sent=2104 particles_sent=60020
+neighbor_id=3 packets_sent=2020 particles_sent=81940
+neighbor_id=4 packets_sent=1905 particles_sent=93952
+neighbor_id=5 packets_sent=1754 particles_sent=89385
+neighbor_id=6 packets_sent=2041 particles_sent=119245
+neighbor_id=7 packets_sent=1909 particles_sent=135480
+neighbor_id=8 packets_sent=1935 particles_sent=137252
+neighbor_id=9 packets_sent=2034 particles_sent=142648
+neighbor_id=10 packets_sent=2141 particles_sent=134734
+neighbor_id=11 packets_sent=1868 particles_sent=109540
+neighbor_id=12 packets_sent=2083 particles_sent=122341
+neighbor_id=13 packets_sent=2067 particles_sent=108166
+neighbor_id=14 packets_sent=1197 particles_sent=52627
+neighbor_id=15 packets_sent=993 particles_sent=32331
+neighbor_id=16 packets_sent=816 particles_sent=18270
+neighbor_id=17 packets_sent=599 particles_sent=7508
+neighbor_id=18 packets_sent=244 particles_sent=4199
+neighbor_id=19 packets_sent=1502 particles_sent=15507
+neighbor_id=20 packets_sent=1814 particles_sent=34115
+neighbor_id=21 packets_sent=1524 particles_sent=53355
+neighbor_id=22 packets_sent=1574 particles_sent=64688
+neighbor_id=23 packets_sent=1329 particles_sent=61808
+neighbor_id=24 packets_sent=1414 particles_sent=73857
+neighbor_id=25 packets_sent=1417 particles_sent=95802
+neighbor_id=26 packets_sent=1319 particles_sent=93511
+neighbor_id=27 packets_sent=1359 particles_sent=99426
+neighbor_id=28 packets_sent=1442 particles_sent=95249
+neighbor_id=29 packets_sent=1363 particles_sent=82714
+neighbor_id=30 packets_sent=1284 particles_sent=80365
+neighbor_id=31 packets_sent=1315 particles_sent=76607
+neighbor_id=32 packets_sent=535 particles_sent=26700
+neighbor_id=33 packets_sent=587 particles_sent=25989
+neighbor_id=34 packets_sent=564 particles_sent=16365
+neighbor_id=35 packets_sent=538 particles_sent=10839
+neighbor_id=36 packets_sent=694 particles_sent=6566
+neighbor_id=37 packets_sent=707 particles_sent=4791
+neighbor_id=38 packets_sent=747 particles_sent=7688
+neighbor_id=39 packets_sent=454 particles_sent=10103
+neighbor_id=40 packets_sent=252 particles_sent=8959
+neighbor_id=41 packets_sent=277 particles_sent=12210
+neighbor_id=42 packets_sent=200 particles_sent=10053
+neighbor_id=43 packets_sent=213 particles_sent=11630
+neighbor_id=44 packets_sent=243 particles_sent=16503
+neighbor_id=45 packets_sent=200 particles_sent=16075
+neighbor_id=46 packets_sent=225 particles_sent=17294
+neighbor_id=47 packets_sent=237 particles_sent=18358
+neighbor_id=48 packets_sent=253 particles_sent=16425
+neighbor_id=49 packets_sent=211 particles_sent=13839
+neighbor_id=50 packets_sent=273 particles_sent=18208
+neighbor_id=51 packets_sent=145 particles_sent=9121
+[DIR_GHOST_METRIC_AUDIT]
+predicted_unit=per-(particle,neighbor)-pair_decisions
+actual_unit=per-(particle,neighbor)-pair_decisions
+p2_total_pairs_checked=148125953
+predicted_coverage_percent=71.34%
+actual_coverage_percent=71.34%
+comparison_valid=yes
+[DIR_GHOST_VALIDATE]
+predicted_neighbors=105671823
+actual_neighbors=105671823
+correct_predictions=105671823
+false_positive_neighbors=0
+false_negative_neighbors=0
+prediction_accuracy_percent=100.00%
+prediction_recall_percent=100.00%
+prediction_precision_percent=100.00%
+safe_for_filtering=yes
+[DIR_GHOST_FILTER]
+filter_enabled=no
+baseline_particle_neighbor_sends=52434934
+filtered_particle_neighbor_sends=44851302
+skipped_by_filter=7583632
+filter_reduction_percent=14.46%
+full_sync_steps=0
+safety_forced_sends=2946326
+[DIR_GHOST_FILTER_VALIDATE]
+force_mismatch_count=0
+missing_ghost_count=0
+ownership_errors=0
+integration_ok=yes
+filter_safe=yes
+[PHASE4_FILTER]
+alignment_threshold=0.00
+boundary_safety_margin=0.30
+p4_total_pairs=148125953
+p4_predicted_neighbors=118633006
+p4_actual_neighbors=105671823
+p4_correct_predictions=105671823
+p4_false_positive_neighbors=12961183
+p4_false_negative_neighbors=0
+skipped_by_filter=29492947
+filter_reduction_percent=19.91%
+prediction_recall_percent=100.00%
+determinism_valid=see_[DETERMINISM]_block
+safe_for_filtering=yes
+[PHASE4_TUNING]
+boundary_override_kept=118632940
+future_position_override_kept=66
+alignment_skipped=15792090
+alignment_only_kept=0
+[PHASE4_FALSE_NEGATIVE_BREAKDOWN]
+total_false_negatives=0
+boundary_margin=0 (0.0%)
+future_position=0 (0.0%)
+directional_exchange=0 (0.0%)
+other=0 (0.0%)
+[GHOST_SAFETY_FORCED_BREAKDOWN]
+total_safety_forced_sends=2946326
+near_boundary_margin=0
+future_position_uncertain=0
+prediction_confidence_low=0
+velocity_or_acceleration_uncertain=0
+recent_direction_change=0
+ownership_transition_risk=0
+migration_pending=0
+stale_prediction_state=0
+cache_invalid=0
+periodic_safety_refresh=2946326
+dependency_or_phase_fallback=0
+other=0
+breakdown_sum_matches_total=yes
+dominant_reason=periodic_safety_refresh
+validation=yes
+[GHOST_METRIC_UNITS]
+candidate_unit=per_(particle,geometric_neighbor_domain)_pair
+filter_unit=per_(particle,target_domain)_pair
+safety_forced_unit=per_(particle,target_domain)_pair
+sent_unit=per_ghost_particle_record
+bytes_unit=bytes_of_serialized_GhostWireParticle_records_over_MPI
+packets_unit=per_(source_domain,target_domain)_packet_per_exchange_round
+validation=yes
+[GHOST_COMMUNICATION_VOLUME]
+local_payload_bytes=48465664
+global_payload_bytes=3234099848
+local_message_count=1936
+global_message_count=57094
+particle_records_sent=44851302
+unique_particles_sent=44953599
+duplicate_particle_records=0
+bytes_per_particle_record=192
+bytes_per_message=56645.18
+measurement_scope=full_run
+rank_reduction_method=MPI_Allreduce_SUM
+validation=yes
+[GHOST_SAFETY_REASON_COST]
+reason=periodic_safety_refresh
+forced_pairs=2946326
+particle_records=2946326
+estimated_or_measured_bytes=565694592 (estimated: pairs * bytes_per_particle_record; measured global_payload_bytes=3234099848 covers ALL ghost sends, not just this reason)
+messages=n/a_reason_not_message_granular
+percent_of_safety_forced=100.00%
+percent_of_total_ghost_volume=6.57%
+[GHOST_SAFETY_SHADOW_VALIDATION]
+shadow_candidates=0
+shadow_would_skip=0
+shadow_correct_skips=0
+shadow_false_negatives=0
+shadow_precision=0.00%
+shadow_recall=0.00%
+safe_to_activate=no
+validation=no
+[GHOST_SAFETY_MODE]
+mode=legacy
+legacy_fallback_available=yes
+automatic_fallback_triggered=no
+safety_forced_avoided=0
+[GHOST_REFERENCE_MODE]
+mode=legacy
+directional_filter_used=yes
+safety_predictor_used=yes
+cache_skip_used=no
+reference_validation_mode=no
+[GHOST_SKIPPED_PAIR_AUDIT]
+total_improved_skips=0
+reference_required=0
+reference_not_required=0
+stale_copy_used=0
+missing_copy=0
+nonzero_force_contribution=0
+oracle_false_negatives=0
+oracle_true_skips=0
+audit_rows_printed=0
+validation=yes
+[GHOST_SAFETY_EXPERIMENT_STATUS]
+default_mode=legacy
+improved_mode_opt_in=yes
+improved_mode_proven_safe=no
+legacy_fallback_available=yes
+unsafe_mode_enabled_by_default=no
+validation=yes
+[DETERMINISM]
+reference_mode=teacher-compatible
+rank_count=16
+omp_threads=1
+particle_count=3366
+checksum_position=0xC1A541EA0D467D00
+checksum_velocity=0x416284F16E16D428
+checksum_domain=0x13A760E
+checksum_energy=0x41C87EA83ABB6E62
+checksum_phase_flags=0x40CA29770C003E02
+checksum_parameters=0xF0BCB99F6399DAB7
+checksum_ai_decision_sequence=0x19F0EDBD530EF2FB
+determinism_valid=yes
+[HIER_SYNC]
+enable_hier_sync=no
+group_size=4
+num_groups=4
+flat_call_count=120
+hier_call_count=0
+local_sync_time_s=0.000000
+leader_sync_time_s=0.000000
+bcast_sync_time_s=0.000000
+hier_sync_time_s=0.000000
+flat_sync_time_s=0.508232
+sync_reduction_percent=100.00%
+hier_sync_validation=yes
+[PHASE6A_SYNC_ANALYSIS]
+total_sync_calls=40
+first_sync_excluded=1
+eligible_for_skip=39
+potentially_skippable=3
+change_threshold_pct=1.00%
+potential_skip_percent=7.69%
+analysis_mode=yes
+[PHASE6B_ADAPTIVE_SYNC]
+enabled=yes
+initial_interval=10
+current_interval=30
+max_interval=30
+stable_windows=28
+unstable_windows=11
+interval_increases=2
+interval_resets=0
+syncs_performed=40
+syncs_skipped_by_interval=100
+adaptive_skip_percent=71.43%
+event_sync_validation=yes
+[RECEIVER_SIDE_MIGRATION]
+enabled=yes
+full_migrations=1739
+confirm_only_migrations=1543
+fallback_full_migrations=0
+promoted_ghosts=1543
+stale_ghost_failures=0
+migration_payload_reduction_percent=14.71
+receiver_migration_validation=yes
+[PHASE7_ANALYSIS]
+total_migration_attempts=3282
+confirm_migrations=1543
+full_migrations=1739
+confirm_ratio=0.4701
+bytes_saved=74064
+bytes_sent=503568
+potential_bytes_saved=157536
+phase7_analysis_valid=yes
+[ADAPTIVE_GHOST_REGION]
+enabled=no
+[STRATEGY_CONTROLLER]
+enabled=yes
+evaluation_windows=39
+selected_strategy=phase8_ghost_reduction
+phase6b_decision=sync_not_bottleneck_low_priority
+phase8_decision=ghost_bottleneck_consider_enabling_phase8
+phase7_decision=already_enabled
+ghost_bottleneck_detected=yes
+sync_bottleneck_detected=no
+migration_bottleneck_detected=no
+force_bottleneck_detected=no
+hex_bottleneck_detected=yes
+phase11_decision=refinement_active
+phase11_priority=high
+redistribution_bottleneck_detected=yes
+phase12_decision=redistributing
+phase12_priority=low
+phase12_recommendation=insufficient_data
+event_sync_bottleneck_detected=yes
+phase13_decision=event_triggered
+phase13_priority=medium
+phase13_recommendation=continue
+helper_pu_bottleneck_detected=yes
+phase14_decision=helper_active
+phase14_priority=high
+phase14_recommendation=reduce_aggressiveness
+strategy_changes=0
+automatic_execution_enabled=yes
+decision_to_action_latency=2
+strategy_action_count=46
+phase16_selected=yes
+phase16_decision=strategies_selected
+phase16_confidence=0.697
+phase17_selected=no
+phase17_decision=not_evaluated
+phase17_accuracy=100.0
+phase18_selected=no
+phase18_decision=not_evaluated
+phase18_net_benefit_s=-0.1390
+phase18_gate_mode=directional
+phase18_gate_confidence=1.0000
+controller_effectiveness_score=0.00
+controller_validation=yes
+[PHASE10_AUTOMATION]
+enabled=yes
+evaluation_windows=39
+automatic_adjustments=46
+phase6b_adjustments=0
+phase8_adjustments=0
+phase7_priority=n_a
+current_sync_interval=30
+current_ghost_aggressiveness=0.0000
+restorations_to_default=0
+controller_actions_applied=46
+phase11_adjustments=32
+phase11_action_count=32
+phase12_adjustments=10
+phase12_action_count=10
+phase13_adjustments=0
+phase13_action_count=0
+phase14_adjustments=1
+phase14_action_count=1
+phase16_adjustments=1
+phase16_action_count=1
+phase17_adjustments=1
+phase17_action_count=1
+phase18_adjustments=1
+phase18_action_count=1
+phase16_threshold_recommendation=rejected
+phase14_threshold_recommendation=rejected
+automation_validation=yes
+[HEX_ADAPTATION]
+enabled=yes
+evaluation_windows=39
+refine_candidates=5380
+coarsen_candidates=5062
+domains_refined=329
+domains_merged=277
+active_refined_domains=167
+active_coarsened_domains=139
+load_imbalance_initial=0.4923
+load_imbalance_current=0.4906
+imbalance_improvement_pct=0.34
+hex_adaptation_validation=yes
+[HEX_REDISTRIBUTION]
+enabled=yes
+redistribution_events=10
+domains_moved=0
+particles_remapped=0
+cv_before=0.4923
+cv_after=0.0788
+cv_reduction_percent=84.00
+redistribution_time_s=0.1726
+redistribution_overhead_s=0.1726
+redistribution_benefit_s=1.1925
+net_benefit_s=1.0199
+hex_redistribution_validation=yes
+[EVENT_SYNC]
+enabled=yes
+syncs_requested=1001
+syncs_performed=40
+syncs_skipped=961
+event_triggers=39
+temperature_events=16
+velocity_events=16
+migration_events=36
+ghost_events=0
+imbalance_events=1
+redistribution_events=10
+controller_events=0
+safety_timeout_events=1
+event_sync_reduction_percent=96.00
+event_sync_validation=yes
+[PHASE13_EFFECTIVENESS]
+sync_overhead_s=0.1178
+sync_benefit_s=21.3155
+net_benefit_s=21.1977
+phase13_recommendation=continue
+[HELPER_PU]
+enabled=yes
+helper_requests=39
+helper_assignments=37
+helper_releases=36
+overloaded_rank=3
+helper_rank=7
+work_shared=10
+load_ratio_last=1.00
+estimated_load_reduction_percent=0.03
+phase12_escalations=0
+helper_validation=yes
+[PHASE14_EFFECTIVENESS]
+helper_overhead_s=0.1078
+helper_benefit_s=0.5116
+net_benefit_s=0.4039
+phase14_recommendation=reduce_aggressiveness
+[PHASE14_THEORETICAL_ANALYSIS]
+affected_runtime_component=barrier_wait_from_load_imbalance
+current_component_percent=0.09
+maximum_theoretical_speedup=1.0009
+expected_realistic_speedup=1.0003
+[HOTSPOT_WORKLOAD]
+enabled=no
+
+[GHOST_PREFETCH_S1]
+enabled=no
+[GHOST_SEND_BUDGET_S2]
+enabled=no
+[GHOST_COMPACT_PACKING_S3]
+enabled=no
+[GHOST_REUSE_CACHE_S4]
+enabled=no
+[GHOST_AGGRESSIVENESS_S5]
+enabled=no
+[GHOST_DECISION_GATE_S6]
+enabled=no
+[PHASE18_GHOST_VALIDATION]
+enabled=no
+ghost_safe=yes
+required_ghosts_always_sent=yes
+[PREDICTIVE_MIGRATION]
+enabled=no
+[PHASE17_VALIDATION]
+phase17_validation=no
+[MULTI_STRATEGY_ENGINE]
+enabled=yes
+eval_count=39
+phase8_net_benefit_s=0.0000
+phase12_net_benefit_s=1.0199
+phase13_net_benefit_s=20.8346
+phase14_net_benefit_s=0.4039
+phase8_recommendation=not_enabled
+phase12_recommendation=continue
+phase13_recommendation=continue
+phase14_recommendation=continue
+ghost_pressure=high
+sync_pressure=low
+load_cv=0.0788
+load_ratio=1.0009
+selected_strategy_count=2
+selected_strategy_list=phase12,phase13
+estimated_total_benefit_s=21.8545
+estimated_total_overhead_s=0.2904
+estimated_net_benefit_s=21.8545
+decision_confidence=0.697
+[STRATEGY_CONFLICT_CHECK]
+conflicts_detected=8
+conflicts_resolved=7
+last_conflict_pair=phase12_vs_phase14
+last_conflict_winner=phase12
+disabled_by_conflict=phase14
+[PHASE16_VALIDATION]
+determinism_preserved=yes
+controller_integration=yes
+conflict_system=yes
+recommendations_consistent=yes
+phase16_adjustments=1
+phase14_threshold_recommendation=rejected
+phase16_validation=yes
+
+[PHASE16_RUNTIME_MANAGER_VALIDATION]
+recommendation_generated=yes
+direct_write_removed=yes
+plan_broadcast=yes
+applied_once=yes
+parameter_min=1.3000
+parameter_max=2.0000
+final_value_min=1.3700
+final_value_max=1.3700
+rank_values_match=yes
+validation=yes
+
+[NONLOCAL_INTEGRATION_WARNINGS]
+warnings_count=0
+first_rank=-1
+first_domain=-1
+first_particle_index=-1
+integration_safe=yes
+
+[LOW_PU_INTEGRATION_DIAGNOSIS]
+pu_count=16
+domains_per_rank=33
+integration_ok=yes
+warnings_count=0
+first_warning_rank=-1
+first_warning_domain=-1
+first_warning_particle=-1
+p12_rebalance_migrated=479
+suspected_phase=none
+
+[KNOWLEDGE_BASE]
+kb_path=optimization_knowledge_base.csv
+records_before=7
+records_after=8
+record_added=yes
+ai_active=no
+manual_mode=no
+run_id=8
+timestamp=2026-07-19 01:37:45
+workload_type=HEAVY
+mpi_ranks=16
+omp_threads=1
+runtime_seconds=74.598212
+ghost_exchange_time=33.016659
+migration_time=19.156849
+sync_time=3.555281
+force_time=6.574777
+load_ratio=1.0009
+net_phase12=1.0199
+net_phase13=21.1977
+net_phase14=0.4039
+net_phase17=-0.0198
+net_phase18=-0.1390
+
+[BOTTLENECK_CLASSIFICATION]
+primary_bottleneck=ghost_communication
+bottleneck_time_s=33.016659
+bottleneck_fraction_percent=52.99
+secondary_bottleneck=migration
+secondary_time_s=19.156849
+
+[AI_INTERFACE]
+phase12_recommendation=continue
+phase13_recommendation=continue
+phase14_recommendation=continue
+phase17_recommendation=not_evaluated
+phase18_recommendation=not_evaluated
+top_benefit_phase=phase13
+top_benefit_s=21.1977
+enable_phase12_suggested=yes
+enable_phase13_suggested=yes
+enable_phase14_suggested=yes
+enable_phase17_suggested=no
+enable_phase18_suggested=no
+
+[KNOWLEDGE_BASE_VALIDATION]
+csv_append_safe=yes
+kb_file_path=optimization_knowledge_base.csv
+determinism_valid=yes
+integration_ok=yes
+data_collection_only=yes
+physics_unchanged=yes
+record_count_valid=yes
+kb_validation=yes
+
+[PHASE23_VALIDATION]
+ghost_region_size_only=yes
+physics_unchanged=yes
+force_equations_unchanged=yes
+ownership_unchanged=yes
+migration_protocol_unchanged=yes
+particle_integration_unchanged=yes
+deterministic_sizing=yes
+same_params_same_output=yes
+kb_fields_written=yes
+false_negative_check=yes
+missing_ghost_check=yes
+ownership_error_check=yes
+determinism_valid=yes
+integration_ok=yes
+adaptive_ghost_safe=yes
+phase23_validation=yes
+
+[PHASE29_ADAPTIVE_GHOST_SCHEDULER]
+enabled=yes
+avg_interval=1.0000
+max_interval_seen=1
+min_interval_seen=1
+communications_saved=0
+comm_saved_pct=0.00
+ghost_time_saved_s=0.000000
+prediction_accuracy=1
+emergency_syncs=0
+determinism_valid=yes
+integration_ok=yes
+
+[PHASE29_VALIDATION]
+physics_changed=no
+ghost_filtering_unchanged=yes
+complementary_to_phase8=yes
+complementary_to_phase23=yes
+determinism_valid=yes
+integration_ok=yes
+phase29_safe=yes
+emergency_syncs=0
+net_ghost_time_saved_s=0
+phase29_validation=yes
+recommendation=
+
+[PHASE30_ADAPTIVE_GHOST_REGION]
+enabled=yes
+min_ghost_width=1.000000
+max_ghost_width=1.000000
+avg_ghost_width=1.000000
+regions_expanded=0
+regions_shrunk=0
+ghost_particles_before=0
+ghost_particles_after=0
+ghost_particle_reduction_pct=0.00
+missed_neighbor_risk=0.0000
+net_ghost_time_saved_s=0.000000
+phase30_safe=yes
+integration_ok=yes
+determinism_valid=yes
+
+[PHASE30_VALIDATION]
+no_missing_neighbors=yes
+force_mismatch_count=0
+ownership_errors=0
+physics_changed=no
+velocity_based_risk=yes
+additive_to_phase8=yes
+additive_to_phase23=yes
+integration_ok=yes
+determinism_valid=yes
+phase30_validation=yes
+recommendation=
+
+[PHASE31_RECEIVER_PREDICTIVE_MIGRATION]
+enabled=yes
+predicted_incoming=0
+confirmed_predictions=0
+false_predictions=0
+prediction_accuracy_pct=0.00
+receiver_prepared_hits=0
+receiver_prepared_misses=0
+migration_latency_saved_s=0.000000
+migration_time_before=0.000000
+migration_time_after=0.000000
+phase31_safe=yes
+integration_ok=yes
+determinism_valid=yes
+horizon_steps=2
+eval_window=5
+max_predictions=256
+latency_fraction=0.1
+
+[PHASE31_VALIDATION]
+no_early_ownership_transfer=yes
+no_duplicate_particles=yes
+ownership_errors=0
+migration_safe=yes
+physics_changed=no
+sender_owns_until_confirmed=yes
+mpi_collective_safe=yes
+integration_ok=yes
+determinism_valid=yes
+phase31_validation=yes
+recommendation=
+
+[PHASE31B_GAUSSIAN_RECEIVER_PREDICTION]
+enabled=yes
+xy_only=yes
+avg_prediction_horizon=3.0000
+min_prediction_horizon=3
+max_prediction_horizon=3
+predictions_sent=0
+predictions_used=0
+predictions_expired=0
+used_prediction_percent=0.00
+horizon_increases=0
+horizon_decreases=0
+hashmap_hits=0
+hashmap_misses=0
+horizon_min=1
+horizon_max=10
+eval_window=5
+feedback_interval=10
+confidence_threshold=0.6000
+use_threshold=0.4000
+phase31b_safe=yes
+integration_ok=yes
+determinism_valid=yes
+
+[PHASE31B_VALIDATION]
+no_early_ownership_transfer=yes
+no_duplicate_particles=yes
+ownership_errors=0
+migration_safe=yes
+prediction_cache_safe=yes
+physics_changed=no
+xy_gaussian_model=yes
+welford_online_variance=yes
+hashmap_o1_lookup=yes
+integration_ok=yes
+determinism_valid=yes
+phase31b_validation=yes
+recommendation=
+
+[PHASE32_ADAPTIVE_HEX_REFINEMENT]
+enabled=yes
+domains_before=0
+domains_after=0
+splits=0
+merges=0
+avg_particles_per_domain_before=0.00
+avg_particles_per_domain_after=0.00
+ghost_edges_before=0
+ghost_edges_after=0
+load_cv_before=0.000000
+load_cv_after=0.000000
+net_runtime_s=0.000000
+refine_threshold=1.35
+coarsen_threshold=0.5
+refine_windows_req=1
+coarsen_windows_req=3
+cooldown_windows=2
+max_neighbors_split=6
+max_adaptations=8
+phase32_safe=yes
+integration_ok=yes
+determinism_valid=yes
+
+[PHASE32_VALIDATION]
+no_particle_loss=yes
+neighbor_graph_valid=yes
+ownership_valid=yes
+topology_valid=yes
+physics_changed=no
+determinism_preserved=yes
+multi_neighbor_split=yes
+rollback_on_topo_failure=yes
+integration_ok=yes
+determinism_valid=yes
+phase32_validation=yes
+recommendation=
+
+[AI_MANAGER]
+mode=LEARNING
+evaluation_window=50
+current_state=188
+chosen_action=ENABLE_P31B
+expected_reward=-0.201942
+actual_reward=-1.009712
+q_value_before=0.000000
+q_value_after=-0.201942
+confidence=0.0000
+knowledge_entries=18
+windows_evaluated=20
+learning_rate=0.2
+discount_factor=0.9
+warmup_windows=2
+state_space=243
+action_space=12
+algorithm=Q_LEARNING_ONLINE
+deterministic=yes
+phase33_safe=yes
+integration_ok=yes
+determinism_valid=yes
+
+[AI_REASONING]
+state_description=load_cv*ghost_frac*mig_frac*sync_frac*bnd_frac
+chosen_action=ENABLE_P31B
+expected_benefit=-0.2019
+confidence=0.0000
+previous_similar_situations=18
+exploration_policy=epsilon_greedy_decaying
+q_table_states=243
+q_table_actions=12
+managed_phases=P29,P31B,P32,P31B_horizon,P12
+safety_rule=never_disable_if_validation_failed
+learning_status=learning
+
+[AI_MANAGER_VALIDATION]
+learning_active=yes
+physics_changed=no
+determinism_valid=yes
+integration_ok=yes
+no_external_libs=yes
+no_neural_network=yes
+q_learning_pure_online=yes
+safety_gates_active=yes
+ai_manager_validation=yes
+recommendation=learning
+
+[PHASE33_GLOBAL_DECISION]
+rank0_state=188
+selected_action=ENABLE_P31B
+global_state_used=yes
+broadcast_success=yes
+applied_on_all_ranks=yes
+global_decisions=20
+
+[PHASE33_MPI_SAFETY_VALIDATION]
+phase33_global_decision=yes
+all_ranks_same_enable_phase29=yes
+all_ranks_same_enable_phase31=yes
+all_ranks_same_enable_phase31b=yes
+all_ranks_same_enable_phase32=yes
+all_ranks_same_enable_phase35=yes
+collective_safety_preserved=yes
+mpi_bcast_after_action=yes
+global_state_aggregation=MPI_Allreduce_SUM_avg
+flag_consistency_checked=yes
+integration_ok=yes
+determinism_valid=yes
+phase33_mpi_safe=yes
+
+[AI_PERSISTENT_MEMORY]
+enabled=yes
+loaded_existing_memory=no
+qtable_entries_loaded=0
+qtable_entries_saved=16
+run_history_appended=yes
+memory_file=ai_qtable.csv
+history_file=ai_run_history.csv
+reset_mode=yes
+
+[AI_MEMORY_VALIDATION]
+load_success=yes
+save_success=yes
+history_append_success=yes
+determinism_preserved=yes
+integration_ok=yes
+ai_memory_validation=yes
+
+[AI_PARAMETER_TUNING]
+enabled=yes
+memory_loaded=no
+parameters_considered=16
+parameters_changed=15
+epsilon=0.3
+reward=-4.024
+safe=yes
+memory_file=ai_param_table.csv
+reset_mode=yes
+
+[AI_PARAM_DECISION]
+phase=p29
+parameter=phase29_max_interval
+old_value=5.000000
+new_value=4.000000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p29
+parameter=phase29_safety_fraction
+old_value=0.150000
+new_value=0.100000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p30
+parameter=phase30_shrink_threshold
+old_value=0.300000
+new_value=0.200000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p30
+parameter=phase30_expand_threshold
+old_value=0.700000
+new_value=0.600000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p30
+parameter=phase30_safety_margin
+old_value=0.500000
+new_value=0.300000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p30
+parameter=phase30_min_fraction_multiple
+old_value=0.500000
+new_value=0.400000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p31
+parameter=phase31_horizon_steps
+old_value=3.000000
+new_value=2.000000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p31
+parameter=phase31_latency_fraction
+old_value=0.150000
+new_value=0.100000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p31b
+parameter=phase31b_confidence_threshold
+old_value=0.800000
+new_value=0.600000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p31b
+parameter=phase31b_feedback_interval
+old_value=20.000000
+new_value=10.000000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p31b
+parameter=phase31b_use_threshold
+old_value=0.500000
+new_value=0.400000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p32
+parameter=phase32_coarsen_threshold
+old_value=0.600000
+new_value=0.500000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p32
+parameter=phase32_cooldown_windows
+old_value=3.000000
+new_value=2.000000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p32
+parameter=phase32_refine_windows_req
+old_value=2.000000
+new_value=1.000000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAM_DECISION]
+phase=p32
+parameter=phase32_confidence_min
+old_value=0.700000
+new_value=0.600000
+trials=1
+avg_reward=-4.024412
+
+[AI_PARAMETER_VALIDATION]
+integration_ok=yes
+determinism_valid=yes
+all_parameters_in_safe_range=yes
+unsafe_reverts=0
+ai_parameter_validation=yes
+
+[PHASE35_COMM_COMPUTE_OVERLAP]
+enabled=yes
+interior_particles=0
+boundary_particles=0
+interior_fraction_pct=0
+mpi_wait_time_before=0
+mpi_wait_time_after=0
+overlap_time_s=0
+hidden_comm_percent=0
+fallback_used=no
+steps_overlapped=0
+integration_ok=yes
+determinism_valid=yes
+
+[PHASE35_VALIDATION]
+same_particle_count=yes
+same_force_results=yes
+no_missing_ghosts=yes
+integration_ok=yes
+determinism_valid=yes
+phase35_validation=yes
+
+[AI_COMBO_MANAGER]
+enabled=yes
+memory_loaded=no
+context_key=pu=16_wl=HEAVY
+selected_combo_mask=1014
+selected_phases=Phase12|Phase23|Phase29|Phase30|Phase31|Phase31B|Phase32|Phase35
+combo_trials=1
+combo_avg_reward=53.5064
+combo_best_reward=53.5064
+combo_current_reward=53.5064
+recommended_combo_mask=1014
+recommended_phases=Phase12|Phase23|Phase29|Phase30|Phase31|Phase31B|Phase32|Phase35
+recommended_trials=1
+recommended_avg_reward=53.5064
+recommended_confidence=0.2000
+safe_default_used=no
+unsafe_combos_rejected=0
+reason=highest_avg_reward_safe_combo
+
+[AI_COMBO_REASONING]
+disabled_phases=Phase8|Phase27
+enabled_phases=Phase12|Phase23|Phase29|Phase30|Phase31|Phase31B|Phase32|Phase35
+why_disabled=learned_from_history
+why_enabled=learned_highest_reward_safe_combo
+expected_runtime_effect=0.0000
+confidence=0.2000
+current_combo_reward=53.5064
+recommended_combo_reward=53.5064
+integration_ok=yes
+
+[AI_COMBO_VALIDATION]
+integration_ok=yes
+determinism_valid=yes
+selected_combo_safe=yes
+unsafe_combo_rejected=no
+combo_table_updated=yes
+physics_changed=no
+advisory_only=yes
+ai_combo_validation=yes
+
+[RUNTIME_AI_PHASE36_RECOMMENDATION]
+source=phase36
+category=CombinationChange
+action=SwitchCombo
+requested_combo_mask=1014
+previous_combo_mask=1014
+expected_gain=0.0000
+recommendation_confidence=0.2000
+decision_mode=Exploitation
+applies=next_execution
+persisted=yes
+applied_live=no
+
+[AI_RUNTIME_MANAGER]
+enabled=yes
+disable_ai_control=no
+memory_loaded=yes
+context_key=pu=16_wl=HEAVY
+total_windows_evaluated=0
+phase_changes=0
+parameter_changes=0
+rollbacks=0
+current_configuration=Phase12
+confidence=0.0000
+physics_changed=no
+safe_switching=yes
+
+[AI_RUNTIME_VALIDATION]
+integration_ok=yes
+determinism_valid=yes
+physics_changed=no
+decisions_logged=0
+every_decision_reversible=yes
+ai_runtime_validation=yes
+
+[AI_DECISION_GATE_SUMMARY]
+recommendations_evaluated=89
+accepted_switches=23
+rejected_switches=66
+negative_gain_switches_blocked=0
+low_gain_switches_blocked=0
+low_recommendation_confidence_switches_blocked=10
+low_classifier_confidence_switches_blocked=0
+insufficient_persistence_switches_blocked=0
+cooldown_switches_blocked=56
+dependency_switches_blocked=0
+unrelated_bottleneck_switches_blocked=0
+exploration_switches=79
+exploitation_switches=10
+negative_gain_exploitation_switches=0
+rank_consistency_failures=0
+ai_decision_gate_validation=yes
+
+[RUNTIME_AI_MANAGER]
+window=0
+plan_sequence=1
+recommendations_received=16
+recommendations_valid=16
+recommendations_accepted=16
+recommendations_rejected=0
+phase33_recommendations=0
+phase34_recommendations=16
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=0
+final_action=APPLY
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=16
+rollback_planned=no
+decision_hash=6091081922499808033
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=0
+source=phase34
+category=ParameterChange
+target=phase29_max_interval
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=1
+source=phase34
+category=ParameterChange
+target=phase29_min_interval
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=2
+source=phase34
+category=ParameterChange
+target=phase29_safety_fraction
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=3
+source=phase34
+category=ParameterChange
+target=phase30_shrink_threshold
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=4
+source=phase34
+category=ParameterChange
+target=phase30_expand_threshold
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=5
+source=phase34
+category=ParameterChange
+target=phase30_safety_margin
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=6
+source=phase34
+category=ParameterChange
+target=phase30_min_fraction_multiple
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=7
+source=phase34
+category=ParameterChange
+target=phase31_horizon_steps
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=8
+source=phase34
+category=ParameterChange
+target=phase31_latency_fraction
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=9
+source=phase34
+category=ParameterChange
+target=phase31b_confidence_threshold
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=10
+source=phase34
+category=ParameterChange
+target=phase31b_feedback_interval
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=11
+source=phase34
+category=ParameterChange
+target=phase31b_use_threshold
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=12
+source=phase34
+category=ParameterChange
+target=phase32_coarsen_threshold
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=13
+source=phase34
+category=ParameterChange
+target=phase32_cooldown_windows
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=14
+source=phase34
+category=ParameterChange
+target=phase32_refine_windows_req
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=15
+source=phase34
+category=ParameterChange
+target=phase32_confidence_min
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=27
+plan_sequence=2
+recommendations_received=2
+recommendations_valid=2
+recommendations_accepted=0
+recommendations_rejected=2
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=2
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=2
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=4721778333913310493
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=16
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=17
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=52
+plan_sequence=3
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=0
+recommendations_rejected=3
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=3
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=13675361626756657153
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=18
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=19
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=20
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=77
+plan_sequence=4
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=0
+recommendations_rejected=3
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=3
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=14370047734393961118
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=21
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=22
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=23
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=101
+plan_sequence=5
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=16810892304543093018
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=24
+source=phase33
+category=PhaseToggle
+target=phase_bit_8
+requested_action=enable
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=0.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=102
+plan_sequence=6
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=0
+recommendations_rejected=3
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=3
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=7711628400152493656
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=25
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=26
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=27
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=127
+plan_sequence=7
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=0
+recommendations_rejected=3
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=3
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=6080058266535032231
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=28
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=29
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=30
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=151
+plan_sequence=8
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=1
+recommendations_rejected=0
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=0
+final_action=APPLY
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=1
+rollback_planned=no
+decision_hash=17007939779371508374
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=31
+source=phase33
+category=ParameterChange
+target=phase32_refine_threshold
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=0.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=152
+plan_sequence=9
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=0
+recommendations_rejected=3
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=3
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=6263818656838714071
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=32
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=33
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=34
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=177
+plan_sequence=10
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=0
+recommendations_rejected=3
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=3
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=655377093631218076
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=35
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=36
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=37
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=202
+plan_sequence=11
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=0
+recommendations_rejected=3
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=3
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=12803584493934710474
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=38
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=39
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=40
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=227
+plan_sequence=12
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=0
+recommendations_rejected=3
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=3
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=3068400475252059397
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=41
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=42
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=43
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=252
+plan_sequence=13
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=0
+recommendations_rejected=3
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=3
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=11722064768043348733
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=44
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=45
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=46
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=277
+plan_sequence=14
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=0
+recommendations_rejected=3
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=3
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=3003999235970156817
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=47
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=48
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=49
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=301
+plan_sequence=15
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=15852750364241069968
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=50
+source=phase33
+category=PhaseToggle
+target=phase_bit_4
+requested_action=enable
+accepted=no
+rejection_reason=low_recommendation_confidence
+conflict_winner_id=-1
+expected_gain=0.360158
+confidence=0.0000
+decision_mode=exploitation
+
+[RUNTIME_AI_MANAGER]
+window=302
+plan_sequence=16
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=0
+recommendations_rejected=3
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=3
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=7188724423414981587
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=51
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=52
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=53
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=327
+plan_sequence=17
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=0
+recommendations_rejected=3
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=3
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=12677064253145467380
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=54
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=55
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=56
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=351
+plan_sequence=18
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=1019426257020616473
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=57
+source=phase33
+category=PhaseToggle
+target=phase_bit_4
+requested_action=disable
+accepted=no
+rejection_reason=low_recommendation_confidence
+conflict_winner_id=-1
+expected_gain=0.360158
+confidence=0.0000
+decision_mode=exploitation
+
+[RUNTIME_AI_MANAGER]
+window=352
+plan_sequence=19
+recommendations_received=3
+recommendations_valid=3
+recommendations_accepted=3
+recommendations_rejected=0
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=3
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=0
+final_action=APPLY
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=3
+rollback_planned=no
+decision_hash=5682520896545684309
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=58
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=59
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=60
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=377
+plan_sequence=20
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=1
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=512141041751162296
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=61
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=401
+plan_sequence=21
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=2809572072246107232
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=62
+source=phase33
+category=PhaseToggle
+target=phase_bit_7
+requested_action=enable
+accepted=no
+rejection_reason=low_recommendation_confidence
+conflict_winner_id=-1
+expected_gain=0.360158
+confidence=0.0000
+decision_mode=exploitation
+
+[RUNTIME_AI_MANAGER]
+window=402
+plan_sequence=22
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=1
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=9197106324123076284
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=63
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=427
+plan_sequence=23
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=1
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=6422810196725957559
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=64
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=451
+plan_sequence=24
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=17820150488841601605
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=65
+source=phase33
+category=PhaseToggle
+target=phase_bit_7
+requested_action=disable
+accepted=no
+rejection_reason=low_recommendation_confidence
+conflict_winner_id=-1
+expected_gain=0.360158
+confidence=0.0000
+decision_mode=exploitation
+
+[RUNTIME_AI_MANAGER]
+window=452
+plan_sequence=25
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=1
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=8820542028905192693
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=66
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=477
+plan_sequence=26
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=1
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=16456885314473967650
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=67
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=501
+plan_sequence=27
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=17687571388506746287
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=68
+source=phase33
+category=ParameterChange
+target=phase31b_horizon_min
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.360158
+confidence=0.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=502
+plan_sequence=28
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=1
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=13207431785638091042
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=69
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=527
+plan_sequence=29
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=1
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=3328338500700872312
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=70
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=551
+plan_sequence=30
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=1
+recommendations_rejected=0
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=0
+final_action=APPLY
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=11094267594549395783
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=71
+source=phase33
+category=PhaseToggle
+target=phase_bit_7
+requested_action=disable
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=0.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=552
+plan_sequence=31
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=1
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=9312522878716955634
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=72
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=577
+plan_sequence=32
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=1
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=17110885371857411297
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=73
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=602
+plan_sequence=33
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=1
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=13948448697468275339
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=74
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=627
+plan_sequence=34
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=1
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=11126092533121582412
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=75
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=651
+plan_sequence=35
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=16265110565110291510
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=76
+source=phase33
+category=PhaseToggle
+target=phase_bit_4
+requested_action=enable
+accepted=no
+rejection_reason=low_recommendation_confidence
+conflict_winner_id=-1
+expected_gain=0.199882
+confidence=0.0000
+decision_mode=exploitation
+
+[RUNTIME_AI_MANAGER]
+window=652
+plan_sequence=36
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=1
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=1524510049915339214
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=77
+source=phase10_legacy
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=701
+plan_sequence=37
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=0
+final_combo_after=0
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=10263647771217693127
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=78
+source=phase33
+category=PhaseToggle
+target=phase_bit_4
+requested_action=disable
+accepted=no
+rejection_reason=low_recommendation_confidence
+conflict_winner_id=-1
+expected_gain=0.199882
+confidence=0.0000
+decision_mode=exploitation
+
+[RUNTIME_AI_MANAGER]
+window=751
+plan_sequence=38
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=1
+recommendations_rejected=0
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=0
+final_action=APPLY
+final_combo_before=0
+final_combo_after=2
+phase_changes_count=1
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=11659226539806476524
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=79
+source=phase33
+category=PhaseToggle
+target=phase_bit_1
+requested_action=enable
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.156728
+confidence=0.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=801
+plan_sequence=39
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=2
+final_combo_after=2
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=13110172116808376342
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=80
+source=phase33
+category=PhaseToggle
+target=phase_bit_8
+requested_action=disable
+accepted=no
+rejection_reason=low_recommendation_confidence
+conflict_winner_id=-1
+expected_gain=0.360158
+confidence=0.0000
+decision_mode=exploitation
+
+[RUNTIME_AI_MANAGER]
+window=851
+plan_sequence=40
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=2
+final_combo_after=2
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=17266761786846755999
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=81
+source=phase33
+category=ParameterChange
+target=phase32_refine_threshold
+requested_action=set_value
+accepted=no
+rejection_reason=low_recommendation_confidence
+conflict_winner_id=-1
+expected_gain=0.360158
+confidence=0.0000
+decision_mode=exploitation
+
+[RUNTIME_AI_MANAGER]
+window=877
+plan_sequence=41
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=2
+final_combo_after=2
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=5192819790653337674
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=82
+source=phase16
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=901
+plan_sequence=42
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=2
+final_combo_after=2
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=14160050653792116694
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=83
+source=phase33
+category=ParameterChange
+target=phase31b_horizon_max
+requested_action=set_value
+accepted=no
+rejection_reason=low_recommendation_confidence
+conflict_winner_id=-1
+expected_gain=0.360158
+confidence=0.0000
+decision_mode=exploitation
+
+[RUNTIME_AI_MANAGER]
+window=902
+plan_sequence=43
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=2
+final_combo_after=2
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=13762307822371637834
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=84
+source=phase16
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=927
+plan_sequence=44
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=2
+final_combo_after=2
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=5434000434680396949
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=85
+source=phase16
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=951
+plan_sequence=45
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=1
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=2
+final_combo_after=2
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=16715018357129753883
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=86
+source=phase33
+category=PhaseToggle
+target=phase_bit_7
+requested_action=enable
+accepted=no
+rejection_reason=low_recommendation_confidence
+conflict_winner_id=-1
+expected_gain=0.199882
+confidence=0.0000
+decision_mode=exploitation
+
+[RUNTIME_AI_MANAGER]
+window=952
+plan_sequence=46
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=1
+recommendations_rejected=0
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=0
+final_action=APPLY
+final_combo_before=2
+final_combo_after=2
+phase_changes_count=0
+parameter_changes_count=1
+rollback_planned=no
+decision_hash=1791628558613568827
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=87
+source=phase16
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=yes
+rejection_reason=none
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER]
+window=977
+plan_sequence=47
+recommendations_received=1
+recommendations_valid=1
+recommendations_accepted=0
+recommendations_rejected=1
+phase33_recommendations=0
+phase34_recommendations=0
+phase36_recommendations=0
+phase37_recommendations=0
+legacy_recommendations=0
+conflicts_detected=0
+conflicts_resolved=0
+gate_rejections=1
+final_action=NOOP
+final_combo_before=2
+final_combo_after=2
+phase_changes_count=0
+parameter_changes_count=0
+rollback_planned=no
+decision_hash=7112644205714967844
+broadcast_complete=yes
+applied_once=yes
+rank_consistency=yes
+validation=yes
+
+[RUNTIME_AI_RECOMMENDATION_RESULT]
+recommendation_id=88
+source=phase16
+category=LegacyAutomationRequest
+target=phase_bit_-1
+requested_action=set_value
+accepted=no
+rejection_reason=cooldown_active
+conflict_winner_id=-1
+expected_gain=0.000000
+confidence=1.0000
+decision_mode=exploration
+
+[RUNTIME_AI_MANAGER_SUMMARY]
+plans_created=47
+plans_broadcast=47
+plans_applied=47
+rollbacks_created=0
+recommendations_received=89
+recommendations_accepted=23
+recommendations_rejected=66
+conflicts_detected=0
+conflicts_resolved=0
+illegal_runtime_flag_writes=0
+illegal_runtime_parameter_writes=0
+duplicate_applications=0
+rank_consistency_failures=0
+runtime_ai_manager_validation=yes
+
+[END_TO_END_TIMING]
+process_start_to_end_s=76.503722
+initialization_s=0.107562
+domain_setup_s=1.604222
+auto_tune_s=0.000000
+simulation_s=74.666408
+ai_memory_load_s=0.000141
+ai_memory_save_s=0.002522
+reporting_s=0.122867
+unaccounted_s=-0.000000
+timing_validation=yes
+
+

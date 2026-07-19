@@ -1,0 +1,563 @@
+OMP_NUM_THREADS_env=3
+omp_get_max_threads=3
+[DEBUG] domain_mode=0 auto_tune_hex=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 3
+Grid cell size: 2.5
+Local force arrays memory: 3 MB
+======================================
+
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=50000 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=400000.000
+[LB] total_predicted_load=440000.000
+[LB] predicted_rank_load min=54375.200 max=56100.000 avg=55000.000
+[LB] predicted_movers=168
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=50584
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=49440
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=49880
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=49432
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=51008
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=49824
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=49672
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=50160
+[FALLBACK_PARTICLE_MAP_REBUILT] local_particles=6323 assign_ok=yes
+[FALLBACK_VALIDATION_FINAL] local_ownership_ok=yes no_snapshot=yes buffers_empty=yes
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+[VERIFY_START] actual_N=50000
+[VERIFY_START] actual_steps=1000
+[VERIFY_START] actual_total_particles_initialized=50000
+[VERIFY_START] actual_total_domains=16
+[VERIFY_START] actual_workload_enum=HEAVY
+[DIR_GHOST_CONFIG]
+filtering_enabled=no
+prediction_horizon_steps=3
+full_sync_interval_steps=10
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 3
+Grid cell size: 2.5
+Local force arrays memory: 3 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 2573, avg = 0.00956681
+  Cells with v_zonal ? 0: 2573, avg = 0.00894127
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 3
+Grid cell size: 2.5
+Local force arrays memory: 3 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 2557, avg = 0.00857254
+  Cells with v_zonal ? 0: 2557, avg = -0.00627067
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 3
+Grid cell size: 2.5
+Local force arrays memory: 3 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 2558, avg = -0.014145
+  Cells with v_zonal ? 0: 2558, avg = 0.00419879
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 3
+Grid cell size: 2.5
+Local force arrays memory: 3 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 2529, avg = -0.0178932
+  Cells with v_zonal ? 0: 2529, avg = 0.000488643
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 3
+Grid cell size: 2.5
+Local force arrays memory: 3 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 2587, avg = 0.00934615
+  Cells with v_zonal ? 0: 2587, avg = 0.0144199
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 3
+Grid cell size: 2.5
+Local force arrays memory: 3 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 2633, avg = -0.00688513
+  Cells with v_zonal ? 0: 2633, avg = 0.00949311
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 3
+Grid cell size: 2.5
+Local force arrays memory: 3 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 2574, avg = 0.000423365
+  Cells with v_zonal ? 0: 2574, avg = -0.010347
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 2590, avg = -0.013378
+  Cells with v_zonal ? 0: 2590, avg = -0.0116643
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+[VERIFY_END] total_integrated_particle_updates=50000000
+[VERIFY_END] total_steps_completed=1000
+[MPI] migration_time min=22.3798 max=97.4683 avg=70.6609
+[MPI] ghost_exchange_time min=24.6677 max=31.5956 avg=28.7645
+[MPI] force_time min=168.247 max=251.781 avg=198.405
+[MPI] sync_time min=0.534809 max=1.85657 avg=1.32565
+[MPI] total_step_time min=316.304 max=316.325 avg=316.315
+[MPI] total_runtime min=316.55 max=316.575 avg=316.561
+[MPI] particles_owned min=6174 max=6380 avg=6250
+[MPI] domains_owned min=2 max=2 avg=2
+[SPEC] predicted_force_used_count=0
+[SPEC] force_recompute_count=0
+[SPEC] acceptance_rate=0%
+[SPEC] saved_wait_time_estimate_s=0
+[HYSTERESIS]
+avoided_migrations=2138630
+confirmed_migrations=91
+ghost_zone_holds=2138630
+migration_reduction_percent=100.00%
+[HYSTERESIS_LOCALITY_FIX]
+held_particles_integrated=2138630
+skipped_nonlocal_particles=0
+warnings_suppressed=2138630
+integration_ok=yes
+
+[OWNERSHIP_LOCALITY_VALIDATION]
+local_particles=6321
+ghost_particles=5577
+nonlocal_particles_skipped=0
+nonlocal_particles_integrated=0
+ownership_mismatch_count=0
+p12_rebalance_migrated=0
+validation=yes
+[DIR_GHOST_STATS]
+total_neighbor_checks=66066
+total_neighbors_sent=28621
+total_neighbors_skipped=37445
+total_particles_sent=40750507
+total_particles_skipped=67492372
+directional_send_ratio=43.32%
+neighbor_id=0 packets_sent=966 particles_sent=1894307
+neighbor_id=1 packets_sent=1001 particles_sent=905063
+neighbor_id=2 packets_sent=135 particles_sent=290961
+neighbor_id=4 packets_sent=1096 particles_sent=1040377
+neighbor_id=5 packets_sent=127 particles_sent=273226
+[DIR_GHOST_METRIC_AUDIT]
+predicted_unit=per-(particle,neighbor)-pair_decisions
+actual_unit=per-(particle,neighbor)-pair_decisions
+p2_total_pairs_checked=113001454
+predicted_coverage_percent=74.42%
+actual_coverage_percent=74.42%
+comparison_valid=yes
+[DIR_GHOST_VALIDATE]
+predicted_neighbors=84099362
+actual_neighbors=84099362
+correct_predictions=84099362
+false_positive_neighbors=0
+false_negative_neighbors=0
+prediction_accuracy_percent=100.00%
+prediction_recall_percent=100.00%
+prediction_precision_percent=100.00%
+safe_for_filtering=yes
+[DIR_GHOST_FILTER]
+filter_enabled=no
+baseline_particle_neighbor_sends=45509082
+filtered_particle_neighbor_sends=40750507
+skipped_by_filter=4758575
+filter_reduction_percent=10.46%
+full_sync_steps=0
+safety_forced_sends=1953985
+[DIR_GHOST_FILTER_VALIDATE]
+force_mismatch_count=0
+missing_ghost_count=0
+ownership_errors=0
+integration_ok=yes
+filter_safe=yes
+[PHASE4_FILTER]
+alignment_threshold=0.00
+boundary_safety_margin=0.30
+p4_total_pairs=113001454
+p4_predicted_neighbors=93442050
+p4_actual_neighbors=84099362
+p4_correct_predictions=84099362
+p4_false_positive_neighbors=9342688
+p4_false_negative_neighbors=0
+skipped_by_filter=19559404
+filter_reduction_percent=17.31%
+prediction_recall_percent=100.00%
+determinism_valid=see_[DETERMINISM]_block
+safe_for_filtering=yes
+[PHASE4_TUNING]
+boundary_override_kept=93442048
+future_position_override_kept=2
+alignment_skipped=6549300
+alignment_only_kept=0
+[PHASE4_FALSE_NEGATIVE_BREAKDOWN]
+total_false_negatives=0
+boundary_margin=0 (0.0%)
+future_position=0 (0.0%)
+directional_exchange=0 (0.0%)
+other=0 (0.0%)
+[DETERMINISM]
+reference_mode=teacher-compatible
+rank_count=8
+omp_threads=3
+particle_count=6321
+checksum_position=0x418C4F13B180E000
+checksum_velocity=0x4164F824C2A45FD8
+checksum_domain=0x2974
+checksum_energy=0x41C7E74710024B16
+determinism_valid=yes
+[HIER_SYNC]
+enable_hier_sync=no
+group_size=4
+num_groups=2
+flat_call_count=303
+hier_call_count=0
+local_sync_time_s=0.000000
+leader_sync_time_s=0.000000
+bcast_sync_time_s=0.000000
+hier_sync_time_s=0.000000
+flat_sync_time_s=11.616876
+sync_reduction_percent=100.00%
+hier_sync_validation=yes
+[PHASE6A_SYNC_ANALYSIS]
+total_sync_calls=101
+first_sync_excluded=1
+eligible_for_skip=100
+potentially_skippable=24
+change_threshold_pct=1.00%
+potential_skip_percent=24.00%
+analysis_mode=yes
+[PHASE6B_ADAPTIVE_SYNC]
+enabled=no
+[RECEIVER_SIDE_MIGRATION]
+enabled=no
+[PHASE7_ANALYSIS]
+total_migration_attempts=84
+confirm_migrations=0
+full_migrations=84
+confirm_ratio=0.0000
+bytes_saved=0
+bytes_sent=14784
+potential_bytes_saved=4032
+phase7_analysis_valid=yes
+[ADAPTIVE_GHOST_REGION]
+enabled=no
+[STRATEGY_CONTROLLER]
+enabled=no
+[PHASE10_AUTOMATION]
+enabled=no
+[HEX_ADAPTATION]
+enabled=no
+[HEX_REDISTRIBUTION]
+enabled=no
+[EVENT_SYNC]
+enabled=no
+[PHASE13_EFFECTIVENESS]
+enabled=no
+[HELPER_PU]
+enabled=no
+[PHASE14_EFFECTIVENESS]
+enabled=no
+[PHASE14_THEORETICAL_ANALYSIS]
+enabled=no
+[HOTSPOT_WORKLOAD]
+enabled=no
+
+[GHOST_PREFETCH_S1]
+enabled=no
+[GHOST_SEND_BUDGET_S2]
+enabled=no
+[GHOST_COMPACT_PACKING_S3]
+enabled=no
+[GHOST_REUSE_CACHE_S4]
+enabled=no
+[GHOST_AGGRESSIVENESS_S5]
+enabled=no
+[GHOST_DECISION_GATE_S6]
+enabled=no
+[PHASE18_GHOST_VALIDATION]
+enabled=no
+ghost_safe=yes
+required_ghosts_always_sent=yes
+[PREDICTIVE_MIGRATION]
+enabled=no
+[PHASE17_VALIDATION]
+phase17_validation=no
+[MULTI_STRATEGY_ENGINE]
+enabled=no
+[STRATEGY_CONFLICT_CHECK]
+enabled=no
+[PHASE16_VALIDATION]
+phase16_validation=no
+
+[NONLOCAL_INTEGRATION_WARNINGS]
+warnings_count=0
+first_rank=-1
+first_domain=-1
+first_particle_index=-1
+integration_safe=yes
+
+[LOW_PU_INTEGRATION_DIAGNOSIS]
+pu_count=8
+domains_per_rank=2
+integration_ok=yes
+warnings_count=0
+first_warning_rank=-1
+first_warning_domain=-1
+first_warning_particle=-1
+p12_rebalance_migrated=0
+suspected_phase=none
+
+[KNOWLEDGE_BASE]
+kb_path=optimization_knowledge_base.csv
+records_before=70
+records_after=71
+record_added=yes
+ai_active=no
+manual_mode=no
+run_id=71
+timestamp=2026-07-09 09:20:06
+workload_type=HEAVY
+mpi_ranks=8
+omp_threads=3
+runtime_seconds=316.575428
+ghost_exchange_time=31.595558
+migration_time=97.468307
+sync_time=1.856573
+force_time=251.780562
+load_ratio=1.0000
+net_phase12=0.0000
+net_phase13=0.0000
+net_phase14=0.0000
+net_phase17=0.0000
+net_phase18=0.0000
+
+[BOTTLENECK_CLASSIFICATION]
+primary_bottleneck=computation
+bottleneck_time_s=251.780562
+bottleneck_fraction_percent=65.79
+secondary_bottleneck=migration
+secondary_time_s=97.468307
+
+[AI_INTERFACE]
+phase12_recommendation=not_evaluated
+phase13_recommendation=not_evaluated
+phase14_recommendation=not_evaluated
+phase17_recommendation=not_evaluated
+phase18_recommendation=not_evaluated
+top_benefit_phase=phase12
+top_benefit_s=0.0000
+enable_phase12_suggested=no
+enable_phase13_suggested=no
+enable_phase14_suggested=no
+enable_phase17_suggested=no
+enable_phase18_suggested=no
+
+[KNOWLEDGE_BASE_VALIDATION]
+csv_append_safe=yes
+kb_file_path=optimization_knowledge_base.csv
+determinism_valid=yes
+integration_ok=yes
+data_collection_only=yes
+physics_unchanged=yes
+record_count_valid=yes
+kb_validation=yes

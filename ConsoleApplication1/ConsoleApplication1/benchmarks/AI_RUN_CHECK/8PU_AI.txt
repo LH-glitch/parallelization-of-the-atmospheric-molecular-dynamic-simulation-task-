@@ -1,0 +1,345 @@
+OMP_NUM_THREADS_env=3
+omp_get_max_threads=3
+[DEBUG] domain_mode=0 auto_tune_hex=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 3
+Grid cell size: 2.5
+Local force arrays memory: 3 MB
+======================================
+
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=50000 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=400000.000
+[LB] total_predicted_load=440000.000
+[LB] predicted_rank_load min=54375.200 max=56100.000 avg=55000.000
+[LB] predicted_movers=168
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=50584
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=49440
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=49880
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=49432
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=51008
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=49824
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=49672
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=50160
+[FALLBACK_PARTICLE_MAP_REBUILT] local_particles=6323 assign_ok=yes
+[FALLBACK_VALIDATION_FINAL] local_ownership_ok=yes no_snapshot=yes buffers_empty=yes
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+[VERIFY_START] actual_N=50000
+[VERIFY_START] actual_steps=1000
+[VERIFY_START] actual_total_particles_initialized=50000
+[VERIFY_START] actual_total_domains=16
+[VERIFY_START] actual_workload_enum=HEAVY
+[DIR_GHOST_CONFIG]
+filtering_enabled=no
+prediction_horizon_steps=3
+full_sync_interval_steps=10
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=6323 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=6788.100 max=7010.300 avg=6875.000
+[LB] predicted_movers=230
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=6323
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=6180
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=6235
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=6179
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=6376
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=6228
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=6209
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=6270
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=6319 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=6787.000 max=7015.800 avg=6875.000
+[LB] predicted_movers=219
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=6319
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=6172
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=6239
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=6188
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=6373
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=6227
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=6212
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=6270
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=6326 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=6783.700 max=7022.400 avg=6875.000
+[LB] predicted_movers=2517
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=6326
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=6170
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=6230
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=6198
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=6376
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=6219
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=6219
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=6262
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=6337 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=6783.700 max=7023.500 avg=6875.000
+[LB] predicted_movers=1392
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=6337
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=6166
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=6230
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=6190
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=6383
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=6219
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=6208
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=6267
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=6333 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=6790.300 max=7007.000 avg=6875.000
+[LB] predicted_movers=290
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=6333
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=6162
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=6240
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=6186
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=6382
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=6219
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=6212
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=6266
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=6329 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=6789.200 max=7004.800 avg=6875.000
+[LB] predicted_movers=2591
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=6329
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=6170
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=6255
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=6180
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=6373
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=6212
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=6215
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=6266
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=6332 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=6793.600 max=6994.900 avg=6875.000
+[LB] predicted_movers=1369
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=6332
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=6170
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=6263
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=6175
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=6367
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=6210
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=6221
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=6262
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=6338 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=6796.900 max=7001.500 avg=6875.000
+[LB] predicted_movers=1008
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=6338
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=6179
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=6253
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=6174
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=6360
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=6222
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=6217
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=6257
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=6337 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=6794.700 max=6998.200 avg=6875.000
+[LB] predicted_movers=2167
+[LB] cross_rank_edges before=25 after=25 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=2 valid=yes
+[LB] rank=0 domains_owned=2 particles_owned=6337
+[LB_VALIDATE] rank=1 domains=2 valid=yes
+[LB] rank=1 domains_owned=2 particles_owned=6179
+[LB_VALIDATE] rank=2 domains=2 valid=yes
+[LB] rank=2 domains_owned=2 particles_owned=6247
+[LB_VALIDATE] rank=3 domains=2 valid=yes
+[LB] rank=3 domains_owned=2 particles_owned=6183
+[LB_VALIDATE] rank=4 domains=2 valid=yes
+[LB] rank=4 domains_owned=2 particles_owned=6364
+[LB_VALIDATE] rank=5 domains=2 valid=yes
+[LB] rank=5 domains_owned=2 particles_owned=6216
+[LB_VALIDATE] rank=6 domains=2 valid=yes
+[LB] rank=6 domains_owned=2 particles_owned=6211
+[LB_VALIDATE] rank=7 domains=2 valid=yes
+[LB] rank=7 domains_owned=2 particles_owned=6263
+[FALLBACK_REBUILD_START] total_domains=16 world_size=8
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=6342 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+
+job aborted:
+[ranks] message
+
+[0] terminated
+
+[1] fatal error
+Fatal error in MPI_Allgatherv: Message truncated, error stack:
+MPI_Allgatherv(sbuf=0x000001C6D6E90940, scount=4, MPI_INT, rbuf=0x000001C6D6E90F20, rcounts=0x000001C6D6348300, displs=0x000001C6D6347FD0, MPI_INT, MPI_COMM_WORLD) failed
+Message truncated; 0 bytes received but buffer size is 0
+
+[2] fatal error
+Fatal error in MPI_Allgather: Message truncated, error stack:
+MPI_Allgather(sbuf=0x0000001C09DAFB24, scount=1, MPI_INT, rbuf=0x0000018A19609A00, rcount=1, MPI_INT, MPI_COMM_WORLD) failed
+Message truncated; 36 bytes received but buffer size is 32
+
+[3] fatal error
+Fatal error in MPI_Allgather: Message truncated, error stack:
+MPI_Allgather(sbuf=0x00000001A314F864, scount=1, MPI_INT, rbuf=0x00000105D05A8E80, rcount=1, MPI_INT, MPI_COMM_WORLD) failed
+Message truncated; 36 bytes received but buffer size is 32
+
+[4] fatal error
+Fatal error in MPI_Allgather: Message truncated, error stack:
+MPI_Allgather(sbuf=0x000000314215F8A4, scount=1, MPI_INT, rbuf=0x0000018CC9898590, rcount=1, MPI_INT, MPI_COMM_WORLD) failed
+Message from rank 0 and tag -1342177056 truncated; 44 bytes received but buffer size is 32
+
+[5] fatal error
+Fatal error in MPI_Allgather: Message truncated, error stack:
+MPI_Allgather(sbuf=0x0000006DF570FE54, scount=1, MPI_INT, rbuf=0x000001E127D7C280, rcount=1, MPI_INT, MPI_COMM_WORLD) failed
+Message from rank 1 and tag -1342177056 truncated; 44 bytes received but buffer size is 32
+
+[6-7] terminated
+
+---- error analysis -----
+
+[1-5] on DESKTOP-B5JPEF9
+mpi has detected a fatal error and aborted .\ConsoleApplication1\x64\Release\ConsoleApplication1.exe
+
+---- error analysis -----

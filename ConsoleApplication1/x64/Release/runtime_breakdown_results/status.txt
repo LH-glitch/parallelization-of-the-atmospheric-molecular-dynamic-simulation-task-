@@ -1,0 +1,15 @@
+﻿START 2026-07-18T12:52:19.8658837-07:00
+STAGE PU2 START 2026-07-18T12:52:19.8906994-07:00
+CMD mpiexec -n 2 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved
+STAGE PU2 END 2026-07-18T12:53:37.5806165-07:00 elapsed_s=77.6773829 exit=0 completed=True
+STAGE PU4 START 2026-07-18T12:53:37.5854012-07:00
+CMD mpiexec -n 4 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved
+STAGE PU4 END 2026-07-18T12:54:27.9717848-07:00 elapsed_s=50.3733675 exit=0 completed=True
+STAGE PU8 START 2026-07-18T12:54:27.9717848-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved
+STAGE PU8 END 2026-07-18T12:55:15.2207150-07:00 elapsed_s=47.2491374 exit=0 completed=True
+STAGE PU16 START 2026-07-18T12:55:15.2290612-07:00
+CMD mpiexec -n 16 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved
+STAGE PU16 END 2026-07-18T12:56:25.1954021-07:00 elapsed_s=69.9643778 exit=0 completed=True
+ALL STAGES DONE 2026-07-18T12:56:25.1954021-07:00
+SUMMARY 2pu=True 4pu=True 8pu=True 16pu=True

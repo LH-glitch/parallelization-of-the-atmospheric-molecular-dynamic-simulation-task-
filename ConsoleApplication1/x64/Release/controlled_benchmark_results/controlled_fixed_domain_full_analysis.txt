@@ -1,0 +1,81 @@
+﻿================================================================================
+CONTROLLED FIXED-DOMAIN FULL BENCHMARK ANALYSIS
+Generated: 2026-07-16T11:35:22.4846795-07:00
+================================================================================
+
+---- IDENTITY VALIDATION ----
+256 baseline : fixed_mode=yes requested=256 actual=256 auto_tune_disabled=yes configuration_valid=yes identity_comparison_valid=yes
+256 ai_cold : fixed_mode=yes requested=256 actual=256 auto_tune_disabled=yes configuration_valid=yes identity_comparison_valid=yes
+256 ai_learned : fixed_mode=yes requested=256 actual=256 auto_tune_disabled=yes configuration_valid=yes identity_comparison_valid=yes
+256 frozen_1 : fixed_mode=yes requested=256 actual=256 auto_tune_disabled=yes configuration_valid=yes
+256 frozen_2 : fixed_mode=yes requested=256 actual=256 auto_tune_disabled=yes configuration_valid=yes
+256 frozen_3 : fixed_mode=yes requested=256 actual=256 auto_tune_disabled=yes configuration_valid=yes
+513 baseline : fixed_mode=yes requested=513 actual=513 auto_tune_disabled=yes configuration_valid=yes identity_comparison_valid=yes
+513 ai_cold : fixed_mode=yes requested=513 actual=513 auto_tune_disabled=yes configuration_valid=yes identity_comparison_valid=yes
+513 ai_learned : fixed_mode=yes requested=513 actual=513 auto_tune_disabled=yes configuration_valid=yes identity_comparison_valid=yes
+513 frozen_1 : fixed_mode=yes requested=513 actual=513 auto_tune_disabled=yes configuration_valid=yes
+513 frozen_2 : fixed_mode=yes requested=513 actual=513 auto_tune_disabled=yes configuration_valid=yes
+513 frozen_3 : fixed_mode=yes requested=513 actual=513 auto_tune_disabled=yes configuration_valid=yes
+
+---- RELIABILITY STATISTICS (3 frozen repeats per domain count) ----
+Domains=256 (n=3 completed frozen runs)
+  end_to_end_s: min=72.8848 max=74.5746 mean=73.6569 median=73.5112 stddev=0.8543 cv%=1.16
+  simulation_s: min=71.9731 max=73.5958 mean=72.7318 median=72.6264 stddev=0.8165 cv%=1.12
+Domains=513 (n=3 completed frozen runs)
+  end_to_end_s: min=57.7383 max=62.2495 mean=59.4404 median=58.3333 stddev=2.4509 cv%=4.12
+  simulation_s: min=56.8225 max=61.3259 mean=58.5336 median=57.4525 stddev=2.4386 cv%=4.17
+
+---- TABLE 1: COMPLETE (END-TO-END) RUNTIME ----
+domain_count | baseline_e2e_s | cold_ai_e2e_s | learned_ai_e2e_s | frozen_mean_e2e_s | frozen_stddev_e2e_s
+256 | 72.812408 | 70.308529 | 74.564651 | 73.6569 | 0.8543
+513 | 61.218175 | 60.542721 | 58.209605 | 59.4404 | 2.4509
+
+---- TABLE 2: SIMULATION RUNTIME ----
+domain_count | baseline_sim_s | cold_ai_sim_s | learned_ai_sim_s | frozen_mean_sim_s
+256 | 71.555504 | 69.460804 | 73.737050 | 72.7318
+513 | 59.756794 | 59.749343 | 57.316750 | 58.5336
+
+---- TABLE 3: BOTTLENECK BREAKDOWN ----
+domain_count | test_type | force_time_avg_s | ghost_time_avg_s | migration_time_avg_s | sync_time_avg_s | dominant_bottleneck
+256 | baseline | 18.39 | 31.71 | 7.08 | 0.5349 | ghost_communication
+256 | ai_cold | 18.15 | 31.3 | 6.315 | 0.4403 | ghost_communication
+256 | ai_learned | 18.46 | 33.66 | 7.193 | 0.5829 | ghost_communication
+256 | frozen_1 | 18.37 | 33.63 | 7.22 | 0.5497 | ghost_communication
+256 | frozen_2 | 18.36 | 32.82 | 6.655 | 0.4954 | ghost_communication
+256 | frozen_3 | 18.42 | 33.2 | 6.757 | 0.4956 | ghost_communication
+513 | baseline | 10.02 | 30.1 | 6.304 | 0.4882 | ghost_communication
+513 | ai_cold | 9.915 | 30.78 | 5.98 | 0.4444 | ghost_communication
+513 | ai_learned | 9.793 | 29.52 | 5.267 | 0.3681 | ghost_communication
+513 | frozen_1 | 9.729 | 29.3 | 5.12 | 0.3553 | ghost_communication
+513 | frozen_2 | 9.998 | 31.5 | 6.281 | 0.5523 | ghost_communication
+513 | frozen_3 | 9.803 | 29.6 | 5.394 | 0.348 | ghost_communication
+
+---- TABLE 4: AI EFFECT ----
+domain_count | learned_vs_baseline_s | learned_vs_baseline_pct | frozen_mean_vs_baseline_pct | recommendations_accepted | switches_applied | rollbacks | ai_improvement_proven
+256 | 1.7522 | 2.41% | 1.16% | 23 | 39 | 0 | no
+513 | -3.0086 | -4.91% | -2.90% | 21 | 32 | 0 | no
+
+---- TABLE 5: DETERMINISM AND RELIABILITY ----
+domain_count | frozen_checksums_identical | ai_decision_sequence_identical | repeatability_valid | runtime_cv_pct | reliability_verdict
+256 | yes | no | no | 1.16% | NOT_REPEATABLE
+513 | yes | no | no | 4.12% | NOT_REPEATABLE
+
+---- REGRESSION / VALIDATION MARKERS PER RUN ----
+256 baseline rep0: rai_valid=yes gate_valid=yes p33_mpi_safe= illegal_flag=0 illegal_param=0 dup_apply=0 rank_fail=0 determinism_valid=yes integration_ok=yes physics_unchanged=yes
+256 ai_cold rep0: rai_valid=yes gate_valid=yes p33_mpi_safe=yes illegal_flag=0 illegal_param=0 dup_apply=0 rank_fail=0 determinism_valid=yes integration_ok=yes physics_unchanged=yes
+256 ai_learned rep0: rai_valid=yes gate_valid=yes p33_mpi_safe=yes illegal_flag=0 illegal_param=0 dup_apply=0 rank_fail=0 determinism_valid=yes integration_ok=yes physics_unchanged=yes
+256 frozen rep1: rai_valid=yes gate_valid=yes p33_mpi_safe=yes illegal_flag=0 illegal_param=0 dup_apply=0 rank_fail=0 determinism_valid=yes integration_ok=yes physics_unchanged=yes
+256 frozen rep2: rai_valid=yes gate_valid=yes p33_mpi_safe=yes illegal_flag=0 illegal_param=0 dup_apply=0 rank_fail=0 determinism_valid=yes integration_ok=yes physics_unchanged=yes
+256 frozen rep3: rai_valid=yes gate_valid=yes p33_mpi_safe=yes illegal_flag=0 illegal_param=0 dup_apply=0 rank_fail=0 determinism_valid=yes integration_ok=yes physics_unchanged=yes
+513 baseline rep0: rai_valid=yes gate_valid=yes p33_mpi_safe= illegal_flag=0 illegal_param=0 dup_apply=0 rank_fail=0 determinism_valid=yes integration_ok=yes physics_unchanged=yes
+513 ai_cold rep0: rai_valid=yes gate_valid=yes p33_mpi_safe=yes illegal_flag=0 illegal_param=0 dup_apply=0 rank_fail=0 determinism_valid=yes integration_ok=yes physics_unchanged=yes
+513 ai_learned rep0: rai_valid=yes gate_valid=yes p33_mpi_safe=yes illegal_flag=0 illegal_param=0 dup_apply=0 rank_fail=0 determinism_valid=yes integration_ok=yes physics_unchanged=yes
+513 frozen rep1: rai_valid=yes gate_valid=yes p33_mpi_safe=yes illegal_flag=0 illegal_param=0 dup_apply=0 rank_fail=0 determinism_valid=yes integration_ok=yes physics_unchanged=yes
+513 frozen rep2: rai_valid=yes gate_valid=yes p33_mpi_safe=yes illegal_flag=0 illegal_param=0 dup_apply=0 rank_fail=0 determinism_valid=yes integration_ok=yes physics_unchanged=yes
+513 frozen rep3: rai_valid=yes gate_valid=yes p33_mpi_safe=yes illegal_flag=0 illegal_param=0 dup_apply=0 rank_fail=0 determinism_valid=yes integration_ok=yes physics_unchanged=yes
+
+---- OFFICIAL BASELINE RECOMMENDATION ----
+256domains: mean_frozen_sim_s=72.7318 mean_frozen_e2e_s=73.6569 cv_e2e%=1.16
+513domains: mean_frozen_sim_s=58.5336 mean_frozen_e2e_s=59.4404 cv_e2e%=4.12
+Recommended official baseline (by mean frozen simulation runtime): 513 domains
+

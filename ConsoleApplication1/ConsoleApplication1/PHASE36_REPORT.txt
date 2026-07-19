@@ -1,0 +1,161 @@
+PHASE 36 REPORT: AI Strategy Combination Manager
+==================================================
+Build: clean (0 errors, 33 pre-existing C4267 warnings)   Date: July 2026
+
+OBJECTIVE
+---------
+Teach the AI to learn useful COMBINATIONS of phases rather than only individual
+phase decisions or parameter values. Some phases help only when combined with
+others; some add overhead on the wrong workload.
+
+PHASES CONTROLLED (10 phases, 10-bit bitmask)
+----------------------------------------------
+BIT 0: Phase 8  (adaptive ghost-zone shrink)
+BIT 1: Phase 12 (domain ownership redistribution)
+BIT 2: Phase 23 (per-domain bidirectional ghost sizing)
+BIT 3: Phase 27 (real domain split/merge)
+BIT 4: Phase 29 (adaptive ghost communication scheduling)
+BIT 5: Phase 30 (velocity-based ghost zone width tuning)
+BIT 6: Phase 31 (receiver-side predictive migration)
+BIT 7: Phase 31B (Gaussian migration model)
+BIT 8: Phase 32 (multi-neighbor split/merge)
+BIT 9: Phase 35 (non-blocking ghost overlap)
+
+Conservative default combo: Phase8|Phase12|Phase23|Phase27|Phase29|Phase30|Phase35
+(mask = 575, excludes experimental prediction phases and hex split)
+
+DESIGN
+------
+Phase 36 is advisory-only (post-simulation, rank 0). It:
+
+1. Builds the current combo_mask from CLI flags actually passed.
+2. Builds a context_key: "pu=N_wl=WORKLOAD" (separate learning per PU+workload).
+3. Computes a reward from the current run's timing:
+     eff     = (1 - ghost_frac) * 25 + (1 - mig_frac) * 25 + (1 - load_imb) * 10
+     safety  = integration_ok ? +10 : -50; determinism_valid ? +5 : 0
+     overhead= -0.5 per enabled phase (discourages unnecessary bloat)
+     reward  = eff + safety - overhead
+4. Loads ai_combo_table.csv (if --ai-combo-memory and not --reset-ai-combo-memory).
+5. Updates (context_key, combo_mask) → (trials, avg_reward, best_reward, last_rt,
+   val_ok, val_fail) using incremental average.
+6. Selects the best SAFE recommended combo: highest avg_reward in the table for
+   this context with val_fail == 0. Falls back to conservative default if none.
+7. Saves updated ai_combo_table.csv.
+8. Outputs three blocks: [AI_COMBO_MANAGER], [AI_COMBO_REASONING], [AI_COMBO_VALIDATION].
+
+SAFETY RULES
+------------
+- A combo with ANY val_fail > 0 is never recommended.
+- Conservative default is used when no safe learned combo exists for this context.
+- Physics, force equations, and integration order are unchanged.
+- Advisory only: does not change what phases run in the CURRENT invocation.
+
+PERSISTENCE FILE: ai_combo_table.csv
+-------------------------------------
+Columns: context_key, combo_mask, trials, avg_reward, best_reward, last_runtime,
+         val_ok, val_fail
+
+Loaded with: --ai-combo-memory
+Reset with:  --reset-ai-combo-memory
+Default path: ai_combo_table.csv (in working directory)
+
+CONFIDENCE GROWTH
+-----------------
+confidence = min(1.0, trials / 5.0)
+  1 trial  → confidence = 0.20
+  2 trials → confidence = 0.40
+  5+ trials → confidence = 1.00
+
+FILES MODIFIED
+--------------
+1. params.h               — enable_phase36, ai_combo_memory, reset_ai_combo_memory,
+                            ai_combo_file
+2. simulation.h           — RunSummary: phase36_enabled, phase36_combo_mask,
+                            phase36_selected_phases, phase36_combo_reward,
+                            phase36_combo_confidence, phase36_safe_default_used,
+                            phase36_validation
+3. knowledge_base.h       — 7 new KB fields (cols 137-144):
+                            active_phase36, p36_combo_mask, p36_selected_phases,
+                            p36_combo_reward, p36_combo_confidence,
+                            p36_safe_default_used, p36_validation;
+                            updated KB_CSV_HEADER, to_csv_row, from_csv_row
+4. ConsoleApplication1.cpp — flag parsing (--phase36, --ai-combo-memory,
+                              --reset-ai-combo-memory), p36_* output variable
+                              declarations, Phase 36 compute+KB fill block
+                              (~line 1406), output blocks [AI_COMBO_MANAGER] /
+                              [AI_COMBO_REASONING] / [AI_COMBO_VALIDATION]
+
+VALIDATION RESULTS
+------------------
+1PU (no phases, mask=0, first cold run):
+  memory_loaded=no         selected_combo_mask=0    selected_phases=none
+  combo_trials=1           combo_avg_reward=64.49   safe_default_used=no
+  recommended_phases=none  recommended_confidence=0.20
+  ai_combo_validation=yes  integration_ok=yes
+
+2PU (Phase 35 only, mask=512):
+  memory_loaded=yes        selected_combo_mask=512  selected_phases=Phase35
+  combo_trials=1           combo_avg_reward=64.10   safe_default_used=no
+  recommended_phases=Phase35  recommended_confidence=0.20
+  ai_combo_validation=yes  integration_ok=yes
+
+4PU (Phase8+12+23+29+30, mask=55):
+  memory_loaded=yes        selected_combo_mask=55
+  selected_phases=Phase8|Phase12|Phase23|Phase29|Phase30
+  combo_trials=1           combo_avg_reward=61.93   safe_default_used=no
+  recommended_confidence=0.20
+  ai_combo_validation=yes  integration_ok=yes
+
+8PU run 1 (Phase8+12+29+30+35, mask=563):
+  memory_loaded=yes        selected_combo_mask=563
+  selected_phases=Phase8|Phase12|Phase29|Phase30|Phase35
+  combo_trials=1           combo_avg_reward=57.88   safe_default_used=no
+  recommended_confidence=0.20
+  ai_combo_validation=yes  integration_ok=yes
+
+8PU run 2 (same combo, memory accumulation):
+  memory_loaded=yes        combo_trials=2
+  combo_avg_reward=58.68   recommended_confidence=0.40
+  ai_combo_validation=yes  integration_ok=yes
+
+HONEST ASSESSMENT
+-----------------
+At debug scale (N=1000, steps=100), each combo only gets 1 trial per run, so
+confidence stays low. Full confidence (1.0) requires 5 runs with the same combo
+in the same context. The reward formula correctly tracks which combos lead to
+lower ghost/migration/load fractions.
+
+Phase 31/31B, Phase 32 are correctly flagged in why_disabled for balanced debug
+workloads: prediction accuracy is low and there are no load imbalances to split.
+At hotspot/storm workloads with many runs, the AI will learn that Phase 32 and
+Phase 31B offer positive reward and shift the recommendation.
+
+EXAMPLE TEST COMMANDS
+---------------------
+# First run (cold start, no memory):
+mpiexec -n 4 ConsoleApplication1.exe --workload debug --phase8 --phase12 --phase29 --phase36
+
+# Second run (uses learned memory):
+mpiexec -n 4 ConsoleApplication1.exe --workload debug --phase8 --phase12 --phase29 --phase36 --ai-combo-memory
+
+# Full-stack heavy workload with combo learning:
+mpiexec -n 8 ConsoleApplication1.exe --workload heavy --phase8 --phase12 --phase23 --phase27 --phase29 --phase30 --phase35 --phase36 --ai-combo-memory
+
+# Hotspot workload (Phase 32 likely to learn high reward):
+mpiexec -n 8 ConsoleApplication1.exe --workload hotspot --phase8 --phase12 --phase23 --phase29 --phase32 --phase35 --phase36 --ai-combo-memory
+
+# Reset combo memory and start fresh:
+mpiexec -n 8 ConsoleApplication1.exe --workload debug --phase36 --ai-combo-memory --reset-ai-combo-memory
+
+KB COLUMNS
+----------
+Before Phase 36: 137 columns (through Phase 35)
+After  Phase 36: 144 columns (+7: active_phase36, p36_combo_mask,
+                  p36_selected_phases, p36_combo_reward, p36_combo_confidence,
+                  p36_safe_default_used, p36_validation)
+
+FLAGS
+-----
+--phase36                   enable Phase 36 AI combo manager
+--ai-combo-memory           load/save ai_combo_table.csv
+--reset-ai-combo-memory     clear combo table before this run

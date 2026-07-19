@@ -1,0 +1,10 @@
+PROGRAM STARTED (before MPI)
+Executable path (argv[0]): C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe
+[Rank 0] started out of 1
+[Rank 0] after MPI_Init
+[Rank 0] world_size=1
+[Rank 0] entering initialization barrier
+[Rank 0] passed initialization barrier
+OMP_NUM_THREADS_env=unset
+omp_get_max_threads=16
+ERROR: --fixed-domains and --auto-hex are mutually exclusive (one requests an exact domain count, the other searches for one). Pass only one.

@@ -1,0 +1,21 @@
+﻿START 2026-07-16T11:19:46.5058890-07:00
+STAGE 01_baseline START 2026-07-16T11:19:46.5158881-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35
+STAGE 01_baseline END 2026-07-16T11:20:47.8520913-07:00 elapsed_s=61.3323076 exit=0 completed=True
+STAGE 02_ai_cold START 2026-07-16T11:20:47.8798247-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase33 --phase34 --phase36 --phase37 --ai-memory --ai-param-memory --ai-combo-memory --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --reset-ai-memory --reset-ai-param-memory --reset-ai-combo-memory
+STAGE 02_ai_cold END 2026-07-16T11:21:48.5832452-07:00 elapsed_s=60.6892123 exit=0 completed=True
+STAGE 03_ai_learned START 2026-07-16T11:21:48.5832452-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase33 --phase34 --phase36 --phase37 --ai-memory --ai-param-memory --ai-combo-memory --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35
+STAGE 03_ai_learned END 2026-07-16T11:22:46.9426353-07:00 elapsed_s=58.3509386 exit=0 completed=True
+STAGE 04_frozen_repeat_1 START 2026-07-16T11:22:46.9740752-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase33 --phase34 --phase36 --phase37 --ai-memory --ai-param-memory --ai-combo-memory --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35
+STAGE 04_frozen_repeat_1 END 2026-07-16T11:23:44.8629520-07:00 elapsed_s=57.8812742 exit=0 completed=True
+STAGE 05_frozen_repeat_2 START 2026-07-16T11:23:44.8837864-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase33 --phase34 --phase36 --phase37 --ai-memory --ai-param-memory --ai-combo-memory --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35
+STAGE 05_frozen_repeat_2 END 2026-07-16T11:24:47.2984493-07:00 elapsed_s=62.4036612 exit=0 completed=True
+STAGE 06_frozen_repeat_3 START 2026-07-16T11:24:47.3144652-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase33 --phase34 --phase36 --phase37 --ai-memory --ai-param-memory --ai-combo-memory --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35
+STAGE 06_frozen_repeat_3 END 2026-07-16T11:25:45.8177572-07:00 elapsed_s=58.4946022 exit=0 completed=True
+ALL STAGES DONE 2026-07-16T11:25:45.8214238-07:00
+SUMMARY baseline_completed=True cold_completed=True learned_completed=True frozen1=True frozen2=True frozen3=True

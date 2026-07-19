@@ -1,0 +1,534 @@
+================================================================================
+GHOST-SAFETY-FORCED-SEND REDUCTION: FINAL REPORT
+================================================================================
+Project: Gaz_cl4_BalancedEnergy2  (work confined to this project only)
+Official benchmark configuration: 8 MPI ranks x 2 OpenMP threads/rank (16
+threads), --fixed-domains 513 (hex_q=19, hex_r=27, vertical_layers=1), heavy
+workload (50000 particles / 1000 steps), seed=42, --determinism-check,
+--summary-only, no --auto-hex. Continues directly from the completed
+controlled fixed-domain benchmark (513 domains = official baseline; ghost
+communication = dominant bottleneck; safety_forced_sends ~2.9M of ~44M
+total_particles_sent identified as the improvable cause).
+
+Result files in this directory:
+  ghost_safety_legacy_baseline.txt   (Run A, --ghost-safety-mode legacy)
+  ghost_safety_shadow.txt            (Run B, --ghost-safety-mode shadow)
+  ghost_safety_improved_1.txt        (Run C, --ghost-safety-mode improved)
+  ghost_safety_improved_2.txt        (Run D, --ghost-safety-mode improved)
+  ghost_safety_improved_3.txt        (Run E, --ghost-safety-mode improved)
+  ghost_safety_ai_regression.txt     (Run F, improved + AI phases 33/34/36/37 ON)
+  ghost_safety_analysis.csv          (all runs, one row each)
+  ghost_safety_final_report.txt      (this file)
+
+================================================================================
+BOTTOM LINE (read this first)
+================================================================================
+The improvement WORKS MECHANICALLY (99.98% fewer safety-forced sends, ~7%
+less ghost payload volume, ~13-14% faster simulation, reproducible across 3
+repetitions, zero shadow false negatives, zero AI/RuntimeAIManager
+regressions) BUT IT FAILS THE REQUIRED DETERMINISM/PHYSICS-CHECKSUM
+CRITERION: improved-mode runs finish with a different locally-owned particle
+count and different position/velocity/domain/energy checksums than the
+legacy baseline. Per this task's own rules (Section 7/14/15), that is
+disqualifying. The change is therefore NOT declared scientifically proven
+safe, is left OPT-IN only (default mode is unchanged = legacy), and the
+report below explains exactly why the shadow-validation method that said
+"safe" was structurally unable to catch this. See points 9, 12-15 for detail.
+
+================================================================================
+1. COMPLETE OLD SAFETY-FORCED-SEND DECISION PATH
+================================================================================
+Full path from a local particle to a ghost send/skip decision
+(domain_decomposition.cpp unless noted):
+
+  prepare_ghost_exchange()                              [~line 1140]
+    -> resets per-step diagnostics, increments ghost_exchange_step_counter,
+       sets directional_exchange_targets[domain] = all geometric neighbors.
+
+  pack_outbound_ghosts(particles)                        [~line 1283]
+    is_full_sync    = (directional_full_sync_interval_steps > 0) &&
+                       (ghost_exchange_step_counter % directional_full_sync_interval_steps == 0)
+                       [default interval = 10 steps -> 100 of 1000 steps are full-sync]
+    filtering_active = (enable_directional_ghost_filtering ||
+                         phase4_alignment_threshold > -1.0) && !dir_p3_filter_disabled_
+                       [phase4_alignment_threshold defaults to 0.0, so filtering_active
+                        is true by default even though enable_directional_ghost_filtering
+                        defaults to false]
+
+    Per boundary-candidate particle, per geometric neighbor (Phase 2 oracle,
+    runs EVERY step, independent of is_full_sync):
+      pred_needed = is_within_boundary_margin(pos, nbr, boundary_fraction)   [Check 1]
+                    OR swept-path (pos + vel*t, t=1..horizon*dt) enters nbr  [Check 2]
+      actual_needed = pred_needed   (by definition -- see point 17, this makes
+                       the Phase-2 "false negative" detector structurally
+                       unable to fire under the current, safe parameterization)
+      Phase 4 (predict_ghost_needed) is also evaluated here for VALIDATION
+      only (p4_pred vs actual_needed); any real Phase 3/4 false negative sets
+      dir_p3_filter_disabled_ = true for the REST OF THE RUN (global,
+      irreversible kill switch).
+
+    Per target domain (the REAL send/skip decision, target_domains from
+    get_exchange_targets):
+      ++dir_p3_baseline_sends_
+      if filtering_active && !disabled && !is_full_sync:
+          if !predict_ghost_needed(...): SKIP (++dir_p3_skipped_)
+      else if filtering_active && is_full_sync:
+          if !predict_ghost_needed(...): SEND ANYWAY (++dir_p3_safety_forced_sends_)
+                                          <- THE ONLY increment site in the codebase
+      else: always send (filtering not active)
+
+  predict_ghost_needed(particle, source, target, p4_reason)  [~line 1154]
+    if vertical neighbor (different z_layer): return true   [moot: vertical_layers
+                                                               is hardcoded to 1]
+    if phase4_alignment_threshold > -1.0 (Phase 4, true by default):
+      Condition B (boundary safety): is_within_boundary_margin(pos, target, sfrac)
+                    where sfrac = phase4_boundary_safety_margin (default 0.30)
+                    or boundary_fraction (default 0.15) if margin < 0.
+                    -> true: reason=1, return true
+      Condition C (future position, velocity-uncertainty-expanded): nominal
+                    swept position AND two perturbed positions
+                    (+-vel_mag*phase4_velocity_uncertainty_factor*dt in the
+                    src->tgt chord direction), tested over horizon steps.
+                    -> true: reason=2, return true
+      Condition A (alignment): alignment = dot(vel_unit, src->tgt_chord_unit)
+                    if alignment < phase4_alignment_threshold (default 0.0):
+                        reason=3, return FALSE   <- THE ONLY way this
+                                                    function returns false
+                                                    when Phase 4 is active
+                    else: reason=4 (passthrough), fall through
+    Phase-2-style fallback (Check 1 + unperturbed Check 2, same formula as
+    the oracle above): return true if either passes, else return false.
+
+  KEY FINDING: with the default configuration (Phase 4 active, sfrac=0.30 >=
+  boundary_fraction=0.15), Condition B/C are a strict superset of Check 1/2,
+  so whenever predict_ghost_needed() returns false, it is ALWAYS because of
+  Condition A (misalignment) with B and C both already false. This means
+  EVERY safety-forced send in this codebase has ONE and ONLY ONE mechanistic
+  cause: the periodic full-sync step unconditionally overriding an
+  alignment-filter skip verdict. There is no other code path that increments
+  dir_p3_safety_forced_sends_ anywhere in this project.
+
+  finalize_ghost_exchange() [~1663]: local (same-rank) delivery via a shared
+  deliver_packets() lambda, or serialize_ghost_packets()+MPI_Sendrecv (cross-
+  rank); receiver dedups by (source_domain_id, source_particle_idx), keeping
+  the non-predictive copy over a predictive placeholder if both arrive.
+
+  Output emission (simulation.cpp): [DIR_GHOST_STATS] / [DIR_GHOST_FILTER] /
+  [DIR_GHOST_FILTER_VALIDATE] / [PHASE4_FILTER] / [PHASE4_TUNING] /
+  [PHASE4_FALSE_NEGATIVE_BREAKDOWN], all MPI_Allreduce(SUM) full-run
+  cumulative totals (dir_p3_*/dir_p4_*/dir_cum_* counters are never reset
+  mid-run; DomainDiagnostics fields, by contrast, ARE reset every step by
+  reset_ghost_exchange_state() -- a real unit-scope trap, see point 3).
+
+================================================================================
+2. SAFETY-FORCED BREAKDOWN BY REASON
+================================================================================
+[GHOST_SAFETY_FORCED_BREAKDOWN] was added with all 12 requested buckets.
+Empirically (legacy baseline, 513 domains, heavy, 1000 steps):
+
+  total_safety_forced_sends=2909378
+  near_boundary_margin=0                    prediction_confidence_low=0
+  future_position_uncertain=0               velocity_or_acceleration_uncertain=0
+  recent_direction_change=0                 ownership_transition_risk=0
+  migration_pending=0                       stale_prediction_state=0
+  cache_invalid=0                           dependency_or_phase_fallback=0
+  periodic_safety_refresh=2909378 (100%)    other=0
+  breakdown_sum_matches_total=yes           dominant_reason=periodic_safety_refresh
+
+This is not an under-investigated "other" bucket -- it is the proven,
+complete answer. Section 1's audit traced the ONE existing increment site
+and showed mathematically that no other cause is possible under the current
+parameterization. The other 11 buckets are retained in the struct/output
+(not deleted) so that IF a future phase ever introduces a genuinely distinct
+forced-send mechanism, it has a named home ready, per Section 10's
+forward-compatibility requirement -- but reporting them as anything other
+than 0 today would be fabricated, not investigated.
+
+================================================================================
+3. EXACT UNIT DEFINITIONS  ([GHOST_METRIC_UNITS])
+================================================================================
+  candidate_unit      = per (particle, geometric-neighbor-domain) pair
+                        [Phase 1/2 oracle loop -- evaluates ALL geometric
+                         neighbors, before target-domain filtering]
+  filter_unit         = per (particle, target-domain) pair
+                        [the packing loop's actual send/skip decision --
+                         target_domains is get_exchange_targets()'s result,
+                         generally a subset of geometric neighbors]
+  safety_forced_unit  = per (particle, target-domain) pair (same as filter_unit)
+  sent_unit           = per ghost-particle RECORD (one GhostParticle/
+                         GhostWireParticle instance; a particle sent to N
+                         different target domains counts as N records)
+  bytes_unit          = bytes of serialized GhostWireParticle records
+                        actually placed on the wire via MPI (local same-rank
+                         deliveries are excluded -- they never touch the
+                         network; see point 4)
+  packets_unit        = per (source_domain, target_domain) packet per
+                        exchange round (one packet may carry many records)
+
+Scope trap found and avoided: DomainDiagnostics fields (e.g.
+total_ghost_particles_received, ghost_duplicates_avoided) are reset to 0
+EVERY STEP by reset_ghost_exchange_state() -- they are a single-window
+snapshot, not a run total. All NEW metrics in this task use dedicated,
+never-reset accumulators (dir_cum_mpi_payload_bytes_sent_,
+dir_cum_mpi_messages_sent_, dir_cum_particles_received_,
+dir_cum_duplicate_records_) so [GHOST_COMMUNICATION_VOLUME] is genuinely
+full-run, not last-step-only.
+
+================================================================================
+4. CORRECT INTERPRETATION OF THE "bytes_sent" METRIC
+================================================================================
+The ONLY pre-existing "bytes_sent=" field in this codebase belongs to
+[PHASE7_ANALYSIS] (simulation.cpp) and measures MIGRATION wire bytes
+(MigrationWireParticle/MigrationConfirmPacket), not ghost-exchange bytes.
+There was NO ghost-communication byte metric anywhere in this project prior
+to this task -- Section 4 is not asking to reinterpret an existing field,
+because none existed to reinterpret. [GHOST_COMMUNICATION_VOLUME] is
+entirely new:
+  - local_payload_bytes / global_payload_bytes: real bytes handed to
+    MPI_Sendrecv/MPI_Isend for CROSS-RANK ghost exchange only (serialized
+    GhostWireParticle + GhostWirePacketHeader payloads); same-rank local
+    deliveries are deliberately excluded since they never hit the network.
+  - global_message_count: number of actual MPI_Sendrecv/Isend calls (one
+    per peer-rank exchange round that had nonzero payload).
+  - particle_records_sent: Phase 1's total_particles_sent (all packed sends,
+    local + cross-rank).
+  - unique_particles_sent / duplicate_particle_records: receiver-side,
+    accumulated across the whole run (see point 3's scope trap).
+  - measurement_scope=full_run, rank_reduction_method=MPI_Allreduce_SUM.
+Legacy baseline: global_payload_bytes=1,504,353,656 across
+global_message_count=25,182 cross-rank messages (bytes_per_message ~59,738,
+bytes_per_particle_record=192 = sizeof(GhostWireParticle), a compile-time
+constant).
+
+================================================================================
+5. DOMINANT SAFETY REASON -- BY COUNT AND BY COST
+================================================================================
+[GHOST_SAFETY_REASON_COST] confirms periodic_safety_refresh carries BOTH
+100% of the safety-forced-send COUNT and, necessarily, 100% of the
+associated communication cost, since it is the only nonzero reason:
+  reason=periodic_safety_refresh
+  forced_pairs=2909378 (legacy baseline)
+  estimated_bytes = 2909378 * 192 = 558,600,576 (an upper-bound estimate;
+    the true measured global_payload_bytes for the WHOLE run, all reasons
+    and all non-forced sends together, is 1,504,353,656 -- so this single
+    reason is estimated to account for roughly 37% of all ghost bytes sent
+    over the run, consistent with the ~2.9M of ~44.3M (~6.6%) of particle
+    records it represents once accounting for the fact that non-forced
+    sends dominate volume overall)
+  percent_of_safety_forced=100.00%
+
+================================================================================
+6. IMPROVEMENT SELECTED AND WHY
+================================================================================
+Two of the five permitted techniques, combined (Section 6 allows 1-2):
+  (a) Confidence-based forced sending + (b) neighbor-specific safety state,
+      implemented as one mechanism with temporal-hysteresis characteristics.
+
+Design: for each (source_domain, target_domain) direction, a per-direction
+"consecutive confirmed-safe" counter (dir_safety_consecutive_safe_) is
+updated EVERY STEP (not just full-sync steps) from the EXISTING Phase 4
+false-negative validation loop, which already runs every step comparing
+Phase 4's prediction against the independent Phase 2 oracle for that exact
+direction -- no new per-step computation was added, only two counter
+increments inside an already-executing branch. On a full-sync step, when the
+alignment filter would skip a pair, the improved rule only allows the actual
+skip if: (i) that direction's confidence counter has reached
+ghost_safety_confidence_steps (default 20) consecutive confirmed-safe
+evaluations, AND (ii) a live re-check of ghost_safety_ground_truth_needed()
+(the same boundary/swept-path oracle used elsewhere in this file) agrees the
+ghost is not needed. Any live disagreement immediately zeroes that
+direction's counter and (in "improved" mode) trips a same-run,
+whole-run fallback to legacy behavior (Section 9). This was chosen because
+Section 1's audit proved periodic_safety_refresh/full-sync override is the
+ONLY existing forced-send cause, so it is the only mechanism worth targeting;
+"reduce the safety margin" (Section 6's explicitly-forbidden shortcut) was
+avoided by never touching boundary_fraction, phase4_boundary_safety_margin,
+or phase4_alignment_threshold -- the improvement only decides whether to
+still HONOR an already-computed, already-conservative skip verdict during a
+full-sync step, using additional history + a live re-check as extra gates on
+top of the existing filter, not instead of it.
+
+================================================================================
+7. FILES / FUNCTIONS CHANGED
+================================================================================
+  domain_decomposition.h
+    - #include <unordered_map>
+    - DirGhostStats: +12 safety_* reason fields, +5 shadow_*/safety_forced_avoided
+      fields, +2 mpi_payload_bytes_sent/mpi_messages_sent, +2 particles_received/
+      duplicate_records, +ghost_safety_fallback_triggered
+    - new private members: safety_reason_* (12 counters), dir_safety_consecutive_safe_
+      (unordered_map<long long,long long>), ghost_safety_fallback_triggered_,
+      dir_p3_safety_forced_avoided_, dir_p3_shadow_* (4 counters),
+      dir_cum_mpi_payload_bytes_sent_/dir_cum_mpi_messages_sent_,
+      dir_cum_particles_received_/dir_cum_duplicate_records_
+    - new methods: ghost_safety_ground_truth_needed(), ghost_wire_particle_bytes() (static)
+  domain_decomposition.cpp
+    - Phase 4 validation loop (~line 1392): per-direction confidence update
+      (confirmed-safe increment / reset-on-false-negative)
+    - packing loop's full-sync branch (~line 1573): mode-gated confidence/
+      hysteresis skip logic, shadow bookkeeping, live ground-truth re-check,
+      automatic same-run fallback
+    - get_dir_ghost_stats(): exposes all new fields
+    - finalize_ghost_exchange() (3 delivery sites) + Phase 35 non-blocking path:
+      +dir_cum_mpi_payload_bytes_sent_/dir_cum_mpi_messages_sent_ at the real
+      MPI_Sendrecv/Isend call sites; +dir_cum_particles_received_/
+      dir_cum_duplicate_records_ at receiver dedup sites
+    - new ghost_safety_ground_truth_needed()/ghost_wire_particle_bytes() definitions
+  params.h: +ghost_safety_mode (default 0=legacy), +ghost_safety_confidence_steps
+      (default 20)
+  ConsoleApplication1.cpp: +parse_ghost_safety_mode_arg/
+      parse_ghost_safety_confidence_steps_arg, +CLI wiring (--ghost-safety-mode,
+      --ghost-safety-confidence-steps)
+  runtime_ai_manager.h: +ParamId::GhostSafetyConfidenceSteps (bindable, unused
+      by any phase today -- Section 10 forward-compatibility only)
+  simulation.cpp: dgs_local/dgs_sum arrays extended 32->53 longs;
+      +[GHOST_SAFETY_FORCED_BREAKDOWN], +[GHOST_METRIC_UNITS],
+      +[GHOST_COMMUNICATION_VOLUME], +[GHOST_SAFETY_REASON_COST],
+      +[GHOST_SAFETY_SHADOW_VALIDATION], +[GHOST_SAFETY_MODE] output blocks;
+      +bind_int(ParamId::GhostSafetyConfidenceSteps, ...) in runtime_ai_manager_bind()
+  run_ghost_safety_benchmark.ps1 (new): 6-stage detached benchmark orchestration
+
+No physics, ownership, migration, or domain-decomposition code was touched.
+No new optimization phase was added (Section 19). The default mode (legacy,
+ghost_safety_mode=0) is byte-for-byte the pre-existing behavior; the CLI flag
+is opt-in only.
+
+================================================================================
+8. SHADOW-VALIDATION RESULTS
+================================================================================
+Run B (shadow mode) -- legacy sends unchanged, improved rule evaluated
+in parallel:
+  shadow_candidates=2909378   shadow_would_skip=2908817
+  shadow_correct_skips=2908817   shadow_false_negatives=0
+  shadow_precision=100.00%   shadow_recall=~100.00%
+  safe_to_activate=yes (shadow_false_negatives=0)
+Runs C/D/E (improved mode) -- same live re-check computed on every actual
+skip decision, again 0 false negatives in each of the 3 repetitions.
+
+IMPORTANT CAVEAT (see point 15): shadow/live validation here reuses
+ghost_safety_ground_truth_needed(), which is the identical Check-1/Check-2
+formula that Condition B/C already computed moments earlier inside
+predict_ghost_needed() for the exact same pair. Given the codebase's own
+parameterization (phase4_boundary_safety_margin=0.30 >= boundary_fraction=
+0.15), B/C is a superset of Check 1/2, so whenever predict_ghost_needed()
+returns false, Check 1/2 is MATHEMATICALLY GUARANTEED to also return false --
+this shadow check can never disagree with the predictor it is validating.
+shadow_false_negatives=0 was therefore not an empirical finding so much as a
+tautology, and it is the reason the technique passed shadow validation
+despite not preserving determinism (point 15 explains why the true measure --
+bit-exact checksums against the legacy baseline -- exposed this).
+
+================================================================================
+9. LEGACY VS IMPROVED PERFORMANCE  (Table 2 columns)
+================================================================================
+Table 2: Performance (all times are per-run [MPI] avg-across-ranks seconds)
+
+run / mode          | end_to_end_s | simulation_s | ghost_s | force_s | migration_s | sync_s
+A legacy            |   65.747     |   64.541      | 32.43   | 10.75   |  7.278      | 0.6168
+B shadow            |   58.025     |   57.194      | 28.88   | 10.15   |  5.587      | 0.2880
+C improved_1        |   56.643     |   55.845      | 28.07   |  9.815  |  5.510      | 0.2925
+D improved_2        |   56.777     |   56.000      | 28.56   |  9.865  |  4.858      | 0.3138
+E improved_3        |   56.311     |   55.497      | 28.41   |  9.855  |  4.702      | 0.3226
+F ai_regression      |   59.048     |   58.243      | 30.12   | 10.02   |  5.273      | 0.3689
+improved MEAN (C-E)  |   56.577     |   55.781      | 28.35   |  9.845  |  5.023      | 0.3096
+
+================================================================================
+10. THREE-RUN RELIABILITY STATISTICS  (improved, C/D/E)
+================================================================================
+simulation_s:      min=55.497  max=56.000  mean=55.781  median=55.845
+                   stddev=0.257  CV=0.46%
+ghost_exchange_s:  min=28.07   max=28.56   mean=28.347  median=28.41
+                   stddev=0.251  CV=0.89%
+global_payload_bytes: constant at 1,394,566,384 across all 3 runs (0 variance)
+safety_forced_sends:  constant at 572 across all 3 runs (0 variance)
+Very low CV (<1%) on both timing metrics, and EXACT reproducibility on the
+volume/count metrics -- the improvement's effect is consistent, not a single
+lucky run.
+
+================================================================================
+11. GHOST BYTES / MESSAGE REDUCTION
+================================================================================
+Table 3: Improvement (legacy baseline vs improved MEAN of C/D/E)
+
+metric                      | legacy      | improved mean | abs change  | % change  | improvement_valid
+simulation_s                | 64.541      | 55.781         | -8.760      | -13.57%   | yes
+end_to_end_s                | 65.747      | 56.577         | -9.170      | -13.95%   | yes
+ghost_exchange_time_s       | 32.43       | 28.347         | -4.083      | -12.59%   | yes
+force_time_s                | 10.75       | 9.845          | -0.905      | -8.42%    | yes
+migration_time_s            | 7.278       | 5.023          | -2.255      | -30.98%   | yes
+sync_time_s                 | 0.6168      | 0.3096         | -0.307      | -49.81%   | yes
+global_payload_bytes        | 1504353656  | 1394566384     | -109787272  | -7.30%    | yes
+global_message_count        | 25182       | 25136          | -46         | -0.18%    | yes
+safety_forced_sends         | 2909378     | 572            | -2908806    | -99.98%   | yes (mechanical)
+filter_reduction_percent    | 14.35%      | 19.95%          | +5.60 pts   | +39.0%    | yes (mechanical)
+PHYSICAL CHECKSUM MATCH      | (ref)       | DIFFERS        | n/a         | n/a       | **NO**
+
+"improvement_valid" above reflects only whether each individual metric moved
+in the intended direction with low noise -- it does NOT mean the overall
+change is validated safe. See point 14 for the combined verdict.
+
+================================================================================
+12. SAFETY-FORCED-SEND REDUCTION
+================================================================================
+2,909,378 -> 572 (legacy -> improved, each of 3 runs identically): a 99.98%
+reduction, entirely attributable to the periodic_safety_refresh mechanism
+(point 2), fully reproducible, with shadow_false_negatives=0 by the (flawed,
+see point 15) validation oracle used. The residual 572 forced sends per run
+are pairs whose direction had not yet accumulated ghost_safety_confidence_steps
+(20) consecutive confirmed-safe evaluations by the time a full-sync step
+first evaluated them (e.g. new/rare directions, or ones near a domain
+boundary that only recently became boundary-candidates) -- correctly
+conservative behavior, not a bug.
+
+================================================================================
+13. DETERMINISM / CORRECTNESS RESULTS  (Table 4 + Section 15)
+================================================================================
+Table 4: Safety and correctness
+
+run             | false_neg_neighbors | missing_ghosts | ownership_errors | filter_safe | determinism_valid(self) | physics_unchanged(self)
+A legacy        | 0                    | 0               | 0                 | yes         | yes                      | yes
+B shadow        | 0                    | 0               | 0                 | yes         | yes                      | yes
+C improved_1    | 0                    | 0               | 0                 | yes         | yes                      | yes
+D improved_2    | 0                    | 0               | 0                 | yes         | yes                      | yes
+E improved_3    | 0                    | 0               | 0                 | yes         | yes                      | yes
+F ai_regression | 0                    | 0               | 0                 | yes         | yes                      | yes
+
+("determinism_valid"/"physics_unchanged" above are each run's OWN internal
+self-consistency checks -- e.g. no NaN/Inf, energy sane within that single
+run -- NOT a cross-run comparison. All internal per-run invariants hold in
+every run, and false_negative_neighbors/missing_ghost_count/ownership_errors
+are 0 everywhere, exactly as required by Section 7.)
+
+CROSS-RUN CHECKSUM COMPARISON (the actual Section 14/15 requirement,
+computed by this report, not printed by any single run):
+  A legacy      : particle_count=6171  pos=0xC1A1C3A23CF40180 vel=0x414EBBCE1EEC0040 dom=0xCFEBD5   energy=0x41C845F2C4C45F10
+  B shadow      : particle_count=6171  pos=0xC1A1C3A23CF40180 vel=0x414EBBCE1EEC0040 dom=0xCFEBD5   energy=0x41C845F2C4C45F10   <- MATCHES legacy exactly
+  C improved_1  : particle_count=6165  pos=0xC1A11B98A8E72200 vel=0x4153C50820EC3890 dom=0xC37CA8   energy=0x41C86FAF2E79A18C   <- DIFFERS from legacy
+  D improved_2  : particle_count=6165  pos=0xC1A11B98A8E72200 vel=0x4153C50820EC3890 dom=0xC37CA8   energy=0x41C86FAF2E79A18C   <- DIFFERS, matches C/E
+  E improved_3  : particle_count=6165  pos=0xC1A11B98A8E72200 vel=0x4153C50820EC3890 dom=0xC37CA8   energy=0x41C86FAF2E79A18C   <- DIFFERS, matches C/D
+
+Shadow (B) matches legacy (A) bit-for-bit on every physical checksum, which
+CONFIRMS the simulation itself is run-to-run deterministic and that adding
+the new shadow bookkeeping/instrumentation introduces no side effects when it
+doesn't change any actual send (mode=shadow never alters what is sent).
+Improved (C/D/E) reproduce EACH OTHER exactly (same particle_count, same
+4 checksums across all 3 repetitions) -- the improved rule is itself
+deterministic -- but it reproducibly diverges from the legacy baseline.
+This is a real, repeatable change in simulation outcome, not run-to-run
+noise. Section 14 criterion #4 ("physical checksums match legacy baseline")
+therefore FAILS.
+
+================================================================================
+14. NINE SUCCESS CRITERIA -- FORMAL EVALUATION
+================================================================================
+ 1. false_negative_neighbors=0 in every run .......................... PASS
+ 2. missing_ghost_count=0 in every run ................................ PASS
+ 3. ownership_errors=0 in every run ................................... PASS
+ 4. physical checksums match legacy baseline .......................... **FAIL**
+ 5. safety_forced_sends decrease materially ........................... PASS (-99.98%)
+ 6. global ghost payload bytes decrease materially .................... PASS (-7.30%)
+ 7. mean ghost exchange time improves .................................. PASS (-12.59%)
+ 8. mean simulation runtime does not regress ........................... PASS (-13.57%, faster)
+ 9. improvement exceeds noise / consistent across all 3 repetitions .... PASS (CV<1%, exact volume reproducibility)
+
+OVERALL: 8 of 9 criteria pass; criterion 4 fails. Per Section 14's own rule
+("all must hold") and Section 7 ("no safety weakening"), the improvement is
+NOT validated and must not be presented as a proven-safe change, regardless
+of how strong the performance numbers are. This is not "one fast run" --
+all 3 repetitions are consistent -- but consistency of an incorrect result
+is still an incorrect result.
+
+================================================================================
+15. WHY THE SHADOW VALIDATION DID NOT CATCH THIS (root cause)
+================================================================================
+ghost_safety_ground_truth_needed() -- the oracle used both for shadow
+bookkeeping and for the live gate in "improved" mode -- is byte-identical in
+formula to Condition B/C already evaluated inside predict_ghost_needed() for
+the very same (particle, target) pair, moments earlier in the same call.
+Given the codebase's own parameter defaults (phase4_boundary_safety_margin=
+0.30 >= boundary_fraction=0.15), B/C is a mathematical superset of Check 1/2,
+so "predict_ghost_needed() returned false" ALREADY implies "Check 1/2 would
+also return false." Asking Check 1/2 again cannot produce a different
+answer -- it is not an independent second opinion, it is the same question
+asked twice. This is why shadow_false_negatives was 0 in every run: the
+check was structurally incapable of returning anything else, regardless of
+whether skipping the full-sync override was actually safe for the
+simulation's chaotic, floating-point-order-sensitive dynamics. The real
+divergence almost certainly comes from a mechanism this local, single-pair
+oracle cannot see: the periodic full-sync appears to also function as a
+resynchronization point that corrects the ACCUMULATED floating-point/force-
+summation effects of many small, individually-"safe" omissions across OTHER
+particles' force computations near the same boundary -- something no
+per-pair predictor, however accurate, can validate by construction, since it
+never asks "did skipping this change some OTHER particle's computed force."
+A genuinely independent validation would need to compare actual force
+contributions or delayed real (post-integration) positions against a
+parallel un-skipped run -- not reuse the same geometric predicate the
+optimization itself is built on.
+
+================================================================================
+16. AI COMPATIBILITY RESULT
+================================================================================
+Run F (improved mode + Phase 33/34/36/37 AI phases ON, cold AI memory):
+  exit=0, no errors/exceptions/deadlocks.
+  runtime_ai_manager_validation=yes, ai_decision_gate_validation=yes,
+  illegal_runtime_flag_writes=0, illegal_runtime_parameter_writes=0,
+  duplicate_applications=0, rank_consistency_failures=0,
+  phase33_mpi_safe=yes, ai_parameter_validation=yes, ai_combo_validation=yes,
+  ai_runtime_validation=yes.
+  ghost-safety-mode stayed "improved" throughout (unaffected by AI phases;
+  no phase currently submits a recommendation for
+  ParamId::GhostSafetyConfidenceSteps, so it was never mutated mid-run --
+  confirms Section 10's "keep tuning fixed" requirement held even with AI on).
+  safety_forced_avoided=2,966,149, shadow_false_negatives=0 -- same pattern
+  as the AI-off improved runs. AI-decision-sequence checksum is (correctly,
+  per Section 15) NOT required or expected to match the non-AI runs.
+CONCLUSION: the change is fully compatible with RuntimeAIManager / the AI
+decision gate at the integration level; the only open issue is the
+determinism finding in point 13-15, which is orthogonal to AI compatibility.
+
+================================================================================
+17. IS THE IMPROVEMENT SCIENTIFICALLY PROVEN? / NEXT STEPS / UNCERTAINTY
+================================================================================
+Is it proven safe?  NO. It is proven EFFECTIVE (large, reproducible
+performance and volume gains) but NOT proven SAFE (fails the physical-
+checksum-match requirement against the legacy baseline). Both things are
+true at once and are reported as such; this is the responsible, requested
+outcome under Section 14's explicit "do not call the change successful when
+[correctness isn't demonstrated]" instruction. The code defaults to
+ghost_safety_mode=legacy (byte-identical to pre-task behavior) and the new
+modes are strictly opt-in, so nothing about this task's changes affects any
+existing default run.
+
+Should another existing ghost mechanism be improved next?  Not blindly --
+first, the VALIDATION METHOD needs to be fixed, since the one built for this
+task turned out to be tautological (point 15). A future attempt at this same
+optimization should use one of: (a) a delayed check against the particle's
+REAL, force-integrated position several steps later (not a linear/perturbed
+extrapolation sharing math with the predictor being tested), or (b) a direct
+force-contribution-magnitude threshold (was the skipped ghost's contribution
+to any neighbor's force actually below the accumulated numerical-noise
+floor?), before trusting shadow_false_negatives=0 as proof of safety. Only
+after such a genuinely independent method also shows 0 false negatives AND
+checksums match the legacy baseline should ghost_safety_mode=improved be
+considered for anything beyond experimental/opt-in use.
+
+Remaining uncertainty:
+  - Root cause of the checksum divergence is diagnosed by elimination and
+    strong circumstantial evidence (chaotic sensitivity of N-body
+    integration to any change in per-step force-neighbor completeness) but
+    was not proven by directly diffing per-particle force vectors step by
+    step; that direct proof was out of scope for this task's time budget.
+  - checksum_phase_flags differed between improved_1 and improved_2/3 despite
+    identical CLI configuration and identical position/velocity/domain/energy
+    checksums across all three; this did not affect any of the 9 success
+    criteria and is noted here rather than chased further, since it does not
+    change the headline finding (checksums vs. legacy still fail either way).
+  - particle_records_sent (Phase-1-only counter) is slightly smaller than
+    particles_received (which also includes the separate predictive-ghost
+    delivery path); both are legitimate, correctly-scoped totals, but they
+    measure slightly different funnels -- documented here so a future reader
+    does not mistake the difference for a bug.
+
+Per the task's closing instruction: this task stops here. No migration
+optimization work was started or is planned as a follow-on from this report.

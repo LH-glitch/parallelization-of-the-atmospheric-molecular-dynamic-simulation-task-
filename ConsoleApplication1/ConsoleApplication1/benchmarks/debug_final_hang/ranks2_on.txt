@@ -1,0 +1,920 @@
+﻿OMP_NUM_THREADS_env=unset
+omp_get_max_threads=16
+[DEBUG] domain_mode=0 auto_tune_hex=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 16
+Grid cell size: 2.5
+Local force arrays memory: 18 MB
+======================================
+
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=100000.000
+[LB] total_predicted_load=110000.000
+[LB] predicted_rank_load min=54846.000 max=55154.000 avg=55000.000
+[LB] predicted_movers=42
+[LB] cross_rank_edges before=7 after=7 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=8 valid=yes
+[LB] rank=0 domains_owned=8 particles_owned=50144
+[LB_VALIDATE] rank=1 domains=8 valid=yes
+[LB] rank=1 domains_owned=8 particles_owned=49856
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+[VERIFY_START] actual_N=50000
+[VERIFY_START] actual_steps=1000
+[VERIFY_START] actual_total_particles_initialized=50000
+[VERIFY_START] actual_total_domains=16
+[VERIFY_START] actual_workload_enum=HEAVY
+[DIR_GHOST_CONFIG]
+filtering_enabled=no
+prediction_horizon_steps=3
+full_sync_interval_steps=10
+
+[EXECUTION_TRACE] rank=0 stage=program_start step=0 event=enter
+[EXECUTION_TRACE] rank=0 stage=program_start step=0 event=enter
+[EXECUTION_TRACE] rank=1 stage=mpi_init step=0 event=exit world_size=2
+[EXECUTION_TRACE] rank=0 stage=mpi_init step=0 event=exit world_size=2
+[EXECUTION_TRACE] rank=1 stage=domain_setup step=0 event=enter
+[EXECUTION_TRACE] rank=0 stage=domain_setup step=0 event=enter
+[EXECUTION_TRACE] rank=0 stage=domain_setup step=0 event=exit
+[EXECUTION_TRACE] rank=1 stage=domain_setup step=0 event=exit
+[EXECUTION_TRACE] rank=0 stage=main_loop_start step=0 event=enter
+[EXECUTION_TRACE] rank=1 stage=main_loop_start step=0 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=1 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=1 event=enter
+[EXECUTION_TRACE] rank=0 stage=phase24 step=1 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=1 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=1 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=1 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=1 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=1 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=1 event=enter splits=0 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=1 event=enter splits=0 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=11 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=11 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=11 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=11 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=11 event=exit evt_global=4
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=11 event=exit evt_global=4
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=11 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=11 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=11 event=exit
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=11 event=exit
+[EXECUTION_TRACE] rank=0 stage=phase24 step=11 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=11 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=21 event=enter
+[EXECUTION_TRACE] rank=0 stage=phase24 step=21 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=21 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=21 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=21 event=exit evt_global=4
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=21 event=exit evt_global=4
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=21 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=21 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=21 event=exit
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=21 event=exit
+[EXECUTION_TRACE] rank=1 stage=phase24 step=21 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=21 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=31 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=31 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=31 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=31 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=31 event=exit evt_global=4
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=31 event=exit evt_global=4
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=31 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=31 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=31 event=exit
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=31 event=exit
+[EXECUTION_TRACE] rank=1 stage=phase24 step=31 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=31 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=41 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=41 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=41 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=41 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=41 event=exit evt_global=4
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=41 event=exit evt_global=4
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=41 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=41 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=41 event=exit
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=41 event=exit
+[EXECUTION_TRACE] rank=1 stage=phase24 step=41 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=41 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=51 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=51 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=51 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=51 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=51 event=exit evt_global=4
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=51 event=exit evt_global=4
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=51 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=51 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=51 event=exit
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=51 event=exit
+[EXECUTION_TRACE] rank=0 stage=phase24 step=51 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=51 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=51 event=enter splits=0 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=51 event=enter splits=0 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=61 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=61 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=61 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=61 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=61 event=exit evt_global=3
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=61 event=exit evt_global=3
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=61 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=61 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=61 event=exit
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=61 event=exit
+[EXECUTION_TRACE] rank=1 stage=phase24 step=61 event=exit evt_global=3 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=61 event=exit evt_global=3 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=71 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=71 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=71 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=71 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=71 event=exit evt_global=4
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=71 event=exit evt_global=4
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=71 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=71 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=71 event=exit
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=71 event=exit
+[EXECUTION_TRACE] rank=1 stage=phase24 step=71 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=71 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=81 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=81 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=81 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=81 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=81 event=exit evt_global=3
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=81 event=exit evt_global=3
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=81 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=81 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=81 event=exit
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=81 event=exit
+[EXECUTION_TRACE] rank=1 stage=phase24 step=81 event=exit evt_global=3 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=81 event=exit evt_global=3 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=91 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=91 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=91 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=91 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=91 event=exit evt_global=3
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=91 event=exit evt_global=3
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=91 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=91 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=91 event=exit
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=91 event=exit
+[EXECUTION_TRACE] rank=0 stage=phase24 step=91 event=exit evt_global=3 sync_triggered=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=91 event=exit evt_global=3 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=101 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=101 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=101 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=101 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=101 event=exit evt_global=3
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=101 event=exit evt_global=3
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=101 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=101 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=101 event=exit
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=101 event=exit
+[EXECUTION_TRACE] rank=0 stage=phase24 step=101 event=exit evt_global=3 sync_triggered=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=101 event=exit evt_global=3 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=101 event=enter splits=0 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=101 event=enter splits=0 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=111 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=111 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=111 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=111 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=111 event=exit evt_global=2
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=111 event=exit evt_global=2
+[EXECUTION_TRACE] rank=0 stage=phase24 step=111 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=111 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=121 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=121 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=121 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=121 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=121 event=exit evt_global=2
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=121 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=121 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=121 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=131 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=131 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=131 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=131 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=131 event=exit evt_global=2
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=131 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=131 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=131 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=141 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=141 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=141 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=141 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=141 event=exit evt_global=4
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=141 event=exit evt_global=4
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=141 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=141 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=141 event=exit
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=141 event=exit
+[EXECUTION_TRACE] rank=0 stage=phase24 step=141 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=141 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=151 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=151 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=151 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=151 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=151 event=exit evt_global=2
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=151 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=151 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=151 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=151 event=enter splits=1 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=151 event=enter splits=1 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=161 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=161 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=161 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=161 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=161 event=exit evt_global=2
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=161 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=161 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=161 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=171 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=171 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=171 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=171 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=171 event=exit evt_global=4
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=171 event=exit evt_global=4
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=171 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=171 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=171 event=exit
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=171 event=exit
+[EXECUTION_TRACE] rank=0 stage=phase24 step=171 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=171 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=181 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=181 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=181 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=181 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=181 event=exit evt_global=4
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=181 event=exit evt_global=4
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=181 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=181 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=181 event=exit
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=181 event=exit
+[EXECUTION_TRACE] rank=0 stage=phase24 step=181 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=181 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=191 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=191 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=191 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=191 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=191 event=exit evt_global=4
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=191 event=exit evt_global=4
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=191 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=191 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=191 event=exit
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=191 event=exit
+[EXECUTION_TRACE] rank=1 stage=phase24 step=191 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=191 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=201 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=201 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=201 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=201 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=201 event=exit evt_global=3
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=201 event=exit evt_global=3
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=201 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=201 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=201 event=exit
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=201 event=exit
+[EXECUTION_TRACE] rank=0 stage=phase24 step=201 event=exit evt_global=3 sync_triggered=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=201 event=exit evt_global=3 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=201 event=enter splits=1 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=201 event=enter splits=1 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=211 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=211 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=211 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=211 event=exit evt_global=4
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=211 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=211 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=211 event=exit evt_global=4
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=211 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=211 event=exit
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=211 event=exit
+[EXECUTION_TRACE] rank=0 stage=phase24 step=211 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=211 event=exit evt_global=4 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=221 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=221 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=221 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=221 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=221 event=exit evt_global=2
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=221 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=221 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=221 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=231 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=231 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=231 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=231 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=231 event=exit evt_global=3
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=231 event=exit evt_global=3
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=231 event=enter
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=231 event=enter
+[MPI_TRACE] rank=1 collective=Barrier location=phase24_barrier step=231 event=exit
+[MPI_TRACE] rank=0 collective=Barrier location=phase24_barrier step=231 event=exit
+[EXECUTION_TRACE] rank=1 stage=phase24 step=231 event=exit evt_global=3 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=231 event=exit evt_global=3 sync_triggered=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=241 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=241 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=241 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=241 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=241 event=exit evt_global=2
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=241 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=241 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=241 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=251 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=251 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=251 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=251 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=251 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=251 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=251 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=251 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=251 event=enter splits=1 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=251 event=enter splits=1 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=261 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=261 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=261 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=261 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=261 event=exit evt_global=2
+[EXECUTION_TRACE] rank=0 stage=phase24 step=261 event=exit evt_global=2 sync_triggered=0
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=261 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=261 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=271 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=271 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=271 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=271 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=271 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=271 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=271 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=271 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=281 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=281 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=281 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=281 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=281 event=exit evt_global=2
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=281 event=exit evt_global=2
+[EXECUTION_TRACE] rank=0 stage=phase24 step=281 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=281 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=291 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=291 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=291 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=291 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=291 event=exit evt_global=2
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=291 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=291 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=291 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=301 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=301 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=301 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=301 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=301 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=301 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=301 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=301 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=301 event=enter splits=1 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=301 event=enter splits=1 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=311 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=311 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=311 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=311 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=311 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=311 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=311 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=311 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=321 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=321 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=321 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=321 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=321 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=321 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=321 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=321 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=331 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=331 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=331 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=331 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=331 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=331 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=331 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=331 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=341 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=341 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=341 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=341 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=341 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=341 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=341 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=341 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=351 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=351 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=351 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=351 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=351 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=351 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=351 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=351 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=351 event=enter splits=1 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=351 event=enter splits=1 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=361 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=361 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=361 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=361 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=361 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=361 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=361 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=361 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=371 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=371 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=371 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=371 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=371 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=371 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=371 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=371 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=381 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=381 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=381 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=381 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=381 event=exit evt_global=2
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=381 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=381 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=381 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=391 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=391 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=391 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=391 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=391 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=391 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=391 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=391 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=401 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=401 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=401 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=401 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=401 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=401 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=401 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=401 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=401 event=enter splits=1 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=401 event=enter splits=1 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=411 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=411 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=411 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=411 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=411 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=411 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=411 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=411 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=421 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=421 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=421 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=421 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=421 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=421 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=421 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=421 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=431 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=431 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=431 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=431 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=431 event=exit evt_global=2
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=431 event=exit evt_global=2
+[EXECUTION_TRACE] rank=0 stage=phase24 step=431 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=431 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=441 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=441 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=441 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=441 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=441 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=441 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=441 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=441 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=451 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=451 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=451 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=451 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=451 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=451 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=451 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=451 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=451 event=enter splits=2 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=451 event=enter splits=2 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=461 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=461 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=461 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=461 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=461 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=461 event=exit evt_global=1 sync_triggered=0
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=461 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=461 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=471 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=471 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=471 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=471 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=471 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=471 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=471 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=471 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=481 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=481 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=481 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=481 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=481 event=exit evt_global=2
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=481 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=481 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=481 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=491 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=491 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=491 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=491 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=491 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=491 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=491 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=491 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=501 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=501 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=501 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=501 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=501 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=501 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=501 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=501 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=501 event=enter splits=2 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=501 event=enter splits=2 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=511 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=511 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=511 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=511 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=511 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=511 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=511 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=511 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=521 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=521 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=521 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=521 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=521 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=521 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=521 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=521 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=531 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=531 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=531 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=531 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=531 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=531 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=531 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=531 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=541 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=541 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=541 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=541 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=541 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=541 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=541 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=541 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=551 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=551 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=551 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=551 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=551 event=exit evt_global=2
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=551 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=551 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=551 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=551 event=enter splits=2 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=551 event=enter splits=2 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=561 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=561 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=561 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=561 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=561 event=exit evt_global=0
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=561 event=exit evt_global=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=561 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=561 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=571 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=571 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=571 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=571 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=571 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=571 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=571 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=571 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=581 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=581 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=581 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=581 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=581 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=581 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=581 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=581 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=591 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=591 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=591 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=591 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=591 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=591 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=591 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=591 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=601 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=601 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=601 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=601 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=601 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=601 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=601 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=601 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=601 event=enter splits=2 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=601 event=enter splits=2 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=611 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=611 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=611 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=611 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=611 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=611 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=611 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=611 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=621 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=621 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=621 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=621 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=621 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=621 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=621 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=621 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=631 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=631 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=631 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=631 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=631 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=631 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=631 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=631 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=641 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=641 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=641 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=641 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=641 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=641 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=641 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=641 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=651 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=651 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=651 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=651 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=651 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=651 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=651 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=651 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=651 event=enter splits=2 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=651 event=enter splits=2 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=661 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=661 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=661 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=661 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=661 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=661 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=661 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=661 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=671 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=671 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=671 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=671 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=671 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=671 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=671 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=671 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=681 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=681 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=681 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=681 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=681 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=681 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=681 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=681 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=691 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=691 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=691 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=691 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=691 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=691 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=691 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=691 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=701 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=701 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=701 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=701 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=701 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=701 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=701 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=701 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=701 event=enter splits=2 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=701 event=enter splits=2 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=711 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=711 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=711 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=711 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=711 event=exit evt_global=0
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=711 event=exit evt_global=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=711 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=711 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=721 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=721 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=721 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=721 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=721 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=721 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=721 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=721 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=731 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=731 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=731 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=731 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=731 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=731 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=731 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=731 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=741 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=741 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=741 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=741 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=741 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=741 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=741 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=741 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=751 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=751 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=751 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=751 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=751 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=751 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=751 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=751 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=751 event=enter splits=3 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=751 event=enter splits=3 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=761 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=761 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=761 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=761 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=761 event=exit evt_global=0
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=761 event=exit evt_global=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=761 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=761 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=771 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=771 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=771 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=771 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=771 event=exit evt_global=1
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=771 event=exit evt_global=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=771 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=771 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=781 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=781 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=781 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=781 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=781 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=781 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=781 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=781 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=791 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=791 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=791 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=791 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=791 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=791 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=791 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=791 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=801 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=801 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=801 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=801 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=801 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=801 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=801 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=801 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=801 event=enter splits=3 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=801 event=enter splits=3 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=811 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=811 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=811 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=811 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=811 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=811 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=811 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=811 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=821 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=821 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=821 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=821 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=821 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=821 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=821 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=821 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=831 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=831 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=831 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=831 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=831 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=831 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=831 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=831 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=841 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=841 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=841 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=841 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=841 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=841 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=841 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=841 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=851 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=851 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=851 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=851 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=851 event=exit evt_global=0
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=851 event=exit evt_global=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=851 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=851 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=851 event=enter splits=3 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=851 event=enter splits=3 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=861 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=861 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=861 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=861 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=861 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=861 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=861 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=861 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=871 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=871 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=871 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=871 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=871 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=871 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=871 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=871 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=881 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=881 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=881 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=881 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=881 event=exit evt_global=0
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=881 event=exit evt_global=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=881 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=881 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=891 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=891 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=891 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=891 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=891 event=exit evt_global=0
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=891 event=exit evt_global=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=891 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=891 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=901 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=901 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=901 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=901 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=901 event=exit evt_global=0
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=901 event=exit evt_global=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=901 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=1 stage=phase24 step=901 event=exit evt_global=0 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase27_eval step=901 event=enter splits=3 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=1 stage=phase27_eval step=901 event=enter splits=3 merges=0 cap=20 under_cap=1
+[EXECUTION_TRACE] rank=0 stage=phase24 step=911 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=911 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=911 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=911 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=911 event=exit evt_global=2
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=911 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=911 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=911 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=921 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=921 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=921 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=921 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=921 event=exit evt_global=1
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=921 event=exit evt_global=1
+[EXECUTION_TRACE] rank=1 stage=phase24 step=921 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=921 event=exit evt_global=1 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=931 event=enter
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=931 event=enter
+[EXECUTION_TRACE] rank=1 stage=phase24 step=931 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=931 event=enter
+[MPI_TRACE] rank=1 collective=Allreduce location=phase24_evt_reduce step=931 event=exit evt_global=2
+[MPI_TRACE] rank=0 collective=Allreduce location=phase24_evt_reduce step=931 event=exit evt_global=2
+[EXECUTION_TRACE] rank=1 stage=phase24 step=931 event=exit evt_global=2 sync_triggered=0
+[EXECUTION_TRACE] rank=0 stage=phase24 step=931 event=exit evt_global=2 sync_triggered=0
+

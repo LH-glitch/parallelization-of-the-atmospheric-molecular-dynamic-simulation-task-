@@ -1,0 +1,121 @@
+==================== PHASE 30 REPORT ====================
+Phase: 30 - Adaptive Ghost Region Size
+Date: 2026-06-30
+Build: clean (exit=0, WholeProgramOptimization=false workaround)
+Flag: --phase30
+
+DESIGN
+======
+Decides HOW WIDE the ghost zone is per domain (orthogonal to Phase 8/23/29).
+Uses velocity-based risk to expand or shrink the per-domain ghost fraction:
+
+  risk = max_boundary_vel * dt * lookahead_steps / (rc * safety_margin)
+       = (max boundary particle speed) * dt * 3 / (2.5 * 0.50)
+
+  risk > expand_threshold (0.70) => expand ghost fraction by 1.10x
+  risk < shrink_threshold (0.30) AND stable_windows >= 3 => shrink by 0.95x
+  else => hold
+
+Integration with Phase 8/23:
+  - All three use the same set_p8_domain_fraction() API
+  - Phase 30 runs AFTER Phase 23 (between Phase 23 end and Phase 24 start)
+  - Phase 30 compounds on top of Phase 8/23 adaptations
+  - Phase 30 only calls init_p8_domain_fractions() when neither Phase 8 nor Phase 23
+    is active (avoids stomping their state)
+
+SAFETY MECHANISM
+================
+  - Minimum fraction = boundary_fraction * 0.50 (hard floor)
+  - Maximum fraction = boundary_fraction * 1.50 (hard ceiling)
+  - Shrink only allowed when false_negatives == 0 (confirmed via get_dir_ghost_stats)
+  - MPI: domain fractions adjusted per local domain; shared boundaries handled by
+    DomainDecomposition's own consensus mechanisms via boundary_fraction
+  - phase30_safe = (false_negatives == 0) && (ownership_errors == 0)
+
+VALIDATION RESULTS
+==================
+PU=2: integration_ok=yes, determinism_valid=yes, phase30_safe=yes, phase30_validation=yes
+      regions_shrunk=23, regions_expanded=0, avg_ghost_width=0.1400
+      ghost_particle_reduction_pct=6.68%, net_ghost_time_saved_s=0.013s
+      recommendation=continue
+
+PU=4: integration_ok=yes, determinism_valid=yes, phase30_safe=yes, phase30_validation=yes
+
+PU=8: integration_ok=yes, determinism_valid=yes, phase30_safe=yes, phase30_validation=yes
+      regions_shrunk=5, regions_expanded=0, avg_ghost_width=0.1427
+      ghost_particle_reduction_pct=4.88%
+
+OUTPUT BLOCK (2PU debug example):
+===================================
+[PHASE30_ADAPTIVE_GHOST_REGION]
+enabled=yes
+min_ghost_width=0.128606
+max_ghost_width=0.150000
+avg_ghost_width=0.139984
+regions_expanded=0
+regions_shrunk=23
+ghost_particles_before=397
+ghost_particles_after=339
+ghost_particle_reduction_pct=6.68
+missed_neighbor_risk=0.3385
+net_ghost_time_saved_s=0.012754
+phase30_safe=yes
+integration_ok=yes
+determinism_valid=yes
+
+[PHASE30_VALIDATION]
+no_missing_neighbors=yes
+force_mismatch_count=0
+ownership_errors=0
+physics_changed=no
+velocity_based_risk=yes
+additive_to_phase8=yes
+additive_to_phase23=yes
+integration_ok=yes
+determinism_valid=yes
+phase30_validation=yes
+recommendation=continue
+
+NOTES
+=====
+regions_expanded=0 at debug scale: boundary particle velocities are low at
+thermal equilibrium, so risk < expand_threshold. Expected behavior -- stable
+particles should not trigger expansion. Phase 30 correctly identifies the regime
+as stable and shrinks ghost zones to minimum safe levels.
+
+imp% (ghost particle reduction): 5-7% at debug scale; expected to grow at
+larger scales where boundary particle velocities show more variance.
+
+KB FIELDS ADDED (81 -> 87 columns)
+====================================
+active_phase30, phase30_avg_ghost_width, phase30_ghost_reduction_pct,
+phase30_runtime_gain, phase30_safe, phase30_validation
+
+IMPLEMENTATION FILES
+====================
+params.h: Phase 30 params block (safety_margin, lookahead_steps, thresholds,
+          expand/shrink factors, eval_window, stable_windows_req, min/max_fraction_multiple)
+simulation.h: RunSummary fields (12 new) + p30_domain_* and p30_* private members (18 new)
+simulation.cpp: Phase 30 eval block between Phase 23 end and Phase 24 start;
+                RunSummary fill in run() after Phase 29 fill
+knowledge_base.h: 6 new CSV columns + from_csv_row backward-compat guard (>= 87)
+ConsoleApplication1.cpp: --phase30 flag, KB fill, advisory in [SELF_OPTIMIZING_ENGINE],
+                          [PHASE30_ADAPTIVE_GHOST_REGION] and [PHASE30_VALIDATION] blocks
+
+PARAMS (all tunable via params.h)
+===================================
+phase30_safety_margin       = 0.50  (fraction of rc = safe ghost width)
+phase30_lookahead_steps     = 3     (steps ahead to project particle travel)
+phase30_shrink_threshold    = 0.30  (risk below this: consider shrinking)
+phase30_expand_threshold    = 0.70  (risk above this: force expansion)
+phase30_shrink_factor       = 0.95  (multiply fraction by this when shrinking)
+phase30_expand_factor       = 1.10  (multiply fraction by this when expanding)
+phase30_eval_window         = 10    (steps between evaluations)
+phase30_stable_windows_req  = 3     (consecutive stable evals before shrinking)
+phase30_min_fraction_multiple= 0.50 (minimum fraction = boundary_fraction * this)
+phase30_max_fraction_multiple= 1.50 (maximum fraction = boundary_fraction * this)
+
+physics_changed=no
+determinism_preserved=yes
+integration_ok=yes (all PU counts tested: 2/4/8)
+========================================================

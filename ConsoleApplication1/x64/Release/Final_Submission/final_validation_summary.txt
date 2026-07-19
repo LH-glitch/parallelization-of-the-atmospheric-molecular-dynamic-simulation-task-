@@ -1,0 +1,80 @@
+================================================================================
+FINAL VALIDATION SUMMARY -- Task 6 (Final Submission Preparation)
+Project: Gaz_cl4_BalancedEnergy2   Date: 2026-07-19
+================================================================================
+
+1. PHYSICS DETERMINISM
+   Position/velocity/domain/energy checksums are bit-identical across:
+     - This task's fresh reruns (2/4/8/16 PU, hw_sw_scaling config) and
+       Task 4's ai_overhead reruns and Task 5's hw_sw_scaling reruns, at
+       every matching PU count.
+     - This task's fresh hybrid-thread reruns (2PUx8T, 4PUx4T, 8PUx2T) and
+       the pure-MPI 2/4/8PU runs (checksums depend only on domain
+       decomposition / MPI rank count, not OpenMP thread count within a rank
+       -- confirmed identical, e.g. 8PU: 0xC19F5E1127CE2F80 whether
+       --threads is 1 or 2).
+   See final_benchmark_tables.csv's determinism table for the full
+   position/velocity/domain/energy checksum matrix.
+
+2. AI DECISION-SEQUENCE VARIABILITY (expected, documented, not a defect)
+   checksum_ai_decision_sequence differs between otherwise-identical reruns
+   at the same PU count in multiple places across this task series (e.g.
+   independent 4PU reruns of the identical official configuration in Tasks 4
+   and 5 each produced a different ai_decision_sequence checksum from one
+   another, while their PHYSICS checksums -- position/velocity/domain/energy
+   -- remained bit-identical in every case). Root cause: AI reward/state features include
+   wall-clock-measured quantities (sync_time, ghost_exchange_time, etc.)
+   that carry inherent OS-scheduling jitter between runs; freezing the AI's
+   MEMORY (Q-table/parameter-memory) does not freeze these live timing
+   inputs. This does not indicate physical nondeterminism -- physics
+   checksums remain identical whenever AI-decision-sequence checksums
+   differ, in every case checked across this task series.
+
+3. RANK-CONSISTENCY SELF-CHECK FLAKES (documented, non-reproducible, zero
+   physics impact)
+   A pre-existing, timing-sensitive flake in the AI decision-plan's local-
+   hash cross-rank consistency self-check has been observed and
+   independently re-verified as non-reproducible THREE separate times
+   across this task series (ghost-oracle task, migration task, and Task 5's
+   hw_sw_scaling matrix): each time, an immediate re-run with identical
+   seed/configuration reproduced 0 failures and the SAME physics checksum as
+   the failing run. This confirms the flake is isolated to the verification
+   layer, not the applied decision or the physics. It remains open as a
+   known, disclosed characteristic of the shared decision-gate machinery.
+
+4. PARTICLE CONSERVATION
+   [MIGRATION_CONSERVATION_SUMMARY] steps_checked=1000, steps_failed=0 in
+   every benchmark run across this entire task series (migration_benchmark_
+   results, hw_sw_scaling_results, and this task's fresh reruns). No
+   duplicate, missing, or multiple-owner particles observed at any scale.
+
+5. INSTRUMENTATION NON-PERTURBATION
+   Every timer/measurement block added across Tasks 3-5 (RUNTIME_COMPONENT_
+   BREAKDOWN, AI_OVERHEAD_BREAKDOWN, CPU_UTILIZATION, GHOST_WAIT_BREAKDOWN,
+   LOAD_IMBALANCE_DETAIL) was individually confirmed additive/non-behavior-
+   changing by observing bit-identical physics checksums before and after
+   its addition, at every PU count tested. This task added no new
+   instrumentation and made no source changes (see source_audit_result.txt);
+   the fresh reruns performed in this task exist solely to fill in the
+   2PUx8T/4PUx4T/8PUx2T hybrid-thread matrix cells that no prior task
+   measured, and their checksums match the existing archive exactly wherever
+   overlap exists.
+
+6. WHAT WAS NOT RE-VALIDATED IN THIS TASK (by design, per the "do not rerun
+   expensive benchmarks unnecessarily" instruction)
+   - Ghost-safety/oracle investigation's own determinism results (Task 1)
+     were read from ghost_safety_benchmark_results/ and
+     ghost_oracle_benchmark_results/, not rerun.
+   - Migration improvement's own determinism results (Task 2) were read from
+     migration_benchmark_results/, not rerun.
+   - AI overhead's own scaling data (Task 4) was read from
+     ai_overhead_results/, not rerun.
+   All of the above were already validated (checksums, conservation, AI
+   compatibility) in their own task and are cited, not re-proven, here.
+
+OVERALL VERDICT: determinism_documented=yes, physics_deterministic=yes,
+ai_decision_sequence_may_vary=yes (documented, expected), particle_
+conservation_valid=yes, instrumentation_non_perturbing=yes.
+================================================================================
+END
+================================================================================

@@ -1,0 +1,168 @@
+OMP_NUM_THREADS_env=6
+omp_get_max_threads=6
+[DEBUG] domain_mode=0 auto_tune_hex=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 6
+Grid cell size: 2.5
+Local force arrays memory: 6 MB
+======================================
+
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=200000.000
+[LB] total_predicted_load=220000.000
+[LB] predicted_rank_load min=54419.200 max=55382.800 avg=55000.000
+[LB] predicted_movers=84
+[LB] cross_rank_edges before=21 after=15 reduction_percent=28.571
+[LB_VALIDATE] rank=0 domains=4 valid=yes
+[LB] rank=0 domains_owned=4 particles_owned=50188
+[LB_VALIDATE] rank=1 domains=4 valid=yes
+[LB] rank=1 domains_owned=4 particles_owned=49992
+[LB_VALIDATE] rank=2 domains=4 valid=yes
+[LB] rank=2 domains_owned=4 particles_owned=50340
+[LB_VALIDATE] rank=3 domains=4 valid=yes
+[LB] rank=3 domains_owned=4 particles_owned=49480
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+[VERIFY_START] actual_N=50000
+[VERIFY_START] actual_steps=1000
+[VERIFY_START] actual_total_particles_initialized=50000
+[VERIFY_START] actual_total_domains=16
+[VERIFY_START] actual_workload_enum=HEAVY
+[DIR_GHOST_CONFIG]
+filtering_enabled=no
+prediction_horizon_steps=3
+full_sync_interval_steps=10
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=13602.600 max=13844.600 avg=13750.000
+[LB] predicted_movers=230
+[LB] cross_rank_edges before=15 after=15 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=4 valid=yes
+[LB] rank=0 domains_owned=4 particles_owned=12547
+[LB_VALIDATE] rank=1 domains=4 valid=yes
+[LB] rank=1 domains_owned=4 particles_owned=12498
+[LB_VALIDATE] rank=2 domains=4 valid=yes
+[LB] rank=2 domains_owned=4 particles_owned=12585
+[LB_VALIDATE] rank=3 domains=4 valid=yes
+[LB] rank=3 domains_owned=4 particles_owned=12370
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=13598.200 max=13854.500 avg=13750.000
+[LB] predicted_movers=219
+[LB] cross_rank_edges before=15 after=13 reduction_percent=13.333
+[LB_VALIDATE] rank=0 domains=4 valid=yes
+[LB] rank=0 domains_owned=4 particles_owned=12585
+[LB_VALIDATE] rank=1 domains=4 valid=yes
+[LB] rank=1 domains_owned=4 particles_owned=12558
+[LB_VALIDATE] rank=2 domains=4 valid=yes
+[LB] rank=2 domains_owned=4 particles_owned=12497
+[LB_VALIDATE] rank=3 domains=4 valid=yes
+[LB] rank=3 domains_owned=4 particles_owned=12360
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=13593.800 max=13852.300 avg=13750.000
+[LB] predicted_movers=1789
+[LB] cross_rank_edges before=13 after=13 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=4 valid=yes
+[LB] rank=0 domains_owned=4 particles_owned=12595
+[LB_VALIDATE] rank=1 domains=4 valid=yes
+[LB] rank=1 domains_owned=4 particles_owned=12556
+[LB_VALIDATE] rank=2 domains=4 valid=yes
+[LB] rank=2 domains_owned=4 particles_owned=12481
+[LB_VALIDATE] rank=3 domains=4 valid=yes
+[LB] rank=3 domains_owned=4 particles_owned=12368
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=13620.200 max=13847.900 avg=13750.000
+[LB] predicted_movers=516
+[LB] cross_rank_edges before=13 after=15 reduction_percent=-15.385
+[LB_VALIDATE] rank=0 domains=4 valid=yes
+[LB] rank=0 domains_owned=4 particles_owned=12886
+[LB_VALIDATE] rank=1 domains=4 valid=yes
+[LB] rank=1 domains_owned=4 particles_owned=12486
+[LB_VALIDATE] rank=2 domains=4 valid=yes
+[LB] rank=2 domains_owned=4 particles_owned=12591
+[LB_VALIDATE] rank=3 domains=4 valid=yes
+[LB] rank=3 domains_owned=4 particles_owned=12037
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=13629.000 max=13869.900 avg=13750.000
+[LB] predicted_movers=265
+[LB] cross_rank_edges before=15 after=15 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=4 valid=yes
+[LB] rank=0 domains_owned=4 particles_owned=12540
+[LB_VALIDATE] rank=1 domains=4 valid=yes
+[LB] rank=1 domains_owned=4 particles_owned=12486
+[LB_VALIDATE] rank=2 domains=4 valid=yes
+[LB] rank=2 domains_owned=4 particles_owned=12593
+[LB_VALIDATE] rank=3 domains=4 valid=yes
+[LB] rank=3 domains_owned=4 particles_owned=12381
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=13629.000 max=13864.400 avg=13750.000
+[LB] predicted_movers=1411
+[LB] cross_rank_edges before=15 after=15 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=4 valid=yes
+[LB] rank=0 domains_owned=4 particles_owned=12525
+[LB_VALIDATE] rank=1 domains=4 valid=yes
+[LB] rank=1 domains_owned=4 particles_owned=12478
+[LB_VALIDATE] rank=2 domains=4 valid=yes
+[LB] rank=2 domains_owned=4 particles_owned=12608
+[LB_VALIDATE] rank=3 domains=4 valid=yes
+[LB] rank=3 domains_owned=4 particles_owned=12389
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=13627.900 max
+job aborted:
+[ranks] message
+
+[0] terminated
+
+[1] fatal error
+Fatal error in MPI_Allgatherv: Message truncated, error stack:
+MPI_Allgatherv(sbuf=0x00000207FE992E50, scount=10, MPI_INT, rbuf=0x00000207FD378710, rcounts=0x00000207FC1BF650, displs=0x00000207FC1BF410, MPI_INT, MPI_COMM_WORLD) failed
+Message truncated; 0 bytes received but buffer size is 0
+
+[2] fatal error
+Fatal error in MPI_Allgather: Message truncated, error stack:
+MPI_Allgather(sbuf=0x000000E426FEFD24, scount=1, MPI_INT, rbuf=0x000002228153EDD0, rcount=1, MPI_INT, MPI_COMM_WORLD) failed
+Message from rank 0 and tag -1342177056 truncated; 20 bytes received but buffer size is 16
+
+[3] fatal error
+Fatal error in MPI_Allgather: Message truncated, error stack:
+MPI_Allgather(sbuf=0x000000F33E38FA44, scount=1, MPI_INT, rbuf=0x00000258AAE20750, rcount=1, MPI_INT, MPI_COMM_WORLD) failed
+Message from rank 1 and tag -1342177056 truncated; 20 bytes received but buffer size is 16
+
+---- error analysis -----
+
+[1-3] on DESKTOP-B5JPEF9
+mpi has detected a fatal error and aborted .\ConsoleApplication1\x64\Release\ConsoleApplication1.exe
+
+---- error analysis -----

@@ -1,0 +1,2210 @@
+OMP_NUM_THREADS_env=1
+omp_get_max_threads=1
+[DEBUG] domain_mode=0 auto_tune_hex=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+[FALLBACK_REBUILD_START] total_domains=16 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=50000 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=800000.000
+[LB] total_predicted_load=880000.000
+[LB] predicted_rank_load min=30553.600 max=79252.800 avg=55000.000
+[LB] predicted_movers=336
+[LB] cross_rank_edges before=33 after=33 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=1 valid=yes
+[LB] rank=0 domains_owned=1 particles_owned=30016
+[LB_VALIDATE] rank=1 domains=1 valid=yes
+[LB] rank=1 domains_owned=1 particles_owned=71152
+[LB_VALIDATE] rank=2 domains=1 valid=yes
+[LB] rank=2 domains_owned=1 particles_owned=69008
+[LB_VALIDATE] rank=3 domains=1 valid=yes
+[LB] rank=3 domains_owned=1 particles_owned=29872
+[LB_VALIDATE] rank=4 domains=1 valid=yes
+[LB] rank=4 domains_owned=1 particles_owned=27744
+[LB_VALIDATE] rank=5 domains=1 valid=yes
+[LB] rank=5 domains_owned=1 particles_owned=72016
+[LB_VALIDATE] rank=6 domains=1 valid=yes
+[LB] rank=6 domains_owned=1 particles_owned=70752
+[LB_VALIDATE] rank=7 domains=1 valid=yes
+[LB] rank=7 domains_owned=1 particles_owned=28112
+[LB_VALIDATE] rank=8 domains=1 valid=yes
+[LB] rank=8 domains_owned=1 particles_owned=30176
+[LB_VALIDATE] rank=9 domains=1 valid=yes
+[LB] rank=9 domains_owned=1 particles_owned=71840
+[LB_VALIDATE] rank=10 domains=1 valid=yes
+[LB] rank=10 domains_owned=1 particles_owned=69504
+[LB_VALIDATE] rank=11 domains=1 valid=yes
+[LB] rank=11 domains_owned=1 particles_owned=30144
+[LB_VALIDATE] rank=12 domains=1 valid=yes
+[LB] rank=12 domains_owned=1 particles_owned=29200
+[LB_VALIDATE] rank=13 domains=1 valid=yes
+[LB] rank=13 domains_owned=1 particles_owned=70144
+[LB_VALIDATE] rank=14 domains=1 valid=yes
+[LB] rank=14 domains_owned=1 particles_owned=70416
+[LB_VALIDATE] rank=15 domains=1 valid=yes
+[LB] rank=15 domains_owned=1 particles_owned=29904
+[FALLBACK_PARTICLE_MAP_REBUILT] local_particles=1876 assign_ok=yes
+[FALLBACK_VALIDATION_FINAL] local_ownership_ok=yes no_snapshot=yes buffers_empty=yes
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+[VERIFY_START] actual_N=50000
+[VERIFY_START] actual_steps=1000
+[VERIFY_START] actual_total_particles_initialized=50000
+[VERIFY_START] actual_total_domains=16
+[VERIFY_START] actual_workload_enum=HEAVY
+[DIR_GHOST_CONFIG]
+filtering_enabled=no
+prediction_horizon_steps=3
+full_sync_interval_steps=10
+[FALLBACK_REBUILD_START] total_domains=16 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=1876 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=1917.300 max=4944.500 avg=3437.500
+[LB] predicted_movers=229
+[LB] cross_rank_edges before=33 after=33 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=1 valid=yes
+[LB] rank=0 domains_owned=1 particles_owned=1876
+[LB_VALIDATE] rank=1 domains=1 valid=yes
+[LB] rank=1 domains_owned=1 particles_owned=4447
+[LB_VALIDATE] rank=2 domains=1 valid=yes
+[LB] rank=2 domains_owned=1 particles_owned=4313
+[LB_VALIDATE] rank=3 domains=1 valid=yes
+[LB] rank=3 domains_owned=1 particles_owned=1867
+[LB_VALIDATE] rank=4 domains=1 valid=yes
+[LB] rank=4 domains_owned=1 particles_owned=1734
+[LB_VALIDATE] rank=5 domains=1 valid=yes
+[LB] rank=5 domains_owned=1 particles_owned=4501
+[LB_VALIDATE] rank=6 domains=1 valid=yes
+[LB] rank=6 domains_owned=1 particles_owned=4422
+[LB_VALIDATE] rank=7 domains=1 valid=yes
+[LB] rank=7 domains_owned=1 particles_owned=1757
+[LB_VALIDATE] rank=8 domains=1 valid=yes
+[LB] rank=8 domains_owned=1 particles_owned=1886
+[LB_VALIDATE] rank=9 domains=1 valid=yes
+[LB] rank=9 domains_owned=1 particles_owned=4490
+[LB_VALIDATE] rank=10 domains=1 valid=yes
+[LB] rank=10 domains_owned=1 particles_owned=4344
+[LB_VALIDATE] rank=11 domains=1 valid=yes
+[LB] rank=11 domains_owned=1 particles_owned=1884
+[LB_VALIDATE] rank=12 domains=1 valid=yes
+[LB] rank=12 domains_owned=1 particles_owned=1825
+[LB_VALIDATE] rank=13 domains=1 valid=yes
+[LB] rank=13 domains_owned=1 particles_owned=4384
+[LB_VALIDATE] rank=14 domains=1 valid=yes
+[LB] rank=14 domains_owned=1 particles_owned=4401
+[LB_VALIDATE] rank=15 domains=1 valid=yes
+[LB] rank=15 domains_owned=1 particles_owned=1869
+[FALLBACK_REBUILD_START] total_domains=16 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=1877 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=1916.200 max=4946.700 avg=3437.500
+[LB] predicted_movers=218
+[LB] cross_rank_edges before=33 after=33 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=1 valid=yes
+[LB] rank=0 domains_owned=1 particles_owned=1877
+[LB_VALIDATE] rank=1 domains=1 valid=yes
+[LB] rank=1 domains_owned=1 particles_owned=4442
+[LB_VALIDATE] rank=2 domains=1 valid=yes
+[LB] rank=2 domains_owned=1 particles_owned=4307
+[LB_VALIDATE] rank=3 domains=1 valid=yes
+[LB] rank=3 domains_owned=1 particles_owned=1865
+[LB_VALIDATE] rank=4 domains=1 valid=yes
+[LB] rank=4 domains_owned=1 particles_owned=1742
+[LB_VALIDATE] rank=5 domains=1 valid=yes
+[LB] rank=5 domains_owned=1 particles_owned=4497
+[LB_VALIDATE] rank=6 domains=1 valid=yes
+[LB] rank=6 domains_owned=1 particles_owned=4431
+[LB_VALIDATE] rank=7 domains=1 valid=yes
+[LB] rank=7 domains_owned=1 particles_owned=1757
+[LB_VALIDATE] rank=8 domains=1 valid=yes
+[LB] rank=8 domains_owned=1 particles_owned=1886
+[LB_VALIDATE] rank=9 domains=1 valid=yes
+[LB] rank=9 domains_owned=1 particles_owned=4487
+[LB_VALIDATE] rank=10 domains=1 valid=yes
+[LB] rank=10 domains_owned=1 particles_owned=4349
+[LB_VALIDATE] rank=11 domains=1 valid=yes
+[LB] rank=11 domains_owned=1 particles_owned=1878
+[LB_VALIDATE] rank=12 domains=1 valid=yes
+[LB] rank=12 domains_owned=1 particles_owned=1825
+[LB_VALIDATE] rank=13 domains=1 valid=yes
+[LB] rank=13 domains_owned=1 particles_owned=4387
+[LB_VALIDATE] rank=14 domains=1 valid=yes
+[LB] rank=14 domains_owned=1 particles_owned=4398
+[LB_VALIDATE] rank=15 domains=1 valid=yes
+[LB] rank=15 domains_owned=1 particles_owned=1872
+[FALLBACK_REBUILD_START] total_domains=16 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=1871 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=1911.800 max=4940.100 avg=3437.500
+[LB] predicted_movers=181
+[LB] cross_rank_edges before=33 after=33 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=1 valid=yes
+[LB] rank=0 domains_owned=1 particles_owned=1871
+[LB_VALIDATE] rank=1 domains=1 valid=yes
+[LB] rank=1 domains_owned=1 particles_owned=4454
+[LB_VALIDATE] rank=2 domains=1 valid=yes
+[LB] rank=2 domains_owned=1 particles_owned=4307
+[LB_VALIDATE] rank=3 domains=1 valid=yes
+[LB] rank=3 domains_owned=1 particles_owned=1864
+[LB_VALIDATE] rank=4 domains=1 valid=yes
+[LB] rank=4 domains_owned=1 particles_owned=1743
+[LB_VALIDATE] rank=5 domains=1 valid=yes
+[LB] rank=5 domains_owned=1 particles_owned=4487
+[LB_VALIDATE] rank=6 domains=1 valid=yes
+[LB] rank=6 domains_owned=1 particles_owned=4436
+[LB_VALIDATE] rank=7 domains=1 valid=yes
+[LB] rank=7 domains_owned=1 particles_owned=1762
+[LB_VALIDATE] rank=8 domains=1 valid=yes
+[LB] rank=8 domains_owned=1 particles_owned=1881
+[LB_VALIDATE] rank=9 domains=1 valid=yes
+[LB] rank=9 domains_owned=1 particles_owned=4495
+[LB_VALIDATE] rank=10 domains=1 valid=yes
+[LB] rank=10 domains_owned=1 particles_owned=4341
+[LB_VALIDATE] rank=11 domains=1 valid=yes
+[LB] rank=11 domains_owned=1 particles_owned=1878
+[LB_VALIDATE] rank=12 domains=1 valid=yes
+[LB] rank=12 domains_owned=1 particles_owned=1826
+[LB_VALIDATE] rank=13 domains=1 valid=yes
+[LB] rank=13 domains_owned=1 particles_owned=4393
+[LB_VALIDATE] rank=14 domains=1 valid=yes
+[LB] rank=14 domains_owned=1 particles_owned=4393
+[LB_VALIDATE] rank=15 domains=1 valid=yes
+[LB] rank=15 domains_owned=1 particles_owned=1869
+[FALLBACK_REBUILD_START] total_domains=16 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=1880 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=1917.300 max=4950.000 avg=3437.500
+[LB] predicted_movers=190
+[LB] cross_rank_edges before=33 after=33 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=1 valid=yes
+[LB] rank=0 domains_owned=1 particles_owned=1880
+[LB_VALIDATE] rank=1 domains=1 valid=yes
+[LB] rank=1 domains_owned=1 particles_owned=4457
+[LB_VALIDATE] rank=2 domains=1 valid=yes
+[LB] rank=2 domains_owned=1 particles_owned=4308
+[LB_VALIDATE] rank=3 domains=1 valid=yes
+[LB] rank=3 domains_owned=1 particles_owned=1858
+[LB_VALIDATE] rank=4 domains=1 valid=yes
+[LB] rank=4 domains_owned=1 particles_owned=1738
+[LB_VALIDATE] rank=5 domains=1 valid=yes
+[LB] rank=5 domains_owned=1 particles_owned=4492
+[LB_VALIDATE] rank=6 domains=1 valid=yes
+[LB] rank=6 domains_owned=1 particles_owned=4430
+[LB_VALIDATE] rank=7 domains=1 valid=yes
+[LB] rank=7 domains_owned=1 particles_owned=1760
+[LB_VALIDATE] rank=8 domains=1 valid=yes
+[LB] rank=8 domains_owned=1 particles_owned=1893
+[LB_VALIDATE] rank=9 domains=1 valid=yes
+[LB] rank=9 domains_owned=1 particles_owned=4490
+[LB_VALIDATE] rank=10 domains=1 valid=yes
+[LB] rank=10 domains_owned=1 particles_owned=4339
+[LB_VALIDATE] rank=11 domains=1 valid=yes
+[LB] rank=11 domains_owned=1 particles_owned=1880
+[LB_VALIDATE] rank=12 domains=1 valid=yes
+[LB] rank=12 domains_owned=1 particles_owned=1810
+[LB_VALIDATE] rank=13 domains=1 valid=yes
+[LB] rank=13 domains_owned=1 particles_owned=4397
+[LB_VALIDATE] rank=14 domains=1 valid=yes
+[LB] rank=14 domains_owned=1 particles_owned=4399
+[LB_VALIDATE] rank=15 domains=1 valid=yes
+[LB] rank=15 domains_owned=1 particles_owned=1869
+[FALLBACK_REBUILD_START] total_domains=16 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=1882 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=1900.800 max=4947.800 avg=3437.500
+[LB] predicted_movers=282
+[LB] cross_rank_edges before=33 after=33 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=1 valid=yes
+[LB] rank=0 domains_owned=1 particles_owned=1882
+[LB_VALIDATE] rank=1 domains=1 valid=yes
+[LB] rank=1 domains_owned=1 particles_owned=4454
+[LB_VALIDATE] rank=2 domains=1 valid=yes
+[LB] rank=2 domains_owned=1 particles_owned=4308
+[LB_VALIDATE] rank=3 domains=1 valid=yes
+[LB] rank=3 domains_owned=1 particles_owned=1856
+[LB_VALIDATE] rank=4 domains=1 valid=yes
+[LB] rank=4 domains_owned=1 particles_owned=1743
+[LB_VALIDATE] rank=5 domains=1 valid=yes
+[LB] rank=5 domains_owned=1 particles_owned=4499
+[LB_VALIDATE] rank=6 domains=1 valid=yes
+[LB] rank=6 domains_owned=1 particles_owned=4427
+[LB_VALIDATE] rank=7 domains=1 valid=yes
+[LB] rank=7 domains_owned=1 particles_owned=1759
+[LB_VALIDATE] rank=8 domains=1 valid=yes
+[LB] rank=8 domains_owned=1 particles_owned=1896
+[LB_VALIDATE] rank=9 domains=1 valid=yes
+[LB] rank=9 domains_owned=1 particles_owned=4489
+[LB_VALIDATE] rank=10 domains=1 valid=yes
+[LB] rank=10 domains_owned=1 particles_owned=4337
+[LB_VALIDATE] rank=11 domains=1 valid=yes
+[LB] rank=11 domains_owned=1 particles_owned=1878
+[LB_VALIDATE] rank=12 domains=1 valid=yes
+[LB] rank=12 domains_owned=1 particles_owned=1807
+[LB_VALIDATE] rank=13 domains=1 valid=yes
+[LB] rank=13 domains_owned=1 particles_owned=4400
+[LB_VALIDATE] rank=14 domains=1 valid=yes
+[LB] rank=14 domains_owned=1 particles_owned=4403
+[LB_VALIDATE] rank=15 domains=1 valid=yes
+[LB] rank=15 domains_owned=1 particles_owned=1862
+[FALLBACK_REBUILD_START] total_domains=16 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=1872 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=1904.100 max=4952.200 avg=3437.500
+[LB] predicted_movers=261
+[LB] cross_rank_edges before=33 after=33 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=1 valid=yes
+[LB] rank=0 domains_owned=1 particles_owned=1872
+[LB_VALIDATE] rank=1 domains=1 valid=yes
+[LB] rank=1 domains_owned=1 particles_owned=4458
+[LB_VALIDATE] rank=2 domains=1 valid=yes
+[LB] rank=2 domains_owned=1 particles_owned=4313
+[LB_VALIDATE] rank=3 domains=1 valid=yes
+[LB] rank=3 domains_owned=1 particles_owned=1856
+[LB_VALIDATE] rank=4 domains=1 valid=yes
+[LB] rank=4 domains_owned=1 particles_owned=1731
+[LB_VALIDATE] rank=5 domains=1 valid=yes
+[LB] rank=5 domains_owned=1 particles_owned=4501
+[LB_VALIDATE] rank=6 domains=1 valid=yes
+[LB] rank=6 domains_owned=1 particles_owned=4431
+[LB_VALIDATE] rank=7 domains=1 valid=yes
+[LB] rank=7 domains_owned=1 particles_owned=1755
+[LB_VALIDATE] rank=8 domains=1 valid=yes
+[LB] rank=8 domains_owned=1 particles_owned=1899
+[LB_VALIDATE] rank=9 domains=1 valid=yes
+[LB] rank=9 domains_owned=1 particles_owned=4493
+[LB_VALIDATE] rank=10 domains=1 valid=yes
+[LB] rank=10 domains_owned=1 particles_owned=4335
+[LB_VALIDATE] rank=11 domains=1 valid=yes
+[LB] rank=11 domains_owned=1 particles_owned=1877
+[LB_VALIDATE] rank=12 domains=1 valid=yes
+[LB] rank=12 domains_owned=1 particles_owned=1810
+[LB_VALIDATE] rank=13 domains=1 valid=yes
+[LB] rank=13 domains_owned=1 particles_owned=4401
+[LB_VALIDATE] rank=14 domains=1 valid=yes
+[LB] rank=14 domains_owned=1 particles_owned=4399
+[LB_VALIDATE] rank=15 domains=1 valid=yes
+[LB] rank=15 domains_owned=1 particles_owned=1869
+[FALLBACK_REBUILD_START] total_domains=16 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=1873 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=1914.000 max=4946.700 avg=3437.500
+[LB] predicted_movers=214
+[LB] cross_rank_edges before=33 after=33 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=1 valid=yes
+[LB] rank=0 domains_owned=1 particles_owned=1873
+[LB_VALIDATE] rank=1 domains=1 valid=yes
+[LB] rank=1 domains_owned=1 particles_owned=4456
+[LB_VALIDATE] rank=2 domains=1 valid=yes
+[LB] rank=2 domains_owned=1 particles_owned=4303
+[LB_VALIDATE] rank=3 domains=1 valid=yes
+[LB] rank=3 domains_owned=1 particles_owned=1857
+[LB_VALIDATE] rank=4 domains=1 valid=yes
+[LB] rank=4 domains_owned=1 particles_owned=1732
+[LB_VALIDATE] rank=5 domains=1 valid=yes
+[LB] rank=5 domains_owned=1 particles_owned=4502
+[LB_VALIDATE] rank=6 domains=1 valid=yes
+[LB] rank=6 domains_owned=1 particles_owned=4424
+[LB_VALIDATE] rank=7 domains=1 valid=yes
+[LB] rank=7 domains_owned=1 particles_owned=1754
+[LB_VALIDATE] rank=8 domains=1 valid=yes
+[LB] rank=8 domains_owned=1 particles_owned=1898
+[LB_VALIDATE] rank=9 domains=1 valid=yes
+[LB] rank=9 domains_owned=1 particles_owned=4493
+[LB_VALIDATE] rank=10 domains=1 valid=yes
+[LB] rank=10 domains_owned=1 particles_owned=4338
+[LB_VALIDATE] rank=11 domains=1 valid=yes
+[LB] rank=11 domains_owned=1 particles_owned=1883
+[LB_VALIDATE] rank=12 domains=1 valid=yes
+[LB] rank=12 domains_owned=1 particles_owned=1813
+[LB_VALIDATE] rank=13 domains=1 valid=yes
+[LB] rank=13 domains_owned=1 particles_owned=4402
+[LB_VALIDATE] rank=14 domains=1 valid=yes
+[LB] rank=14 domains_owned=1 particles_owned=4403
+[LB_VALIDATE] rank=15 domains=1 valid=yes
+[LB] rank=15 domains_owned=1 particles_owned=1869
+[FALLBACK_REBUILD_START] total_domains=16 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=1875 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=1909.600 max=4955.500 avg=3437.500
+[LB] predicted_movers=248
+[LB] cross_rank_edges before=33 after=33 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=1 valid=yes
+[LB] rank=0 domains_owned=1 particles_owned=1875
+[LB_VALIDATE] rank=1 domains=1 valid=yes
+[LB] rank=1 domains_owned=1 particles_owned=4457
+[LB_VALIDATE] rank=2 domains=1 valid=yes
+[LB] rank=2 domains_owned=1 particles_owned=4303
+[LB_VALIDATE] rank=3 domains=1 valid=yes
+[LB] rank=3 domains_owned=1 particles_owned=1856
+[LB_VALIDATE] rank=4 domains=1 valid=yes
+[LB] rank=4 domains_owned=1 particles_owned=1739
+[LB_VALIDATE] rank=5 domains=1 valid=yes
+[LB] rank=5 domains_owned=1 particles_owned=4495
+[LB_VALIDATE] rank=6 domains=1 valid=yes
+[LB] rank=6 domains_owned=1 particles_owned=4427
+[LB_VALIDATE] rank=7 domains=1 valid=yes
+[LB] rank=7 domains_owned=1 particles_owned=1755
+[LB_VALIDATE] rank=8 domains=1 valid=yes
+[LB] rank=8 domains_owned=1 particles_owned=1890
+[LB_VALIDATE] rank=9 domains=1 valid=yes
+[LB] rank=9 domains_owned=1 particles_owned=4485
+[LB_VALIDATE] rank=10 domains=1 valid=yes
+[LB] rank=10 domains_owned=1 particles_owned=4340
+[LB_VALIDATE] rank=11 domains=1 valid=yes
+[LB] rank=11 domains_owned=1 particles_owned=1884
+[LB_VALIDATE] rank=12 domains=1 valid=yes
+[LB] rank=12 domains_owned=1 particles_owned=1821
+[LB_VALIDATE] rank=13 domains=1 valid=yes
+[LB] rank=13 domains_owned=1 particles_owned=4394
+[LB_VALIDATE] rank=14 domains=1 valid=yes
+[LB] rank=14 domains_owned=1 particles_owned=4411
+[LB_VALIDATE] rank=15 domains=1 valid=yes
+[LB] rank=15 domains_owned=1 particles_owned=1868
+[FALLBACK_REBUILD_START] total_domains=16 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=1874 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=1907.400 max=4944.500 avg=3437.500
+[LB] predicted_movers=291
+[LB] cross_rank_edges before=33 after=33 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=1 valid=yes
+[LB] rank=0 domains_owned=1 particles_owned=1874
+[LB_VALIDATE] rank=1 domains=1 valid=yes
+[LB] rank=1 domains_owned=1 particles_owned=4453
+[LB_VALIDATE] rank=2 domains=1 valid=yes
+[LB] rank=2 domains_owned=1 particles_owned=4303
+[LB_VALIDATE] rank=3 domains=1 valid=yes
+[LB] rank=3 domains_owned=1 particles_owned=1861
+[LB_VALIDATE] rank=4 domains=1 valid=yes
+[LB] rank=4 domains_owned=1 particles_owned=1738
+[LB_VALIDATE] rank=5 domains=1 valid=yes
+[LB] rank=5 domains_owned=1 particles_owned=4491
+[LB_VALIDATE] rank=6 domains=1 valid=yes
+[LB] rank=6 domains_owned=1 particles_owned=4428
+[LB_VALIDATE] rank=7 domains=1 valid=yes
+[LB] rank=7 domains_owned=1 particles_owned=1754
+[LB_VALIDATE] rank=8 domains=1 valid=yes
+[LB] rank=8 domains_owned=1 particles_owned=1883
+[LB_VALIDATE] rank=9 domains=1 valid=yes
+[LB] rank=9 domains_owned=1 particles_owned=4500
+[LB_VALIDATE] rank=10 domains=1 valid=yes
+[LB] rank=10 domains_owned=1 particles_owned=4339
+[LB_VALIDATE] rank=11 domains=1 valid=yes
+[LB] rank=11 domains_owned=1 particles_owned=1881
+[LB_VALIDATE] rank=12 domains=1 valid=yes
+[LB] rank=12 domains_owned=1 particles_owned=1827
+[LB_VALIDATE] rank=13 domains=1 valid=yes
+[LB] rank=13 domains_owned=1 particles_owned=4393
+[LB_VALIDATE] rank=14 domains=1 valid=yes
+[LB] rank=14 domains_owned=1 particles_owned=4410
+[LB_VALIDATE] rank=15 domains=1 valid=yes
+[LB] rank=15 domains_owned=1 particles_owned=1865
+[FALLBACK_REBUILD_START] total_domains=16 world_size=16
+[FALLBACK_AFTER_RESET] ghost_snapshot_valid=no particle_to_domain_size=1876 outbound_packets=0 directional_targets=0
+[FALLBACK_COMM_STATE_CLEARED] neighbors_valid=yes ownership_valid=yes
+[FALLBACK_REBUILD_DONE]
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 989, avg = 0.00331669
+  Cells with v_zonal ? 0: 989, avg = 0.0314194
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1047, avg = -0.0269739
+  Cells with v_zonal ? 0: 1047, avg = -0.0125456
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 989, avg = 0.0208337
+  Cells with v_zonal ? 0: 989, avg = 0.0436071
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1054, avg = 0.0284499
+  Cells with v_zonal ? 0: 1054, avg = -0.0031179
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1034, avg = 0.00379621
+  Cells with v_zonal ? 0: 1034, avg = -0.0244302
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=yes
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=1915.100 max=4950.000 avg=3437.500
+[LB] predicted_movers=294
+[LB] cross_rank_edges before=33 after=33 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=1 valid=yes
+[LB] rank=0 domains_owned=1 particles_owned=1876
+[LB_VALIDATE] rank=1 domains=1 valid=yes
+[LB] rank=1 domains_owned=1 particles_owned=4458
+[LB_VALIDATE] rank=2 domains=1 valid=yes
+[LB] rank=2 domains_owned=1 particles_owned=4293
+[LB_VALIDATE] rank=3 domains=1 valid=yes
+[LB] rank=3 domains_owned=1 particles_owned=1865
+[LB_VALIDATE] rank=4 domains=1 valid=yes
+[LB] rank=4 domains_owned=1 particles_owned=1733
+[LB_VALIDATE] rank=5 domains=1 valid=yes
+[LB] rank=5 domains_owned=1 particles_owned=4495
+[LB_VALIDATE] rank=6 domains=1 valid=yes
+[LB] rank=6 domains_owned=1 particles_owned=4433
+[LB_VALIDATE] rank=7 domains=1 valid=yes
+[LB] rank=7 domains_owned=1 particles_owned=1759
+[LB_VALIDATE] rank=8 domains=1 valid=yes
+[LB] rank=8 domains_owned=1 particles_owned=1882
+[LB_VALIDATE] rank=9 domains=1 valid=yes
+[LB] rank=9 domains_owned=1 particles_owned=4495
+[LB_VALIDATE] rank=10 domains=1 valid=yes
+[LB] rank=10 domains_owned=1 particles_owned=4334
+[LB_VALIDATE] rank=11 domains=1 valid=yes
+[LB] rank=11 domains_owned=1 particles_owned=1871
+[LB_VALIDATE] rank=12 domains=1 valid=yes
+[LB] rank=12 domains_owned=1 particles_owned=1823
+[LB_VALIDATE] rank=13 domains=1 valid=yes
+[LB] rank=13 domains_owned=1 particles_owned=4394
+[LB_VALIDATE] rank=14 domains=1 valid=yes
+[LB] rank=14 domains_owned=1 particles_owned=4422
+[LB_VALIDATE] rank=15 domains=1 valid=yes
+[LB] rank=15 domains_owned=1 particles_owned=1867
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1071, avg = 0.00582753
+  Cells with v_zonal ? 0: 1071, avg = -0.00664782
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1002, avg = -0.0163555
+  Cells with v_zonal ? 0: 1002, avg = -0.00524151
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1038, avg = 0.0376178
+  Cells with v_zonal ? 0: 1038, avg = -0.0220386
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1614, avg = 0.00643134
+  Cells with v_zonal ? 0: 1614, avg = -0.0128841
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1612, avg = 0.029982
+  Cells with v_zonal ? 0: 1612, avg = -0.0258958
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1546, avg = 0.00983652
+  Cells with v_zonal ? 0: 1546, avg = -0.000811561
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1613, avg = -0.0016103
+  Cells with v_zonal ? 0: 1613, avg = 0.0111232
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1585, avg = 0.00200796
+  Cells with v_zonal ? 0: 1585, avg = -0.0221849
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1593, avg = -0.0088423
+  Cells with v_zonal ? 0: 1593, avg = -0.000480613
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1597, avg = 0.0237136
+  Cells with v_zonal ? 0: 1597, avg = 0.0116911
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 1
+Grid cell size: 2.5
+Local force arrays memory: 1 MB
+======================================
+
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+write_3d_profiles DEBUG:
+  Cells with v_meridional ? 0: 1581, avg = 0.00766765
+  Cells with v_zonal ? 0: 1581, avg = 0.0146683
+Checkpoint saved: checkpoint_final.json (step=1001, time=10)
+[VERIFY_END] total_integrated_particle_updates=50000000
+[VERIFY_END] total_steps_completed=1000
+[MPI] migration_time min=15.9551 max=182.394 avg=112.5
+[MPI] ghost_exchange_time min=26.0387 max=29.6077 avg=28.2416
+[MPI] force_time min=35.7203 max=215.751 avg=111.183
+[MPI] sync_time min=1.12392 max=4.11255 avg=3.03188
+[MPI] total_step_time min=268.228 max=275.414 avg=271.059
+[MPI] total_runtime min=275.957 max=276.226 avg=276.067
+[MPI] particles_owned min=1740 max=4500 avg=3125
+[MPI] domains_owned min=1 max=1 avg=1
+[SPEC] predicted_force_used_count=0
+[SPEC] force_recompute_count=0
+[SPEC] acceptance_rate=0%
+[SPEC] saved_wait_time_estimate_s=0
+[HYSTERESIS]
+avoided_migrations=1414845
+confirmed_migrations=35
+ghost_zone_holds=1414845
+migration_reduction_percent=100.00%
+[HYSTERESIS_LOCALITY_FIX]
+held_particles_integrated=1414845
+skipped_nonlocal_particles=0
+warnings_suppressed=1414845
+integration_ok=yes
+
+[OWNERSHIP_LOCALITY_VALIDATION]
+local_particles=1873
+ghost_particles=1240
+nonlocal_particles_skipped=0
+nonlocal_particles_integrated=0
+ownership_mismatch_count=0
+p12_rebalance_migrated=96
+validation=yes
+[DIR_GHOST_STATS]
+total_neighbor_checks=66066
+total_neighbors_sent=28523
+total_neighbors_skipped=37543
+total_particles_sent=26489057
+total_particles_skipped=67480271
+directional_send_ratio=43.17%
+neighbor_id=1 packets_sent=1001 particles_sent=669828
+neighbor_id=4 packets_sent=1000 particles_sent=544040
+[DIR_GHOST_METRIC_AUDIT]
+predicted_unit=per-(particle,neighbor)-pair_decisions
+actual_unit=per-(particle,neighbor)-pair_decisions
+p2_total_pairs_checked=113044695
+predicted_coverage_percent=74.40%
+actual_coverage_percent=74.40%
+comparison_valid=yes
+[DIR_GHOST_VALIDATE]
+predicted_neighbors=84103774
+actual_neighbors=84103774
+correct_predictions=84103774
+false_positive_neighbors=0
+false_negative_neighbors=0
+prediction_accuracy_percent=100.00%
+prediction_recall_percent=100.00%
+prediction_precision_percent=100.00%
+safe_for_filtering=yes
+[DIR_GHOST_FILTER]
+filter_enabled=no
+baseline_particle_neighbor_sends=45564424
+filtered_particle_neighbor_sends=26489057
+skipped_by_filter=4746438
+filter_reduction_percent=10.42%
+full_sync_steps=0
+safety_forced_sends=1954244
+[DIR_GHOST_FILTER_VALIDATE]
+force_mismatch_count=0
+missing_ghost_count=0
+ownership_errors=0
+integration_ok=yes
+filter_safe=yes
+[PHASE4_FILTER]
+alignment_threshold=0.00
+boundary_safety_margin=0.30
+p4_total_pairs=113044695
+p4_predicted_neighbors=93482687
+p4_actual_neighbors=84103774
+p4_correct_predictions=84103774
+p4_false_positive_neighbors=9378913
+p4_false_negative_neighbors=0
+skipped_by_filter=19562008
+filter_reduction_percent=17.30%
+prediction_recall_percent=100.00%
+determinism_valid=see_[DETERMINISM]_block
+safe_for_filtering=yes
+[PHASE4_TUNING]
+boundary_override_kept=93482674
+future_position_override_kept=13
+alignment_skipped=6524745
+alignment_only_kept=0
+[PHASE4_FALSE_NEGATIVE_BREAKDOWN]
+total_false_negatives=0
+boundary_margin=0 (0.0%)
+future_position=0 (0.0%)
+directional_exchange=0 (0.0%)
+other=0 (0.0%)
+[DETERMINISM]
+reference_mode=teacher-compatible
+rank_count=16
+omp_threads=1
+particle_count=1873
+checksum_position=0x4180E24BD2B4F000
+checksum_velocity=0x4171E2658555A404
+checksum_domain=0xFB42
+checksum_energy=0x41C7B660327B03EE
+determinism_valid=yes
+[HIER_SYNC]
+enable_hier_sync=no
+group_size=4
+num_groups=4
+flat_call_count=111
+hier_call_count=0
+local_sync_time_s=0.000000
+leader_sync_time_s=0.000000
+bcast_sync_time_s=0.000000
+hier_sync_time_s=0.000000
+flat_sync_time_s=6.938224
+sync_reduction_percent=100.00%
+hier_sync_validation=yes
+[PHASE6A_SYNC_ANALYSIS]
+total_sync_calls=37
+first_sync_excluded=1
+eligible_for_skip=36
+potentially_skippable=1
+change_threshold_pct=1.00%
+potential_skip_percent=2.78%
+analysis_mode=yes
+[PHASE6B_ADAPTIVE_SYNC]
+enabled=no
+[RECEIVER_SIDE_MIGRATION]
+enabled=no
+[PHASE7_ANALYSIS]
+total_migration_attempts=35
+confirm_migrations=0
+full_migrations=35
+confirm_ratio=0.0000
+bytes_saved=0
+bytes_sent=6160
+potential_bytes_saved=1680
+phase7_analysis_valid=yes
+[ADAPTIVE_GHOST_REGION]
+enabled=yes
+resize_events=93
+increase_events=0
+decrease_events=93
+average_region_size=0.107250
+min_region_size=0.105000
+max_region_size=0.150000
+ghost_region_reduction_percent=35.11
+adaptive_ghost_validation=yes
+
+[ADAPTIVE_GHOST_ANALYSIS]
+enabled=yes
+total_domains=16
+analyzed_domains=16
+avg_ghost_particles_per_step=1.206000
+migration_rate=0.000000
+avg_activity_score=0.0001
+activity_threshold=0.1000
+ghost_region_min=0.105
+ghost_region_max=0.315
+analysis_valid=yes
+
+[STABLE_DOMAIN]
+stable_domain_count=1
+stable_window_req=5
+example_stable_windows=49
+stability_triggered=yes
+shrink_events=0
+
+[ACTIVE_DOMAIN]
+active_domain_count=0
+active_window_req=2
+example_activity_score=0.0014
+activity_triggered=no
+expand_events=0
+
+[ADAPTIVE_GHOST_REGION]
+enabled=yes
+adapted_domains=0
+shrink_events=0
+expand_events=0
+domain_id=0
+old_size=0.105000
+new_size=0.105000
+action=hold
+reason=below_threshold_or_clamped
+ghost_region_min=0.105000
+ghost_region_max=0.315000
+stability_req=5
+expand_factor=1.1
+shrink_factor=0.9
+max_multiple=3
+safety_check=yes
+ownership_unchanged=yes
+physics_unchanged=yes
+
+[ADAPTIVE_GHOST_SAFETY]
+false_negative_neighbors=0
+missing_ghosts=0
+ownership_errors=0
+migration_errors=0
+adaptive_ghost_safe=yes
+
+[ADAPTIVE_GHOST_EFFECTIVENESS]
+ghost_particles_before=1
+ghost_particles_after=-494
+ghost_reduction_percent=141.00
+migration_rate_before=0.000000
+migration_rate_after=0.000000
+expected_benefit_percent=14.62
+recommendation=disable
+
+[PHASE23_LOW_PU_VALIDATION]
+domains_per_rank=1
+ghost_region_changes=0
+false_negative_neighbors=0
+missing_ghosts=0
+ownership_errors=0
+validation=yes
+
+[EVENT_DETECTION]
+enabled=yes
+energy_delta=0.0021
+load_delta=0.0000
+migration_delta=0.0101
+ghost_delta=0.0125
+density_delta=0.0021
+event_score=0.0125
+eval_windows=100
+eval_window_steps=10
+
+[EVENT_CLASSIFICATION]
+event_type=CRITICAL
+severity=4
+event_score=0.0125
+none_threshold=0.02
+minor_threshold=0.02
+moderate_threshold=0.05
+major_threshold=0.15
+critical_threshold=0.3
+
+[EVENT_SYNC_TRIGGER]
+event_type=CRITICAL
+trigger_sync=yes
+reason=critical_metric_drift
+sync_rule_major=yes
+sync_rule_critical=yes
+sync_rule_minor=no
+sync_rule_none=no
+syncs_triggered=51
+syncs_major=3
+syncs_critical=48
+
+[EVENT_SYNC_EFFECTIVENESS]
+sync_calls_before=100
+sync_calls_after=51
+sync_reduction_percent=49.00
+sync_rate_before=0.100000
+sync_rate_after=0.051000
+expected_benefit_percent=0.75
+recommendation=continue
+
+[EVENT_SYNC_SAFETY]
+missed_required_syncs=0
+consistency_errors=0
+ownership_errors=0
+determinism_failures=0
+event_sync_safe=yes
+
+[EVENT_HISTORY]
+events_detected=100
+major_events=51
+critical_events=48
+syncs_triggered=51
+eval_window_steps=10
+latest_event_score=0.0125
+latest_event_type=CRITICAL
+
+[RECEIVER_GHOST_STATUS]
+enabled=yes
+particle_id=35
+src_domain=0
+receiver_domain=-1
+ghost_exists=no
+ghost_current=yes
+ghost_age=0
+ghost_valid=no
+max_ghost_age=1
+candidates_analyzed=914231
+ownership_eligible=0
+
+[RECEIVER_MIGRATION_DECISION]
+particle_id=35
+transfer_mode=full_particle_transfer
+reason=no_ghost_copy_on_receiver
+ownership_transfers=0
+full_transfers=914231
+total_migrations=914231
+ownership_packet_bytes=32
+full_packet_bytes=128
+
+[RECEIVER_GHOST_VALIDATION]
+checksum_match=no
+generation_match=no
+ghost_current=yes
+ghost_age=0
+fallback_required=yes
+validation_passed=no
+validation_failures_total=286295
+
+[RECEIVER_FALLBACK]
+fallback_count=914231
+no_ghost_fallbacks=914231
+validation_fallbacks=286295
+fallback_reason=no_ghost_or_validation_failure
+
+[RECEIVER_MIGRATION_EFFECTIVENESS]
+ownership_transfers=0
+full_transfers_saved=0
+full_transfers_required=914231
+bytes_sent_before=117021568
+bytes_saved=0
+communication_reduction_percent=0.00
+expected_runtime_benefit_percent=0.00
+recommendation=tune
+
+[RECEIVER_MIGRATION_SAFETY]
+ownership_errors=0
+duplicate_particles=0
+missing_particles=0
+ghost_validation_failures=286295
+receiver_migration_safe=yes
+
+[PHASE25_LOW_PU_VALIDATION]
+domains_per_rank=1
+ownership_transfers=0
+fallbacks=914231
+ghost_validation_failures=286295
+duplicate_particles=0
+missing_particles=0
+validation=yes
+
+[BOUNDARY_ANALYSIS]
+enabled=yes
+total_boundaries=2
+eval_count=50
+eval_window_steps=20
+boundary_id=1
+neighbor_rank=1
+ghost_particles=657148
+ghost_particles_total=1190900
+ghost_bytes=52571840
+ghost_time=15.105046
+force_time=15632.328126
+
+[BOUNDARY_COST_MODEL]
+boundary_id=1
+communication_cost=15.105046
+computation_cost=15632.328126
+cost_ratio=0.0010
+threshold=1.1500
+benefit_score=0.000000
+
+[BOUNDARY_DECISION]
+boundary_id=1
+decision=NORMAL_GHOST
+reason=compute_cheaper_than_comm
+double_eval_boundaries=0
+normal_ghost_boundaries=2
+expected_benefit_percent=0.00
+
+[BOUNDARY_HOTSPOTS]
+hotspot_count=2
+boundary_id=1
+benefit_score=0.000000
+selected=no
+boundary_id=4
+benefit_score=0.000000
+selected=no
+
+[DOUBLE_EVAL_EFFECTIVENESS]
+ghost_bytes_before=2416251040
+ghost_bytes_saved=0
+ghost_messages_before=100
+ghost_messages_saved=0
+communication_reduction_percent=0.00
+ghost_message_reduction_percent=0.00
+extra_force_calculations=0
+expected_runtime_benefit_percent=0.00
+recommendation=tune
+
+[DOUBLE_EVAL_VALIDATION]
+position_match=yes
+velocity_match=yes
+energy_match=yes
+force_match=yes
+measurement_only=yes
+ghost_exchange_unchanged=yes
+determinism_valid=yes
+
+[DOUBLE_EVAL_SAFETY]
+duplicate_force_errors=0
+ownership_errors=0
+ghost_errors=0
+missing_neighbors=0
+double_eval_safe=yes
+
+[HEX_TOPOLOGY_CONTROLLER]
+enabled=yes
+decision=hold
+confidence=0.0000
+splits=0
+merges=0
+eval_windows=20
+eval_window_steps=50
+controller_action=hold
+last_split_src=-1
+last_split_tgt=-1
+last_split_moved=0
+last_merge_dst=-1
+last_merge_src=-1
+last_merge_moved=0
+expected_benefit_s=0.000000
+
+[HEX_ADAPTATION_EFFECTIVENESS]
+splits=0
+merges=0
+average_load_before=1872.0000
+average_load_after=1872.0000
+load_cv_before=0.0000
+load_cv_after=0.0000
+load_balance_improvement=0.00
+ghost_time_at_change=26.568937
+expected_runtime_benefit=0.000000
+recommendation=tune
+
+[HEX_TOPOLOGY_VALIDATION]
+particles_before=0
+particles_after=0
+ownership_valid=yes
+neighbor_valid=yes
+ghost_valid=yes
+topology_safe=yes
+validation=yes
+
+[HEX_ROLLBACK]
+rollback_count=0
+rollback_required=no
+rollback_reason=none
+rollback_success=no
+rollback_mechanism=restore_topo_snapshot
+
+[PU_TRANSFER_PLANNER]
+enabled=yes
+candidate_pu=-1
+score=0.000000
+selected_pu=-1
+prediction_valid=no
+scoring_weights=0.40_load+0.15_future+0.20_comm+0.05_dist+0.10_mem+0.10_hist
+
+[DIRECT_PU_TRANSFER]
+particles_to_move=0
+destination_pu_count=0
+intermediate_hops_avoided=0
+batched_messages=0
+bytes_sent=0
+transfer_type=local_reassignment
+
+[HEX_TOPOLOGY_COMMUNICATION]
+particles_moved=0
+local_reassignments=0
+mpi_particles_sent=0
+mpi_bytes_sent=0
+metadata_bytes_sent=0.00
+batched_messages=0
+communication_overhead_s=0.000000
+communication_budget_exceeded=no
+decision_after_comm_check=hold
+estimated_comm_cost_s=0.000000
+estimated_benefit_s=0.000000
+
+[COMM_COMPUTE_OVERLAP]
+comm_time_raw=0.000000
+comm_time_hidden_by_compute=0.000000
+visible_comm_time=0.000000
+overlap_efficiency_percent=0.00
+overlap_mechanism=interior_particles_computed_during_transfer
+
+[HEX_COMM_VALIDATION]
+no_particle_by_particle_sends=yes
+batched_transfer_used=yes
+local_moves_optimized=yes
+metadata_delta_only=yes
+no_intermediate_hops=yes
+communication_safe=yes
+
+[PHASE27_LOOP_GUARD]
+iteration=20
+max_iterations=20
+total_splits=0
+total_merges=0
+total_adaptations=0
+decision=adapt
+status=within_limit
+
+[PHASE27_LOW_PU_VALIDATION]
+domains_per_rank=1
+splits=0
+merges=0
+local_reassignments=0
+mpi_particles_sent=0
+ownership_after_topology_change=yes
+neighbor_graph_valid=yes
+ghost_graph_valid=yes
+validation=yes
+[STRATEGY_CONTROLLER]
+enabled=yes
+evaluation_windows=39
+selected_strategy=phase7_migration_optimization
+phase6b_decision=not_evaluated
+phase8_decision=overhead_concern_reduce_aggressiveness
+phase7_decision=low_migration_low_priority
+ghost_bottleneck_detected=no
+sync_bottleneck_detected=no
+migration_bottleneck_detected=yes
+force_bottleneck_detected=no
+hex_bottleneck_detected=yes
+phase11_decision=refinement_active
+phase11_priority=high
+redistribution_bottleneck_detected=yes
+phase12_decision=triggered
+phase12_priority=high
+phase12_recommendation=continue
+event_sync_bottleneck_detected=yes
+phase13_decision=event_triggered
+phase13_priority=medium
+phase13_recommendation=continue
+helper_pu_bottleneck_detected=yes
+phase14_decision=helper_active
+phase14_priority=high
+phase14_recommendation=reduce_aggressiveness
+strategy_changes=22
+automatic_execution_enabled=yes
+decision_to_action_latency=2
+strategy_action_count=42
+phase16_selected=yes
+phase16_decision=strategies_selected
+phase16_confidence=0.968
+phase17_selected=no
+phase17_decision=not_evaluated
+phase17_accuracy=100.0
+phase18_selected=no
+phase18_decision=not_evaluated
+phase18_net_benefit_s=-0.0005
+phase18_gate_mode=full
+phase18_gate_confidence=0.0000
+controller_effectiveness_score=0.00
+controller_validation=yes
+[PHASE10_AUTOMATION]
+enabled=yes
+evaluation_windows=39
+automatic_adjustments=42
+phase6b_adjustments=0
+phase8_adjustments=0
+phase7_priority=medium
+current_sync_interval=10
+current_ghost_aggressiveness=0.3000
+restorations_to_default=0
+controller_actions_applied=42
+phase11_adjustments=2
+phase11_action_count=2
+phase12_adjustments=10
+phase12_action_count=10
+phase13_adjustments=0
+phase13_action_count=0
+phase14_adjustments=5
+phase14_action_count=5
+phase16_adjustments=23
+phase16_action_count=23
+phase17_adjustments=1
+phase17_action_count=1
+phase18_adjustments=1
+phase18_action_count=1
+automation_validation=yes
+[HEX_ADAPTATION]
+enabled=yes
+evaluation_windows=39
+refine_candidates=234
+coarsen_candidates=235
+domains_refined=12
+domains_merged=14
+active_refined_domains=6
+active_coarsened_domains=7
+load_imbalance_initial=0.4125
+load_imbalance_current=0.4135
+imbalance_improvement_pct=-0.23
+hex_adaptation_validation=yes
+[HEX_REDISTRIBUTION]
+enabled=yes
+redistribution_events=10
+domains_moved=0
+particles_remapped=0
+cv_before=0.4125
+cv_after=0.4135
+cv_reduction_percent=-0.23
+redistribution_time_s=0.2037
+redistribution_overhead_s=0.2037
+redistribution_benefit_s=26.3751
+net_benefit_s=26.1714
+hex_redistribution_validation=yes
+[EVENT_SYNC]
+enabled=yes
+syncs_requested=1001
+syncs_performed=37
+syncs_skipped=964
+event_triggers=25
+temperature_events=0
+velocity_events=0
+migration_events=13
+ghost_events=5
+imbalance_events=1
+redistribution_events=10
+controller_events=0
+safety_timeout_events=2
+event_sync_reduction_percent=96.30
+event_sync_validation=yes
+[PHASE13_EFFECTIVENESS]
+sync_overhead_s=0.0534
+sync_benefit_s=179.0951
+net_benefit_s=179.0417
+phase13_recommendation=continue
+[HELPER_PU]
+enabled=yes
+helper_requests=39
+helper_assignments=26
+helper_releases=25
+overloaded_rank=13
+helper_rank=4
+work_shared=37
+load_ratio_last=1.02
+estimated_load_reduction_percent=0.61
+phase12_escalations=8
+helper_validation=yes
+[PHASE14_EFFECTIVENESS]
+helper_overhead_s=0.0471
+helper_benefit_s=0.9136
+net_benefit_s=0.8665
+phase14_recommendation=reduce_aggressiveness
+[PHASE14_THEORETICAL_ANALYSIS]
+affected_runtime_component=barrier_wait_from_load_imbalance
+current_component_percent=1.71
+maximum_theoretical_speedup=1.0174
+expected_realistic_speedup=1.0061
+[HOTSPOT_WORKLOAD]
+enabled=no
+
+[GHOST_PREFETCH_S1]
+enabled=no
+[GHOST_SEND_BUDGET_S2]
+enabled=no
+[GHOST_COMPACT_PACKING_S3]
+enabled=no
+[GHOST_REUSE_CACHE_S4]
+enabled=no
+[GHOST_AGGRESSIVENESS_S5]
+enabled=no
+[GHOST_DECISION_GATE_S6]
+enabled=no
+[PHASE18_GHOST_VALIDATION]
+enabled=no
+ghost_safe=yes
+required_ghosts_always_sent=yes
+[PREDICTIVE_MIGRATION]
+enabled=no
+[PHASE17_VALIDATION]
+phase17_validation=no
+[MULTI_STRATEGY_ENGINE]
+enabled=yes
+eval_count=39
+phase8_net_benefit_s=0.5965
+phase12_net_benefit_s=26.1714
+phase13_net_benefit_s=174.9169
+phase14_net_benefit_s=0.8665
+phase8_recommendation=disable
+phase12_recommendation=continue
+phase13_recommendation=continue
+phase14_recommendation=continue
+ghost_pressure=low
+sync_pressure=low
+load_cv=0.4135
+load_ratio=1.0174
+selected_strategy_count=2
+selected_strategy_list=phase12,phase13
+estimated_total_benefit_s=201.0883
+estimated_total_overhead_s=0.2571
+estimated_net_benefit_s=201.0883
+decision_confidence=0.968
+[STRATEGY_CONFLICT_CHECK]
+conflicts_detected=33
+conflicts_resolved=33
+last_conflict_pair=phase12_vs_phase14
+last_conflict_winner=phase12
+disabled_by_conflict=phase14
+[PHASE16_VALIDATION]
+determinism_preserved=yes
+controller_integration=yes
+conflict_system=yes
+recommendations_consistent=yes
+phase16_adjustments=23
+phase16_validation=yes
+
+[NONLOCAL_INTEGRATION_WARNINGS]
+warnings_count=0
+first_rank=-1
+first_domain=-1
+first_particle_index=-1
+integration_safe=yes
+
+[LOW_PU_INTEGRATION_DIAGNOSIS]
+pu_count=16
+domains_per_rank=1
+integration_ok=yes
+warnings_count=0
+first_warning_rank=-1
+first_warning_domain=-1
+first_warning_particle=-1
+p12_rebalance_migrated=96
+suspected_phase=none
+
+[KNOWLEDGE_BASE]
+kb_path=optimization_knowledge_base.csv
+records_before=18
+records_after=19
+record_added=yes
+ai_active=no
+manual_mode=yes
+run_id=19
+timestamp=2026-06-29 10:49:16
+workload_type=HEAVY
+mpi_ranks=16
+omp_threads=1
+runtime_seconds=276.225684
+ghost_exchange_time=29.607719
+migration_time=182.393775
+sync_time=4.112546
+force_time=215.751076
+load_ratio=1.0174
+net_phase12=26.1714
+net_phase13=179.0417
+net_phase14=0.8665
+net_phase17=-0.0018
+net_phase18=-0.0005
+
+[BOTTLENECK_CLASSIFICATION]
+primary_bottleneck=computation
+bottleneck_time_s=215.751076
+bottleneck_fraction_percent=49.96
+secondary_bottleneck=migration
+secondary_time_s=182.393775
+
+[AI_INTERFACE]
+phase12_recommendation=continue
+phase13_recommendation=continue
+phase14_recommendation=continue
+phase17_recommendation=not_evaluated
+phase18_recommendation=not_evaluated
+top_benefit_phase=phase13
+top_benefit_s=179.0417
+enable_phase12_suggested=yes
+enable_phase13_suggested=yes
+enable_phase14_suggested=yes
+enable_phase17_suggested=no
+enable_phase18_suggested=no
+
+[KNOWLEDGE_BASE_VALIDATION]
+csv_append_safe=yes
+kb_file_path=optimization_knowledge_base.csv
+determinism_valid=yes
+integration_ok=yes
+data_collection_only=yes
+physics_unchanged=yes
+record_count_valid=yes
+kb_validation=yes
+
+[AI_PERFORMANCE_ADVISOR]
+recommended_action=enable
+recommended_phase=phase13
+confidence=1.0000
+reason=synchronization_bottleneck_detected_11_records
+supporting_records=11
+expected_benefit_percent=25.33
+
+[AI_OPTIMIZATION_RANKING]
+rank=1
+phase=phase13
+action=enable
+expected_benefit_percent=25.33
+confidence=1.0000
+reason=synchronization_bottleneck_detected_11_records
+rank=2
+phase=phase10
+action=enable
+expected_benefit_percent=11.74
+confidence=0.8636
+reason=runtime_improvement_detected_on=11_off=8
+rank=3
+phase=phase11
+action=enable
+expected_benefit_percent=11.74
+confidence=0.8636
+reason=runtime_improvement_detected_on=11_off=8
+rank=4
+phase=phase16
+action=enable
+expected_benefit_percent=11.74
+confidence=0.8636
+reason=runtime_improvement_detected_on=11_off=8
+rank=5
+phase=phase8
+action=enable
+expected_benefit_percent=11.74
+confidence=0.8636
+reason=runtime_improvement_detected_on=11_off=8
+
+[AI_WORKLOAD_ADVICE]
+workload=HEAVY
+recommended_phase=phase13
+action=enable
+confidence=1.0000
+expected_benefit_percent=25.33
+workload=MEDIUM
+recommended_phase=none
+action=insufficient_data
+confidence=0.0000
+expected_benefit_percent=0.00
+workload=VERY_HEAVY
+recommended_phase=none
+action=insufficient_data
+confidence=0.0000
+expected_benefit_percent=0.00
+workload=DEBUG
+recommended_phase=none
+action=insufficient_data
+confidence=0.0000
+expected_benefit_percent=0.00
+
+[AI_PU_ADVICE]
+pu_count=2
+recommended_phase=phase13
+action=enable
+confidence=0.8000
+expected_benefit_percent=3.67
+pu_count=4
+recommended_phase=phase13
+action=enable
+confidence=0.8000
+expected_benefit_percent=36.72
+pu_count=8
+recommended_phase=phase13
+action=enable
+confidence=0.8000
+expected_benefit_percent=14.75
+pu_count=16
+recommended_phase=none
+action=insufficient_data
+confidence=0.0000
+expected_benefit_percent=0.00
+
+[STRATEGY_HEALTH]
+phase8=healthy  records=11
+phase9=healthy  records=11
+phase10=healthy  records=11
+phase11=healthy  records=11
+phase12=healthy  records=11
+phase13=healthy  records=11
+phase14=healthy  records=11
+phase15=neutral  records=0
+phase16=healthy  records=11
+phase17=neutral  records=0
+phase18=neutral  records=0
+
+[AI_CONTROLLER_INTERFACE]
+advisor_ready=yes
+automatic_control_enabled=no
+knowledge_base_records=19
+supported_strategies=phase8,phase9,phase10,phase11,phase12,phase13,phase14,phase15,phase16,phase17,phase18
+
+[AI_ADVISOR_VALIDATION]
+knowledge_base_loaded=yes
+analysis_completed=yes
+recommendation_generated=yes
+physics_unchanged=yes
+determinism_valid=yes
+kb_records_analyzed=19
+validation=yes
+
+[SELF_OPTIMIZING_ENGINE]
+advisor_recommendation=phase13
+advisor_confidence=1.0000
+controller_decision=enable
+decision_applied=yes
+expected_benefit=3.63
+controller_safe=yes
+rollback_available=yes
+phase22_recommendation=continue
+phase22_confidence=0.4000
+phase22_expected_benefit=0.00
+phase22_controller_ready=yes
+phase23_recommendation=disable
+phase23_ghost_reduction_pct=141.00
+phase23_expected_benefit_s=41.747731
+phase23_safe=yes
+phase23_controller_ready=yes
+phase24_recommendation=continue
+phase24_sync_reduction_pct=49.00
+phase24_expected_benefit_s=2.015147
+phase24_safe=yes
+phase24_controller_ready=yes
+phase25_recommendation=tune
+phase25_comm_reduction_pct=0.00
+phase25_bytes_saved=0
+phase25_expected_benefit_s=0.000000
+phase25_ownership_transfers=0
+phase25_safe=yes
+phase25_controller_ready=yes
+phase26_recommendation=tune
+phase26_comm_reduction_pct=0.00
+phase26_expected_benefit_s=0.000000
+phase26_double_eval_boundaries=0
+phase26_safe=yes
+phase26_controller_ready=yes
+phase27_recommendation=tune
+phase27_splits=0
+phase27_merges=0
+phase27_load_improvement=0.00
+phase27_expected_benefit_s=0.000000
+phase27_rollback_count=0
+phase27_safe=yes
+phase27_controller_ready=yes
+
+[STRATEGY_STATE]
+phase12=enabled
+phase13=enabled
+phase14=enabled
+phase17=held
+phase18=held
+
+[STRATEGY_DECISION]
+decision_id=51
+recommended_phase=phase12
+recommended_action=enable
+confidence=1.0000
+expected_benefit=3.63
+reason=load_imbalance_detected_11_records
+controller_action=enable
+decision_applied=yes
+result=success
+rollback_required=no
+
+[STRATEGY_DECISION]
+decision_id=52
+recommended_phase=phase13
+recommended_action=enable
+confidence=1.0000
+expected_benefit=25.33
+reason=synchronization_bottleneck_detected_11_records
+controller_action=enable
+decision_applied=yes
+result=success
+rollback_required=no
+
+[STRATEGY_DECISION]
+decision_id=53
+recommended_phase=phase14
+recommended_action=enable
+confidence=1.0000
+expected_benefit=1.35
+reason=helper_benefit_confirmed_11_records
+controller_action=enable
+decision_applied=yes
+result=success
+rollback_required=no
+
+[STRATEGY_DECISION]
+decision_id=54
+recommended_phase=phase17
+recommended_action=insufficient_data
+confidence=0.0000
+expected_benefit=0.00
+reason=need_min_3_active_records
+controller_action=hold
+decision_applied=no
+result=pending
+rollback_required=no
+
+[STRATEGY_DECISION]
+decision_id=55
+recommended_phase=phase18
+recommended_action=insufficient_data
+confidence=0.0000
+expected_benefit=0.00
+reason=need_min_3_active_records
+controller_action=hold
+decision_applied=no
+result=pending
+rollback_required=no
+
+[CONTROLLER_CONFIDENCE]
+confidence=0.0000
+records_used=19
+advisor_confidence=1.0000
+controller_confidence=0.0000
+
+[CONTROLLER_SAFETY]
+determinism_valid=yes
+integration_ok=yes
+rollback_available=yes
+controller_safe=yes
+rollback_count=0
+
+[PHASE21_VALIDATION]
+advisor_loaded=yes
+controller_initialized=yes
+decision_generated=yes
+decision_logged=yes
+rollback_system_ready=yes
+physics_unchanged=yes
+determinism_valid=yes
+kb_records_analyzed=19
+history_records_loaded=50
+validation=yes
+
+[HEX_REFINEMENT_CANDIDATES]
+enabled=yes
+total_domains=32
+avg_particles_per_domain=1562.500000
+estimated_max_particle_ratio=2.0348
+load_ratio=1.0174
+refine_threshold=1.3
+candidate_count=0
+refinement_triggered=no
+
+[HEX_SPLIT_PLAN]
+plan_count=0
+no_split_plans=load_ratio_below_threshold
+
+[HEX_COARSENING_CANDIDATES]
+enabled=yes
+load_ratio=1.0174
+coarsen_threshold=0.7
+cluster_count=0
+coarsening_triggered=no
+
+[HEX_MERGE_PLAN]
+plan_count=0
+no_merge_plans=load_ratio_above_coarsen_threshold
+
+[HEX_TOPOLOGY_DECISION]
+decision=hold
+confidence=0.4000
+reason=no_safe_candidate
+expected_net_benefit_percent=0.00
+topology_unchanged=yes
+automatic_control_enabled=no
+phase22_recommendation=continue
+phase22_confidence=0.4000
+phase22_expected_benefit=0.00
+phase22_controller_ready=yes
+
+[PHASE22_VALIDATION]
+analysis_computed=yes
+topology_unchanged=yes
+physics_unchanged=yes
+ownership_unchanged=yes
+split_plan_deterministic=yes
+merge_plan_deterministic=yes
+kb_fields_written=yes
+determinism_valid=yes
+integration_ok=yes
+phase22_validation=yes
+
+[PHASE23_VALIDATION]
+ghost_region_size_only=yes
+physics_unchanged=yes
+force_equations_unchanged=yes
+ownership_unchanged=yes
+migration_protocol_unchanged=yes
+particle_integration_unchanged=yes
+deterministic_sizing=yes
+same_params_same_output=yes
+kb_fields_written=yes
+false_negative_check=yes
+missing_ghost_check=yes
+ownership_error_check=yes
+determinism_valid=yes
+integration_ok=yes
+adaptive_ghost_safe=yes
+phase23_validation=yes
+
+[PHASE24_VALIDATION]
+sync_logic_only=yes
+physics_unchanged=yes
+forces_unchanged=yes
+ownership_unchanged=yes
+migration_rules_unchanged=yes
+particle_integration_unchanged=yes
+deterministic_classification=yes
+no_wall_clock_in_events=yes
+no_rng_in_events=yes
+missed_required_syncs_zero=yes
+kb_fields_written=yes
+sync_logic_valid=yes
+determinism_valid=yes
+integration_ok=yes
+event_sync_safe=yes
+validation=yes
+
+[PHASE25_VALIDATION]
+migration_comm_only=yes
+physics_unchanged=yes
+force_calculations_unchanged=yes
+ownership_unchanged=yes
+migration_trigger_unchanged=yes
+particle_integration_unchanged=yes
+deterministic_decisions=yes
+no_particle_loss=yes
+no_particle_duplication=yes
+ghost_validation_required=yes
+fallback_always_available=yes
+kb_fields_written=yes
+physics_unchanged=yes
+ownership_unchanged=yes
+migration_correct=yes
+determinism_valid=yes
+integration_ok=yes
+receiver_migration_safe=yes
+validation=yes
+
+[PHASE26_VALIDATION]
+measurement_only=yes
+ghost_exchange_unchanged=yes
+physics_unchanged=yes
+force_calculations_unchanged=yes
+ownership_unchanged=yes
+migration_unchanged=yes
+deterministic_classification=yes
+no_duplicate_particles=yes
+no_ownership_changes=yes
+kb_fields_written=yes
+force_validation=yes
+determinism_valid=yes
+integration_ok=yes
+double_eval_safe=yes
+validation=yes
+
+[PHASE27_VALIDATION]
+physics_unchanged=yes
+ownership_unchanged=yes
+particle_count_preserved=yes
+split_uses_geometric_midplane=yes
+merge_uses_existing_migration_infra=yes
+rollback_ready=yes
+rollback_count=0
+splits=0
+merges=0
+no_particle_loss=yes
+determinism_valid=yes
+integration_ok=yes
+phase27_safe=yes
+validation=yes
+
+[HEX_COMM_VALIDATION_STANDALONE]
+no_particle_by_particle_sends=yes
+batched_transfer_used=yes
+local_moves_optimized=yes
+metadata_delta_only=yes
+no_intermediate_hops=yes
+communication_safe=yes
+comm_overhead_s=0
+bytes_sent=0
+hops_avoided=0
+phase27b_validation=yes
+
+[AI_MANAGER]
+mode=MANUAL
+reason=User requested manual optimization
+ai_active=no
+manual_control=yes
+decision_source=user
+strategy_selection=disabled
+knowledge_learning=disabled
+
+[AI_REASONING]
+status=DISABLED
+reason=Manual Optimization Mode
+
+[GLOBAL_OPTIMIZATION]
+mode=MANUAL
+evaluation=skipped
+reason=AI disabled
+
+[SELF_OPTIMIZING_PLATFORM]
+platform_mode=MANUAL
+controller=USER
+optimization_control=manual
+ai_active=no
+manual_override=yes
+
+[MANUAL_OPTIMIZATION]
+manual_mode=yes
+ai_manager_disabled=yes
+optimization_source=user
+
+[MANUAL_MODE_VALIDATION]
+manual_mode=yes
+ai_active=no
+manual_control=yes
+physics_changed=no
+determinism_preserved=yes

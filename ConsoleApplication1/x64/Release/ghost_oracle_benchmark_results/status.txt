@@ -1,0 +1,21 @@
+﻿START 2026-07-17T06:21:26.9615107-07:00
+STAGE A_legacy START 2026-07-17T06:21:26.9741945-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --ghost-safety-mode legacy
+STAGE A_legacy END 2026-07-17T06:22:29.6091422-07:00 elapsed_s=62.6333455 exit=0 completed=True
+STAGE B_full_reference START 2026-07-17T06:22:29.6204634-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --ghost-safety-mode full_reference
+STAGE B_full_reference END 2026-07-17T06:23:26.7782563-07:00 elapsed_s=57.1289784 exit=0 completed=True
+STAGE CDE_improved_1 START 2026-07-17T06:23:26.7833243-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --ghost-safety-mode improved
+STAGE CDE_improved_1 END 2026-07-17T06:24:24.8483161-07:00 elapsed_s=58.0609291 exit=0 completed=True
+STAGE CDE_improved_2 START 2026-07-17T06:24:24.8524487-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --ghost-safety-mode improved
+STAGE CDE_improved_2 END 2026-07-17T06:25:23.6634703-07:00 elapsed_s=58.8088667 exit=0 completed=True
+STAGE CDE_improved_3 START 2026-07-17T06:25:23.6672834-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --ghost-safety-mode improved
+STAGE CDE_improved_3 END 2026-07-17T06:26:22.4450118-07:00 elapsed_s=58.7788934 exit=0 completed=True
+STAGE F_ai_regression START 2026-07-17T06:26:22.4522874-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase33 --phase34 --phase36 --phase37 --ai-memory --ai-param-memory --ai-combo-memory --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --ghost-safety-mode improved --reset-ai-memory --reset-ai-param-memory --reset-ai-combo-memory
+STAGE F_ai_regression END 2026-07-17T06:27:20.9450804-07:00 elapsed_s=58.487768 exit=0 completed=True
+ALL STAGES DONE 2026-07-17T06:27:20.9450804-07:00
+SUMMARY legacy=True full_reference=True improved1=True improved2=True improved3=True ai_regression=True

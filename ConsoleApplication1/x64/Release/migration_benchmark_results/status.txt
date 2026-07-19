@@ -1,0 +1,24 @@
+﻿START 2026-07-18T09:09:52.9832337-07:00
+STAGE A_legacy START 2026-07-18T09:09:53.0073584-07:00
+CMD mpiexec -n 16 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode legacy
+STAGE A_legacy END 2026-07-18T09:11:07.2268699-07:00 elapsed_s=74.212178 exit=0 completed=True
+STAGE B_legacy_repeat START 2026-07-18T09:11:07.2429366-07:00
+CMD mpiexec -n 16 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode legacy
+STAGE B_legacy_repeat END 2026-07-18T09:12:11.7889662-07:00 elapsed_s=64.536425 exit=0 completed=True
+STAGE CDE_improved_1 START 2026-07-18T09:12:11.8046374-07:00
+CMD mpiexec -n 16 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved
+STAGE CDE_improved_1 END 2026-07-18T09:13:14.9489555-07:00 elapsed_s=63.1436512 exit=0 completed=True
+STAGE CDE_improved_2 START 2026-07-18T09:13:14.9489555-07:00
+CMD mpiexec -n 16 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved
+STAGE CDE_improved_2 END 2026-07-18T09:14:19.8706212-07:00 elapsed_s=64.9107823 exit=0 completed=True
+STAGE CDE_improved_3 START 2026-07-18T09:14:19.8745534-07:00
+CMD mpiexec -n 16 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved
+STAGE CDE_improved_3 END 2026-07-18T09:15:25.4323066-07:00 elapsed_s=65.5352169 exit=0 completed=True
+STAGE F_8pu_regression START 2026-07-18T09:15:25.4343135-07:00
+CMD mpiexec -n 8 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 2 --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved
+STAGE F_8pu_regression END 2026-07-18T09:16:23.7222475-07:00 elapsed_s=58.2880468 exit=0 completed=True
+STAGE G_ai_regression START 2026-07-18T09:16:23.7301483-07:00
+CMD mpiexec -n 16 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe" --fixed-domains 513 --workload heavy --seed 42 --determinism-check --summary-only --threads 1 --phase33 --phase34 --phase36 --phase37 --ai-memory --ai-param-memory --ai-combo-memory --phase6b --phase7 --phase8 --phase9 --phase10 --phase11 --phase12 --phase13 --phase14 --phase16 --phase17 --phase18 --phase23 --phase29 --phase30 --phase31 --phase31b --phase32 --phase35 --migration-mode improved --reset-ai-memory --reset-ai-param-memory --reset-ai-combo-memory
+STAGE G_ai_regression END 2026-07-18T09:17:26.7977695-07:00 elapsed_s=63.0618048 exit=0 completed=True
+ALL STAGES DONE 2026-07-18T09:17:26.8046144-07:00
+SUMMARY A=True B=True C=True D=True E=True F=True G=True

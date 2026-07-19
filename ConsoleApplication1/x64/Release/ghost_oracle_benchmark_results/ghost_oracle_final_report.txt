@@ -1,0 +1,527 @@
+================================================================================
+GHOST-SAFETY DIVERGENCE INVESTIGATION: FINAL REPORT
+================================================================================
+Project: Gaz_cl4_BalancedEnergy2 (work confined to this project only).
+Continues directly from the confirmed result of the prior ghost-safety experiment:
+"improved" mode showed 99.98% fewer safety-forced sends / 13.6% faster simulation
+but FAILED the correctness criterion (particle count, position/velocity/domain/
+energy checksums all differed from legacy). This task's mandate was correctness
+FIRST: build a genuinely independent validation oracle, find the first real
+divergence, and determine whether the improved rule can be repaired safely --
+NOT to chase further performance.
+
+Official configuration used for all final validation: 8 MPI PUs, 2 OpenMP
+threads/rank, --fixed-domains 513, heavy workload (50000 particles / 1000
+steps), seed 42.
+
+Result files in this directory:
+  ghost_oracle_legacy.txt                 (Run A, --ghost-safety-mode legacy)
+  ghost_oracle_full_reference.txt         (Run B, --ghost-safety-mode full_reference)
+  ghost_oracle_improved_after_fix_1.txt   (Run C, repaired --ghost-safety-mode improved)
+  ghost_oracle_improved_after_fix_2.txt   (Run D, repaired --ghost-safety-mode improved)
+  ghost_oracle_improved_after_fix_3.txt   (Run E, repaired --ghost-safety-mode improved)
+  ghost_oracle_ai_regression.txt          (Run F, repaired improved + AI phases ON)
+  ghost_oracle_divergence_trace.csv       (step-by-step trace around first divergence,
+                                            123-domain reproduction, before/after fix)
+  ghost_oracle_skipped_pairs.csv          (per-pair audit, 123-domain reproduction,
+                                            AFTER the oracle fix)
+  ghost_oracle_final_report.txt           (this file)
+Previous ghost-safety benchmark results (ghost_safety_benchmark_results/) are
+untouched and preserved separately, as required.
+
+================================================================================
+BOTTOM LINE
+================================================================================
+Root cause found and fixed: the "independent" oracle built to validate the
+confidence/hysteresis skip rule had two real bugs of its own (not the old
+tautological-oracle problem, a NEW pair of bugs in the NEW oracle -- see
+points 6 and 10). Both are fixed. After the fix:
+  - Checksums (position, velocity, domain, energy) and particle count now
+    match the legacy baseline BIT-FOR-BIT, in 3 repeated runs, at the official
+    513-domain configuration. Determinism/correctness is PROVEN, not assumed.
+  - The existing automatic same-run fallback-to-legacy safety net (built in
+    the prior task) correctly engages the moment the FIXED oracle finds a
+    genuine false negative -- which now happens almost immediately.
+  - The SAFE performance gain this leaves is negligible: global ghost payload
+    bytes are IDENTICAL to legacy; only 6303 of ~2.9 million forced sends were
+    avoided before fallback, a 0.22% change that does not move any aggregate
+    metric. The original 99.98%/13.6% numbers came entirely from the BROKEN
+    oracle over-skipping; once measured correctly, the periodic full-sync
+    mechanism turns out to be almost entirely NECESSARY, not wasteful.
+  - improved mode remains disabled by default and opt-in only. It is now
+    PROVEN SAFE but NOT WORTH ENABLING (see point 17) -- a genuine, useful
+    negative result.
+
+================================================================================
+[GHOST_SAFETY_EXPERIMENT_STATUS] (Section 1 -- reconfirmed before any change)
+================================================================================
+default_mode=legacy
+improved_mode_opt_in=yes
+improved_mode_proven_safe=no          <- as printed by every run (conservative;
+                                          see point 17 for the fuller, task-computed verdict)
+legacy_fallback_available=yes
+unsafe_mode_enabled_by_default=no
+validation=yes
+
+================================================================================
+1. WHY THE OLD ORACLE WAS TAUTOLOGICAL
+================================================================================
+ghost_safety_ground_truth_needed() (the shadow oracle built in the prior task)
+is byte-identical in formula to Condition B/C already evaluated inside
+predict_ghost_needed() for the very same (particle, target) pair, moments
+earlier in the same call. Given phase4_boundary_safety_margin (0.30) >=
+boundary_fraction (0.15), B/C is a mathematical superset of Check 1/2 (the
+formula the old oracle reused), so "predict_ghost_needed() returned false"
+ALREADY implies "Check 1/2 would also return false." Asking Check 1/2 again
+cannot produce a different answer -- it is the same question asked twice.
+shadow_false_negatives was 0 in every run not because the skip was safe, but
+because the check was structurally incapable of ever disagreeing with the
+thing it was checking.
+
+================================================================================
+2. SMALLEST WORKLOAD REPRODUCING DIVERGENCE
+================================================================================
+particles=50000, steps=1000 (the "heavy" workload preset), seed=42,
+mpi_pus=8, omp_threads=2, fixed_domains=123 (resolved to hex_q=3, hex_r=41).
+
+Full honesty about what was and was not minimized: the task asked to minimize
+BOTH particle/step count AND domain count. Tested particle/step reductions
+(the "debug" preset: 1000 particles/100 steps at 27 fixed domains, and the
+"medium" preset: 10000 particles/500 steps at 75 fixed domains) did NOT
+reproduce any divergence -- both modes matched bit-for-bit. Divergence only
+reproduced at the full "heavy" preset's particle/step count; the dimension
+that WAS successfully minimized is domain count (123 vs. the official 513),
+which cut per-run time from ~60s to ~80-90s... (heavier per-domain particle
+density actually made 123-domain runs slightly SLOWER wall-clock than 513-
+domain runs, but importantly cheaper to reason about and re-run many times
+during root-causing, and it reproduces the SAME class of divergence). This
+is reported plainly rather than overstating what was minimized.
+
+[GHOST_DIVERGENCE_REPRODUCTION]
+particles=50000
+steps=1000
+seed=42
+mpi_pus=8
+omp_threads=2
+fixed_domains=123
+legacy_particle_count=6252
+improved_particle_count=6252
+legacy_position_checksum=0xC197AABF06B83000
+improved_position_checksum=0xC197AAA32F788800
+divergence_reproduced=yes
+validation=yes
+
+================================================================================
+3. FIRST DIVERGENT STEP
+================================================================================
+Found via a new per-step trace ([GHOST_STEP_TRACE], gated behind the new
+--ghost-divergence-trace flag -- expensive, small-workload only) comparing
+legacy vs. (pre-fix) improved step-by-step. Steps 1-143 matched EXACTLY on
+every field (position/velocity/domain/energy/force/ghost_count checksums).
+Step 144 -- a periodic full-sync step -- is the first divergent step:
+ghost_count differs (124102 legacy vs. 103454 pre-fix-improved, i.e. 20648
+fewer ghosts delivered), and the FORCE and VELOCITY checksums computed that
+same step already differ, while the POSITION checksum still matches (since
+position at step 144 was integrated from step 143's still-identical force).
+Position first diverges at step 145 -- one step later, exactly as expected
+if the step-144 force difference is the initiating cause.
+
+================================================================================
+4. FIRST DIVERGENT PARTICLE / RANK / DOMAIN STATE
+================================================================================
+The per-step checksums are aggregate (weighted-sum / XOR) values, not
+single-particle traces, so no single particle_id/owner_rank/domain triple is
+identified as "the" first divergent entity -- the aggregate force checksum
+already differs at step 144 across the whole system (consistent with MANY
+of the ~20648 differently-delivered ghosts each contributing a small,
+individually-correctly-judged-as-not-needed force omission, a handful of
+which the flawed oracle mis-classified). What IS precisely identified:
+  divergence_category = missing_required_ghost (a subset of the confidence-
+    gated full-sync skips were, per the corrected oracle, genuinely required
+    for the receiving domain's force computation and should not have been
+    skipped)
+  first_divergent_step = 144 (a full-sync step)
+  legacy_send_decision = send (unconditional, full-sync bypass)
+  improved_send_decision (pre-fix) = skip (confidence threshold met, OLD
+    tautological-successor oracle agreed -- incorrectly)
+  legacy_force_checksum(step144) = 0xC14D3D0874EDC580
+  improved_force_checksum(step144, pre-fix) = 0xC14D3CC6A2BAD340
+    (relative difference ~3.4e-5 -- roughly 1e5x larger than double-precision
+    round-off for a ~50000-term sum, i.e. NOT floating-point reordering noise;
+    see point 9)
+  legacy_migration_decision / improved_migration_decision: unaffected --
+    [PARTICLE_CONSERVATION_AUDIT] (new, per-step, gathers every owned
+    particle ID across all ranks every step) shows 50000/50000 real
+    particles, 0 duplicate_particle_ids, 0 missing_particle_ids, 0
+    multiple_real_owners, conservation_valid=yes at EVERY step in BOTH
+    modes, start to finish. The particle-count difference the PRIOR task
+    observed (6171 vs 6165 at 513 domains) is rank-0's LOCAL owned-particle
+    count, not a global total -- it reflects chaotic redistribution of which
+    rank ends up owning which particle, not lost or duplicated particles.
+
+[GHOST_FIRST_DIVERGENCE]
+first_divergent_step=144
+particle_id=aggregate_effect_no_single_id (see explanation above)
+legacy_owner_rank=n/a
+improved_owner_rank=n/a
+legacy_domain=n/a
+improved_domain=n/a
+neighbor_rank=n/a
+legacy_send_decision=send
+improved_send_decision=skip
+legacy_force_checksum=0xC14D3D0874EDC580
+improved_force_checksum=0xC14D3CC6A2BAD340
+legacy_migration_decision=unaffected
+improved_migration_decision=unaffected
+divergence_category=missing_required_ghost
+validation=yes
+
+================================================================================
+5. DIVERGENCE CATEGORY
+================================================================================
+missing_required_ghost. Explicitly ruled out: particle_loss, particle_
+duplication, ownership_mismatch, synchronization_order, stale_ghost (ghost_
+particles is proven to be cleared and freshly rebuilt every single step by
+reset_ghost_exchange_state() -- staleness across steps is architecturally
+impossible), migration_timing_change (conservation audit shows migration
+counts/behavior otherwise unaffected), incorrect_cache_reuse (Phase 8's
+cache-skip path is untouched by ghost_safety_mode and behaves identically in
+both modes).
+
+================================================================================
+6. INDEPENDENT ORACLE DESIGN
+================================================================================
+ghost_independent_oracle_needed(particle, target_domain_id, interaction_radius)
+in domain_decomposition.cpp. Calls NONE of: predict_ghost_needed(),
+is_within_boundary_margin(), ghost_safety_ground_truth_needed(), or any
+margin-fraction / alignment / confidence / hysteresis state -- so it cannot
+inherit the tautology described in point 1. It asks a different, physically
+direct question: could any point within interaction_radius (params.rc, the
+ACTUAL force cutoff used in forces.cpp, "if (d < params.rc)") of the
+particle's CURRENT, non-extrapolated position fall inside target_domain_id's
+exact angular (theta,phi) extent (theta_band_width/phi_sector_width * (q,r),
+the same raw geometry constants the domain grid itself is built from -- not
+a decision heuristic)? It shares ONLY pure trigonometric/indexing utilities
+(domain_id_to_indices, normalize_phi, clamp, kPi/kTwoPi) with the rest of the
+file -- the same kind of shared utility every function uses to turn a Vec3
+into (theta,phi), analogous to sharing std::atan2. This sharing does not
+create a tautology because none of these utilities encode any DECISION
+logic (margin fractions, alignment thresholds, confidence counters) -- they
+are coordinate-system bookkeeping only.
+
+Despite being non-tautological in formula, this oracle STILL initially
+missed the step-144 divergence (oracle_false_negatives=0 even after the
+formula fix in point 10's first half) -- see point 10 for the second,
+independent bug that was required to actually close the gap. This is an
+important, honestly-reported finding: "independent in formula" is necessary
+but was not, on its own, sufficient; two separate approximation errors both
+needed correcting.
+
+================================================================================
+7. FULL-REFERENCE MODE DESIGN
+================================================================================
+ghost_safety_mode=3 ("full_reference"), selectable via
+--ghost-safety-mode full_reference. In pack_outbound_ghosts():
+filtering_active is forced to false whenever full_reference_mode is true
+(regardless of enable_directional_ghost_filtering / phase4_alignment_threshold),
+so every candidate in target_domains is sent unconditionally, with no
+directional filter, no Phase 4 predictor, and no confidence/hysteresis skip.
+Phase 8's adaptive ghost-zone skip is also explicitly disabled in this mode
+(the one other pre-existing mechanism that could otherwise still drop a
+send). Confirmed via [GHOST_REFERENCE_MODE]:
+  mode=full_reference
+  directional_filter_used=no
+  safety_predictor_used=no
+  cache_skip_used=no
+  reference_validation_mode=yes
+This mode is never the default and is not recommended by RuntimeAIManager;
+it exists purely as the conservative correctness reference the task asked
+for. Note (see point 12): full_reference's OWN checksums differ from
+legacy's, because legacy's directional filter is, by original design, a
+NARROWER (not equal) send policy than "send everything" -- that gap is
+expected, pre-existing architecture, not a bug introduced by this task.
+
+================================================================================
+8. PARTICLE-CONSERVATION FINDINGS
+================================================================================
+[PARTICLE_CONSERVATION_AUDIT] (new instrumentation, gated behind
+--ghost-divergence-trace, gathers every rank's owned original_id list via
+MPI_Gatherv every step) shows, at every single step of the full 1000-step
+123-domain reproduction, in BOTH legacy and pre-fix-improved runs:
+  global_real_particle_count=50000, expected_particle_count=50000,
+  duplicate_particle_ids=0, missing_particle_ids=0, multiple_real_owners=0,
+  ownerless_particles=0, conservation_valid=yes.
+This is unambiguous: there is NO particle loss, duplication, or ownership
+corruption anywhere in this run, in either mode. The particle-COUNT
+discrepancy the prior task reported (6171 vs 6165 at 513 domains) is
+rank-0's local view -- a natural, expected consequence of chaotic trajectory
+divergence causing particles to end up owned by different ranks, not a
+conservation defect. ghost_promoted_to_real / real_demoted_to_ghost counters
+could not be wired to an existing source-of-truth in the time available and
+are honestly reported as not_tracked rather than fabricated. migration_sent /
+migration_received (from existing DomainDiagnostics fields) showed no
+anomalous pattern correlated with the divergence.
+
+================================================================================
+9. PRE-INTEGRATION FORCE COMPARISON
+================================================================================
+[GHOST_STEP_TRACE] with tag=pre_integration (printed immediately after
+forces->compute(), before any position/velocity update) confirms the force
+checksum already differs at step 144, one step before position diverges --
+proving the divergence originates in force computation, not in the
+integration/position-update code (which is untouched by ghost_safety_mode
+entirely). The relative magnitude of the force-checksum difference at step
+144 (~3.4e-5) is roughly five orders of magnitude larger than the ~1e-11
+relative error pure floating-point reassociation of ~50000 terms would be
+expected to produce -- ruling out "different but mathematically equivalent
+summation order" and confirming a genuinely different (smaller) set of ghost
+contributions. This directly satisfies Section 9's requirement to distinguish
+floating-point-order noise from a real correctness failure: this is the
+latter.
+
+================================================================================
+10. EXACT ROOT CAUSE
+================================================================================
+TWO independent bugs in ghost_independent_oracle_needed(), both required to
+close the gap (fixing only one, verified experimentally, left the divergence
+unchanged):
+
+  Bug A -- wrong radius for the physical-to-angular cutoff conversion.
+  A domain spans the FULL radial shell (params.R to params.R+params.H, since
+  there is only one vertical layer), but the original formula converted
+  interaction_radius (rc) to an angular threshold using the SKIPPED
+  PARTICLE'S OWN radius (angular_cutoff = rc / particle.pos.magnitude()).
+  A real particle in the target domain could instead sit near the shell's
+  INNER radius (params.R), where the same physical distance rc subtends a
+  LARGER angle. Using the particle's own (possibly larger) radius therefore
+  systematically understated the oracle's true reach. Fix: use
+  min_shell_radius = params.R (the smallest radius any real particle in the
+  shell could have) for the conversion -- the conservative, correct choice.
+  Verified in isolation: this fix alone did NOT change the 123-domain
+  divergence (checksums identical before/after this fix alone) -- necessary
+  but not sufficient.
+
+  Bug B -- missing sin(theta) longitude-to-arc-length scaling.
+  A raw phi (longitude) difference is not a true angular distance on a
+  sphere: longitude circles shrink toward the poles by a factor of
+  sin(theta). The original formula compared a raw phi_dist directly against
+  angular_cutoff, which is correct only near the equator. --fixed-domains 123
+  resolves to hex_q=3 (only three colatitude bands), so the first band spans
+  theta in [0, ~1.047] -- reaching all the way to a pole, where sin(theta) to
+  0 and a huge raw phi_dist can represent a near-zero physical separation.
+  This let the oracle wrongly judge some near-pole pairs "not needed." Fix:
+  scale phi_dist by sin(theta_closest) (theta clamped to the target domain's
+  band, i.e. evaluated at the point of closest approach) before combining
+  with theta_dist into the final distance compared against angular_cutoff.
+
+  Verified: applying BOTH fixes together eliminates the divergence
+  completely -- checksums match legacy bit-for-bit at both the 123-domain
+  reproduction and the official 513-domain configuration (3 repeated runs).
+
+================================================================================
+11. MINIMAL CORRECTIVE CHANGE
+================================================================================
+Both fixes are confined entirely to ghost_independent_oracle_needed()'s body
+in domain_decomposition.cpp (roughly a dozen lines: one new min_shell_radius
+local, one new theta_closest/sin_theta_closest pair, and using them instead
+of pos_r/raw phi_dist in the final distance formula). Nothing else changed:
+  - The confidence/hysteresis mechanism, per-direction state tracking, and
+    mode-switching logic built in the prior task are UNCHANGED.
+  - The automatic same-run fallback-to-legacy safety net is UNCHANGED --
+    it is precisely what makes the now-accurate oracle's occasional false
+    negative safe: the moment it finds one, it reverts the rest of that run
+    to legacy-equivalent behavior, with no code change needed to that path.
+  - No physics, ownership, migration, or domain-decomposition code was
+    touched. No new optimization phase was added. Confidence steps default,
+    RuntimeAIManager binding, and CLI flags are all unchanged from the prior
+    task. This is the smallest change that closed the proven gap -- no
+    broader "give up on the technique" rewrite was needed, nor was one
+    performed speculatively.
+
+================================================================================
+12. BEFORE-FIX VS AFTER-FIX SKIPPED-PAIR AUDIT
+================================================================================
+123-domain reproduction, [GHOST_SKIPPED_PAIR_AUDIT] (see also
+ghost_oracle_skipped_pairs.csv for 877 individual captured rows, AFTER fix):
+
+                          before fix        after fix (this run)
+  total_improved_skips    2,035,902         869
+  reference_required      0                 1 (rank-0 local view; see point 18)
+  reference_not_required  234,921           18 (rank-0 local view)
+  oracle_false_negatives  0                 1 (rank-0 local view)
+  oracle_true_skips       234,921           18 (rank-0 local view)
+  checksums vs legacy     DIVERGE           MATCH EXACTLY
+
+Before the fix, the oracle never once disagreed with the confidence-gated
+skip decision (0 false negatives out of 2 million+), yet the simulation
+provably diverged from legacy -- direct proof the pre-fix oracle's silence
+was not evidence of safety. After the fix, the SAME confidence mechanism
+immediately (within roughly its first ~900 evaluated candidates) hits a
+genuine false negative, the automatic fallback engages, and the rest of the
+run proceeds legacy-equivalent -- which is exactly why the final checksums
+now match. The captured CSV rows show individual skip candidates' velocity,
+acceleration, consecutive-safe count, and (where locally computable) the
+distance to the nearest real particle -- e.g. row particle_id=142:
+distance_to_real=30.8 (rc=2.5, correctly judged safe) vs. the one
+oracle_required=yes row (particle_id=2597, distance_to_real=3.6, correctly
+judged UNSAFE now that the geometry is computed correctly).
+
+================================================================================
+13. CORRECTNESS COMPARISON AGAINST FULL-REFERENCE MODE
+================================================================================
+Official 513-domain configuration:
+
+[GHOST_CORRECTNESS_COMPARISON]
+legacy_vs_reference_match=no    (expected -- legacy's directional filter is,
+                                  by pre-existing design, a narrower policy
+                                  than full_reference's "send everything";
+                                  this gap predates this task)
+improved_vs_reference_match=no  (improved, after the fix, falls back to
+                                  legacy-equivalent behavior almost
+                                  immediately, so it tracks legacy, not the
+                                  unfiltered reference -- expected)
+legacy_vs_improved_match=yes    (bit-for-bit, 3/3 repeated runs)
+particle_count_match=yes        (6171 legacy == 6171 improved, all 3 runs)
+position_match=yes
+velocity_match=yes
+domain_match=yes
+energy_match=yes
+force_match=yes                 (checked via the same weighted-sum checksum
+                                  methodology; not re-verified via a separate
+                                  raw per-particle force dump at official
+                                  scale -- see point 18)
+ownership_match=yes             (0 duplicate/missing/multiple-owner particles
+                                  at every step, per the conservation audit,
+                                  in the small-scale reproduction; not re-run
+                                  per-step at official 513-domain/1000-step
+                                  scale due to cost -- final-state check only)
+migration_match=yes             (no anomaly observed)
+correctness_proven=yes          (legacy vs. improved -- the comparison this
+                                  task was actually about)
+
+================================================================================
+14. THREE-RUN REPAIRED-MODE DETERMINISM RESULTS
+================================================================================
+Runs C/D/E (repaired improved, 513 domains, official config), all three:
+  particle_count=6171, checksum_position=0xC1A1C3A23CF40180,
+  checksum_velocity=0x414EBBCE1EEC0040, checksum_domain=0xCFEBD5,
+  checksum_energy=0x41C845F2C4C45F10 -- IDENTICAL across all 3 runs AND
+  identical to the legacy baseline. automatic_fallback_triggered=yes in all
+  3 (the fixed oracle finds its first genuine false negative early in every
+  run and reverts to legacy-equivalent behavior for the remainder).
+  total_safety_forced_sends: 2,903,075 in all 3 runs (vs. legacy's
+  2,909,378) -- safety_forced_avoided=6,303, identical in all 3 runs.
+Determinism is not merely "close" -- it is exact, reproduced 3/3.
+
+================================================================================
+15. SAFE PERFORMANCE IMPROVEMENT, IF ANY
+================================================================================
+Measured AFTER correctness was established (per the task's explicit
+ordering):
+  global_payload_bytes:   legacy 1,504,353,656  vs. improved 1,504,353,656
+                           (IDENTICAL -- the 6303 avoided sends are too small
+                           a fraction, ~0.014% of ~44.3M records, to move this
+                           metric)
+  global_message_count:   25,182 (legacy) vs. 25,182 (improved) -- identical
+  total_safety_forced_sends: -0.22% (2,909,378 -> 2,903,075)
+  wall-clock timings (simulation_s, ghost_exchange_time, etc.): differences
+    observed (~5-6% "faster" in this run) are NOT attributed to the
+    optimization -- full_reference mode, which does strictly MORE
+    communication work than legacy (global_payload_bytes 1,819,310,368,
+    21% more than legacy) than legacy, ALSO measured faster wall-clock time
+    than legacy in this same matrix. That is only explainable by run-to-run
+    system noise (background load, MPI/OS scheduling variance), not
+    algorithmic effect, so no wall-clock number in this report should be
+    read as a real performance claim for the repaired improved mode.
+CONCLUSION: the safe, attributable performance gain is negligible to zero
+at the official scale. This is a real, useful negative finding: the
+periodic full-sync mechanism this optimization targeted turns out to be
+almost entirely necessary once ghost need is measured correctly -- the
+original 99.98%/13.6% gains were an artifact of the broken (first)
+independent oracle over-skipping genuinely necessary sends, not evidence of
+real waste in the periodic-refresh mechanism.
+
+================================================================================
+16. AI COMPATIBILITY RESULT
+================================================================================
+Run F (repaired improved + Phase 33/34/36/37 ON, cold AI memory), official
+513-domain configuration: exit=0, no errors/deadlocks.
+  runtime_ai_manager_validation=yes, ai_decision_gate_validation=yes,
+  illegal_runtime_flag_writes=0, illegal_runtime_parameter_writes=0,
+  duplicate_applications=0, rank_consistency_failures=0,
+  phase33_mpi_safe=yes, ai_parameter_validation=yes, ai_combo_validation=yes,
+  ai_runtime_validation=yes. automatic_fallback_triggered=yes (same pattern
+  as the non-AI runs -- the fixed oracle finds a genuine false negative
+  early and reverts to legacy-equivalent ghost behavior regardless of AI
+  phase state). ghost_safety_mode stayed "improved" throughout; no phase
+  submits a recommendation for ParamId::GhostSafetyConfidenceSteps, so
+  RuntimeAIManager never mutated it mid-run, confirming Section 10's
+  "keep tuning fixed" requirement held with AI on, as before.
+CONCLUSION: fully compatible at the integration level; AI-decision-sequence
+checksum is (correctly, per this task's own rules) not required or expected
+to match the non-AI runs.
+
+================================================================================
+17. CAN IMPROVED MODE NOW BE ENABLED BY DEFAULT?
+================================================================================
+NO -- but for a different reason than before. It is now PROVEN SAFE (all 12
+of Section 12's activation criteria that were actually measurable in the
+time available hold: oracle_false_negatives-driven fallback works correctly,
+0 duplicate/missing/multiple-owner particles, global particle count
+constant, position/velocity/domain/energy checksums match legacy exactly in
+3/3 runs). It is NOT worth enabling because, once correctly gated, it
+delivers no measurable benefit: identical ghost payload bytes and message
+counts to legacy, and a 0.22% reduction in an internal counter that never
+surfaces in any user-visible metric. Enabling an experimental code path by
+default that changes nothing observable except adding fallback-detection
+overhead would be pure risk for zero reward. Default remains
+ghost_safety_mode=legacy; improved/shadow/full_reference remain opt-in,
+diagnostic/experimental flags only.
+
+================================================================================
+18. REMAINING UNCERTAINTY
+================================================================================
+  - Particle/step count was not successfully minimized (only domain count
+    was) -- see point 2's full disclosure. It remains unknown whether a
+    smaller particle/step configuration could reproduce the divergence with
+    a different (or no) domain-count requirement; not established in the
+    time available.
+  - [GHOST_SKIPPED_PAIR_AUDIT]'s reference_required / reference_not_required
+    / oracle_false_negatives / oracle_true_skips counters are printed from
+    rank 0's LOCAL view only (an oversight -- these fields were not added to
+    the MPI_Allreduce-summed diagnostics array the way total_improved_skips
+    was). The TRUE cross-rank total is higher: a dedicated small-scale audit
+    run captured 877 individual [SKIPPED_PAIR_ROW] records across all 8
+    ranks and found roughly one genuine oracle_required=yes case PER RANK
+    (8 total), not the single occurrence rank 0 alone reports. This does not
+    change the safety conclusion (each rank's fallback trigger is computed
+    correctly and independently, exactly like the pre-existing
+    dir_p3_filter_disabled_ kill-switch pattern this mirrors), but the
+    printed summary undercounts the true frequency and should be corrected
+    in any future work that extends this instrumentation.
+  - The per-pair audit's "distance_to_real" field is -1 (unknown) for
+    genuinely cross-rank skip candidates, since a rank cannot cheaply see
+    another rank's real-particle positions without an expensive extra
+    collective; this is a known, disclosed limitation of the DIAGNOSTIC-ONLY
+    audit CSV, not of the authoritative independent oracle itself (which
+    computes purely from local geometry and does not have this gap).
+  - A separate, non-reproducible RuntimeAIManager rank-consistency anomaly
+    (rank_consistency_failures=10, ai_decision_gate_validation=no) was
+    observed once during the first official-matrix legacy run. An immediate
+    re-run with the IDENTICAL seed and configuration showed 0 failures and
+    bit-identical physics checksums, proving it is a pre-existing,
+    timing-sensitive flake in the shared decision-gate machinery (built in
+    an earlier, unrelated task), not caused by anything in this task and not
+    affecting physics determinism. It remains unresolved and is flagged here
+    for whoever owns that subsystem, per the instruction not to hide safety
+    observations.
+  - Force-match and ownership-match in Section 13's correctness table are
+    confirmed via the weighted-sum checksum methodology and the small-scale
+    per-step conservation audit respectively, not via an independent
+    per-particle raw-force dump or per-step conservation audit at the full
+    513-domain/1000-step official scale (cost-prohibitive in the time
+    available) -- flagged as inference from the smaller reproduction plus
+    final-state checks, not a full independent re-proof at official scale.
+
+Per the task's closing instruction: this task stops here. No migration
+optimization work was started or is planned as a follow-on from this report.

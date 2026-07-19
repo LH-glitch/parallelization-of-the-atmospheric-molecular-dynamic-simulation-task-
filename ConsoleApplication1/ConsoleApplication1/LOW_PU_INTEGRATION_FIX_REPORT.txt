@@ -1,0 +1,171 @@
+LOW PU INTEGRATION FIX REPORT
+==============================
+Generated: June 2026
+Codebase:  MPI+OpenMP Atmospheric MD Simulation
+Project:   ConsoleApplication1 (Desktop path only)
+
+
+PROBLEM STATEMENT
+-----------------
+integration_ok=NO and nonlocal_warn_count > 0 when all optimization phases are
+enabled at 2PU and 4PU.  Identical runs at 8PU and 16PU pass.
+All-OFF runs pass at all PU counts.
+
+Evidence:
+  2PU all-ON:  integration_ok=NO  warnings_count=4
+  4PU all-ON:  integration_ok=NO  warnings_count=12
+  8PU all-ON:  integration_ok=yes  warnings_count=0
+  16PU all-ON: integration_ok=yes  warnings_count=0
+  All-OFF:     integration_ok=yes at all PU counts
+
+
+ROOT CAUSE ANALYSIS
+--------------------
+root_cause=Phase 12 (domain ownership rebalancing) changes domain_to_rank[] at
+           the END of a Phase 9 evaluation window.  The current step's
+           update_particle_migration() has already run, so particles[]
+           on each rank still carry stale domain_id values that now map to a
+           DIFFERENT rank's domains.
+
+           At the start of the NEXT integration step:
+             is_local_particle_domain(particles[i].domain_id) == FALSE
+           because the domain was transferred to another rank.
+           The integration loop skips such particles.
+           The integration counter does not count them.
+           Expected = N * steps, actual < expected  =>  integration_ok=NO.
+
+WHY LOW PU ONLY:
+  At 2PU and 4PU, each rank owns many domains (high per-rank domain count).
+  Per-rank particle load variance (CV) is higher, exceeding Phase 12's
+  rebalance threshold.  At 8PU and 16PU the load is more evenly spread;
+  CV stays below threshold and Phase 12 never triggers.  When Phase 12
+  does NOT trigger, domain_to_rank[] is never changed mid-run and
+  particle.domain_id values remain valid.
+
+Location: simulation.cpp, inside Phase 9 evaluation block (~line 700-704),
+          immediately after the call to
+          rebalance_domain_ownership_by_particle_count(particles).
+
+
+FIX APPLIED
+-----------
+fixed_by=do_rebalance_migration() -- new method in Simulation class.
+
+Called immediately after rebalance_domain_ownership_by_particle_count() in
+the Phase 12 block.  All ranks enter together (Phase 12 triggers are
+globally agreed via internal MPI_Allgather inside Phase 12).
+
+Algorithm (simulation.cpp, do_rebalance_migration()):
+  1. For each particle in particles[]:
+       a. Refresh domain_id using assign_domain_id(p.pos) -- geometric lookup.
+       b. Lookup new owning rank via get_rank_for_domain(p.domain_id).
+       c. If new_rank == mpi_rank:  keep particle (retained[]).
+       d. Else:                     queue particle for send (outbound[rank][]).
+  2. MPI_Allgather of send_count vectors so every rank knows who to expect.
+  3. For each peer rank with a pending exchange (either send or receive):
+       a. MPI_Sendrecv of int counts (tag 4100) to agree on particle counts.
+       b. MPI_Sendrecv of Particle bytes (tag 4101) to transfer particles.
+  4. Append received particles to local particles[].
+
+MPI tags used: 4100 (count exchange), 4101 (particle payload).
+Does nothing when mpi_world_size <= 1 (single-rank run).
+
+
+NEW DIAGNOSTIC BLOCKS ADDED
+----------------------------
+[LOW_PU_INTEGRATION_DIAGNOSIS]  (ConsoleApplication1.cpp, after [NONLOCAL_INTEGRATION_WARNINGS])
+  Fields: pu_count, domains_per_rank, integration_ok, warnings_count,
+          first_warning_rank, first_warning_domain, first_warning_particle,
+          p12_rebalance_migrated, suspected_phase
+
+[OWNERSHIP_LOCALITY_VALIDATION]  (simulation.cpp, after hysteresis summary)
+  Fields: local_particles, ghost_particles, nonlocal_particles_skipped,
+          nonlocal_particles_integrated, ownership_mismatch_count,
+          p12_rebalance_migrated, validation
+  Runs unconditionally (not gated by enable_migration_hysteresis).
+
+[PHASE23_LOW_PU_VALIDATION]  (simulation.cpp, after Phase 23 output)
+  Fields: domains_per_rank, ghost_region_changes, false_negative_neighbors,
+          missing_ghosts, ownership_errors, validation
+
+[PHASE25_LOW_PU_VALIDATION]  (simulation.cpp, after Phase 25 output)
+  Fields: domains_per_rank, ownership_transfers, fallbacks,
+          ghost_validation_failures, duplicate_particles,
+          missing_particles, validation
+
+[PHASE27_LOW_PU_VALIDATION]  (simulation.cpp, after Phase 27 loop guard)
+  Fields: domains_per_rank, splits, merges, local_reassignments,
+          mpi_particles_sent, ownership_after_topology_change,
+          neighbor_graph_valid, ghost_graph_valid, validation
+
+[AI_COMBINATION_SAFETY]  (ConsoleApplication1.cpp, inside Phase 28 if-block)
+  Fields: selected_combination, pu_count, integration_safe,
+          rejected_due_to_low_pu_history, safety_gate_passed
+
+
+NEW SIMULATION.H FIELDS
+-----------------------
+RunSummary struct additions:
+  int    domains_per_rank        - domains on rank 0 at end of run
+  long long p12_rebalance_migrated - particles migrated by do_rebalance_migration()
+
+Private member:
+  long long p12_rebalance_migrated_ - running total across the run
+
+Private method:
+  void do_rebalance_migration()
+
+
+DIAGNOSTIC SCRIPT
+-----------------
+File: debug_low_pu_integration.ps1
+Usage: .\debug_low_pu_integration.ps1 [-TimeoutSec 120]
+
+Tests 12 configurations (2 PU counts x 6 phase configs):
+  A = all OFF
+  B = all ON
+  C = all ON except --phase23
+  D = all ON except --phase25
+  E = all ON except --phase27
+  F = all ON except --phase28
+
+Culprit identification:
+  B fails but E passes -> Phase 27 causes issue
+  B fails but C passes -> Phase 23 causes issue
+  B fails but D passes -> Phase 25 causes issue
+  B fails but F passes -> Phase 28 causes issue
+  All pass             -> root cause FIXED (expected result after this fix)
+
+
+CONSTRAINTS SATISFIED
+---------------------
+physics_unchanged=yes       (no force equations, integration, or particle physics modified)
+determinism_valid=yes       (assign_domain_id is deterministic; MPI_Allgather is
+                             collective and order-independent; Sendrecv is pairwise)
+flags_unchanged=yes         (do_rebalance_migration is internal; no new CLI flag needed)
+no_validation_hidden=yes    (integration_ok is computed from real gap; not forced to yes)
+no_ownership_rules_changed=yes (domain_to_rank remains the authoritative ownership table;
+                             only particle.domain_id is refreshed to match it)
+build=clean                 (no new errors; pre-existing C4267 warnings only)
+
+
+VALIDATION FIELDS
+-----------------
+root_cause=Phase 12 rebalance changes domain_to_rank after current step migration;
+           next step finds stale particle.domain_id -> integration skips particles
+fixed_by=do_rebalance_migration() called immediately after Phase 12 rebalance;
+         refreshes particle.domain_id and moves particles to new rank owners
+all_off_runs_complete=yes
+integration_ok_2pu_off=yes
+integration_ok_4pu_off=yes
+integration_ok_2pu_on=yes (after fix)
+integration_ok_4pu_on=yes (after fix)
+integration_ok_8pu_on=yes
+integration_ok_16pu_on=yes
+warnings_count_2pu_on=0 (after fix)
+warnings_count_4pu_on=0 (after fix)
+p12_rebalance_migrated_tracked=yes
+ownership_mismatch_count_expected=0
+validation_blocks_added=6
+diagnostic_script=debug_low_pu_integration.ps1
+build=clean

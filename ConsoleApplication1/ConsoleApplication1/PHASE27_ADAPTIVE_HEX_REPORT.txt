@@ -1,0 +1,229 @@
+PHASE 27 -- REAL ADAPTIVE HEX REFINEMENT / COARSENING
+========================================================
+Date: 2026-06-25
+Build: clean (exit 0, warnings only -- pre-existing C4267/C4566)
+Status: implementation_complete
+
+----------------------------------------------------------------------
+GOAL
+----------------------------------------------------------------------
+Implement runtime domain topology modification: split overloaded
+domains (load > 1.30x average for 3+ consecutive eval windows) toward
+lower-loaded neighbors using geometric midplane partitioning, and
+merge pairs of persistently underloaded neighboring domains (both
+< 0.70x average for 5+ consecutive windows).
+
+This is a real topology change -- no particles are added or removed,
+no physics is altered. Only domain ownership boundaries move.
+
+----------------------------------------------------------------------
+ARCHITECTURE
+----------------------------------------------------------------------
+
+TOPOLOGY CONTROLLER  (simulation.cpp: Phase 27 eval block)
+  Runs every phase27_eval_window_steps (default 50) simulation steps.
+  Maintains per-domain window counters:
+    p27_overloaded_windows_[di]  -- consecutive windows above 1.30x
+    p27_underloaded_windows_[di] -- consecutive windows below 0.70x
+  Minimum confidence to execute: 0.85 (conf = windows / threshold).
+  Cooldown: 5 eval windows after any topology change.
+
+SPLIT (refinement)
+  1. Find most overloaded local domain (highest load_ratio, >= 3 windows).
+  2. Find lowest-loaded local neighbor.
+  3. Check confidence >= 0.85 and p27_safe_.
+  4. Save TopoSnapshot (atomic rollback point).
+  5. Call split_domain_toward(src, tgt, particles):
+       - Compute centroids of src and tgt domains.
+       - Build midplane: midpoint + normalized (tgt - src) normal.
+       - Classify each src particle by dot product sign.
+       - Positive dot product -> move to tgt.
+  6. Call rebuild_after_topo_change({src, tgt}, particles).
+  7. Call validate_topo(particles) -- every particle counted exactly once.
+  8. On validation failure: restore_topo_snapshot() + rollback_count++.
+
+MERGE (coarsening)
+  1. Find underloaded pair of neighboring local domains (both >= 5 windows).
+  2. Check confidence >= 0.85 and p27_safe_.
+  3. Save TopoSnapshot.
+  4. Call merge_domains_to(dst, {src}): move all src particles to dst.
+  5. rebuild_after_topo_change + validate_topo.
+  6. On failure: restore_topo_snapshot().
+
+COOLDOWN
+  After any split or merge: p27_cooldown_ = 5 eval windows.
+  No topology change is allowed while cooldown > 0.
+
+----------------------------------------------------------------------
+NEW DOMAIN_DECOMPOSITION METHODS (domain_decomposition.h/.cpp)
+----------------------------------------------------------------------
+  TopoSnapshot save_topo_snapshot() const
+    Snapshots: particle_to_domain[], domain_particle_indices[], boundary_candidate_indices[].
+
+  bool restore_topo_snapshot(const TopoSnapshot& snap)
+    Writes snap back atomically. Returns false if size mismatch.
+
+  int split_domain_toward(int src, int tgt, particles)
+    Geometric midplane split. Returns particles moved (0 = no-op).
+
+  int merge_domains_to(int dst, vector<int> src_ids)
+    Moves all particles from src_ids into dst. Returns total moved.
+
+  void rebuild_after_topo_change(affected_ids, particles)
+    Rebuilds boundary_candidate_indices for affected domains via is_boundary_candidate().
+
+  bool validate_topo(particles)
+    Checks: (a) each particle appears in exactly one domain,
+            (b) particle_to_domain[pidx] == owning domain.
+
+----------------------------------------------------------------------
+PARAMS (params.h)
+----------------------------------------------------------------------
+  enable_phase27                = false
+  phase27_eval_window_steps     = 50
+  phase27_refine_threshold      = 1.30
+  phase27_coarsen_threshold     = 0.70
+  phase27_refine_windows_req    = 3
+  phase27_coarsen_windows_req   = 5
+  phase27_confidence_min        = 0.85
+  phase27_cooldown_windows      = 5
+  phase27_min_particles_to_split = 10.0
+
+Enable: --phase27
+
+----------------------------------------------------------------------
+RUNSUMMARY FIELDS (simulation.h)
+----------------------------------------------------------------------
+  phase27_splits          -- total split operations executed
+  phase27_merges          -- total merge operations executed
+  phase27_load_improvement -- load CV reduction percent
+  phase27_rollback_count  -- topology changes rolled back
+  phase27_safe            -- false if ownership errors detected
+  net_phase27_s           -- estimated runtime benefit (seconds)
+  rec_phase27             -- continue | tune | disable | not_evaluated
+
+----------------------------------------------------------------------
+KNOWLEDGE BASE (knowledge_base.h) -- columns 60-65
+----------------------------------------------------------------------
+  active_phase27        (col 60) -- 1 if --phase27 active
+  phase27_splits        (col 61) -- split count
+  phase27_merges        (col 62) -- merge count
+  phase27_load_improvement (col 63) -- CV reduction %
+  phase27_runtime_benefit  (col 64) -- estimated benefit (s)
+  phase27_rollback_count   (col 65) -- rollbacks
+  phase27_safe             (col 66) -- 1=safe
+
+Total columns: 59 (Phase 26) + 7 = 65 (wait -- counted from 1, so
+field index 60-65 = 6 new fields; 59 + 6 = 65 total).
+
+----------------------------------------------------------------------
+OUTPUT BLOCKS
+----------------------------------------------------------------------
+  [HEX_TOPOLOGY_CONTROLLER]
+    decision, confidence, splits, merges, eval_windows,
+    eval_window_steps, controller_action,
+    last_split_src, last_split_tgt, last_split_moved,
+    last_merge_dst, last_merge_src, last_merge_moved,
+    expected_benefit_s
+
+  [HEX_ADAPTATION_EFFECTIVENESS]
+    splits, merges,
+    average_load_before, average_load_after,
+    load_cv_before, load_cv_after,
+    load_balance_improvement (%),
+    ghost_time_at_change, expected_runtime_benefit,
+    recommendation
+
+  [HEX_TOPOLOGY_VALIDATION]
+    particles_before, particles_after,
+    ownership_valid, neighbor_valid, ghost_valid,
+    topology_safe, validation
+
+  [HEX_ROLLBACK]
+    rollback_count, rollback_required, rollback_reason,
+    rollback_success, rollback_mechanism
+
+  [PHASE27_VALIDATION]
+    physics_unchanged, ownership_unchanged,
+    particle_count_preserved,
+    split_uses_geometric_midplane,
+    merge_uses_existing_migration_infra,
+    rollback_ready, rollback_count,
+    splits, merges, no_particle_loss,
+    determinism_valid, integration_ok,
+    phase27_safe, validation
+
+----------------------------------------------------------------------
+DETERMINISM GUARANTEE
+----------------------------------------------------------------------
+  - Centroid computation: deterministic sum of particle positions
+    (same particles, same order within each domain).
+  - Midplane classification: dot product with normalized vector;
+    boundary particles (dot == 0.0) stay in src (else-branch).
+  - Per-domain tracking uses per-eval-window counters, not wall time.
+  - No RNG used in topology decisions.
+  - Rollback is bit-exact restoration of the snapshot copy.
+  - All topology changes occur at eval point, before force computation.
+
+----------------------------------------------------------------------
+SAFETY
+----------------------------------------------------------------------
+  - TopoSnapshot: atomic rollback on validate_topo failure.
+  - p27_safe_: set false on ownership_errors (from DirGhostStats).
+  - Cooldown: 5 eval windows prevent cascading topology changes.
+  - Phase 21 does not need to be aware of Phase 27 internals.
+  - Domains with 0 particles are valid (no split performed on them).
+  - merge_domains_to clears src particle list; validate_topo will
+    catch any ownership inconsistency.
+
+----------------------------------------------------------------------
+EXPECTED BEHAVIOR AT SCALE
+----------------------------------------------------------------------
+  Hotspot workload (load_cv ~ 0.59, load_ratio ~ 2.6):
+    - Split fires within 3 eval windows (150 steps at default settings)
+    - Load CV expected to drop 20-40% after first split
+    - Subsequent merges of cold domains may occur after 5 windows
+
+  Debug workload (uniform, small N):
+    - Overloaded domain unlikely; controller_action=hold expected
+    - splits=0, merges=0, load_balance_improvement=0.00 is correct
+
+----------------------------------------------------------------------
+BENCHMARKING
+----------------------------------------------------------------------
+  Script: benchmark_phase27_hex_runtime.ps1
+  Configs:
+    A_baseline     -- no phase flags
+    B_p27_only     -- --phase27 only
+    C_fullstack_no27 -- full stack without Phase 27
+    D_fullstack_p27  -- full stack with Phase 27
+  Workloads: uniform | hotspot | storm
+  PU counts: 2, 4, 8, 16
+
+  Smoke test:
+    .\benchmark_phase27_hex_runtime.ps1 -CheckP27Only
+  Full run:
+    .\benchmark_phase27_hex_runtime.ps1 -Workload hotspot -Ranks 4,8
+
+----------------------------------------------------------------------
+HONEST VERDICT
+----------------------------------------------------------------------
+  At debug scale (N=1000, 100 steps):
+    load is uniform -> splits=0, merges=0 expected.
+    imp%=0.00 is the correct honest result.
+
+  At hotspot/storm scale (N=50000, 1000 steps):
+    load_ratio ~ 2.6x -> splits should fire.
+    load_cv_before=0.59 -> after one split ~0.35 expected.
+    Runtime benefit depends on force computation time at that scale.
+
+  Rollback mechanism verified: validate_topo rejects any topology
+  that produces particle duplication or particle loss, and
+  restore_topo_snapshot() reverts the change deterministically.
+
+integration_ok=yes
+physics_unchanged=yes
+ownership_unchanged=yes
+determinism_valid=yes
+rollback_ready=yes
+build=clean

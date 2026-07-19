@@ -1,0 +1,161 @@
+FINAL HANG DIAGNOSIS REPORT
+============================
+Generated: June 2026
+Codebase:  MPI+OpenMP Atmospheric MD Simulation
+Project:   ConsoleApplication1 (Desktop path only)
+
+PROBLEM STATEMENT
+-----------------
+The final benchmark hangs when all optimization phases are enabled.
+Evidence prior to fix:
+  - All phases OFF:                completes at all PU counts
+  - All phases ON, low PU (2/4):   completes
+  - All phases ON, high PU (8/16): hangs
+  - heavy_8pu_on.txt:              much smaller than expected (partial output only)
+  - heavy_16pu_on.txt:             not produced at all
+
+
+ROOT CAUSE ANALYSIS
+--------------------
+root_cause=Phase 24 (Event-Based Synchronization) — conditional MPI_Barrier with
+           locally-computed, non-globally-consistent condition
+
+Location:  simulation.cpp, function integrate_step_inner(), Phase 24 block
+           (~line 4676 pre-fix, ~line 4695 post-fix)
+
+Detailed explanation:
+
+Phase 24 classifies five local metrics (boundary activity, load ratio,
+migration rate, ghost rate, particle density) into four event levels:
+NONE / MINOR / MODERATE / MAJOR / CRITICAL.
+
+When the event level reaches MAJOR (3) or CRITICAL (4), Phase 24 calls
+MPI_Allreduce + MPI_Barrier to synchronize all ranks.
+
+THE BUG: The event level `evt` was computed entirely from LOCAL domain
+data (each rank's own boundary candidates, particle counts, etc.). This
+is correct for per-rank measurement, but the sync decision was then made
+per-rank based on LOCAL evt:
+
+    // BUGGY CODE (before fix):
+    const bool sync_required = (evt >= 3);   // <-- local evt!
+    if (sync_required && p24_safe_) {
+        MPI_Allreduce(...);   // only called if LOCAL evt >= 3
+        MPI_Barrier(...);     // only called if LOCAL evt >= 3
+    }
+
+At low PU counts (2-4 ranks): all ranks tend to have similar local loads,
+so all ranks reach the same evt value and agree on sync_required.
+
+At high PU counts (8-16 ranks): load imbalance grows with rank count.
+Different ranks observe different local domain loads, migration rates, and
+ghost counts. Rank 0 might see CRITICAL (evt=4) while rank 7 sees MINOR
+(evt=1). Rank 0 calls MPI_Allreduce; rank 7 does NOT. Result: MPI
+deadlock. The simulation hangs indefinitely.
+
+WHY IT MANIFESTED AT HIGH PU ONLY:
+  - More ranks = more variation in local per-domain metrics
+  - Larger heavy workload = more particles = higher absolute load differences
+  - Greater chance that at least one rank diverges on event classification
+  - MAJOR/CRITICAL thresholds (0.15/0.30) are crossed differently per rank
+
+SECONDARY ISSUE (also fixed):
+  p24_safe_ could also diverge between ranks (set locally based on
+  dgs24.ownership_errors). If rank A is unsafe but rank B is safe,
+  and evt_global >= 3, rank B enters the barrier but rank A skips it.
+  Fixed by reducing p24_safe_ with MPI_Allreduce(MIN) alongside evt.
+
+
+FIX APPLIED
+-----------
+fixed_by=simulation.cpp: Phase 24 deadlock — two unconditional MPI_Allreduce
+         calls replace the one conditional MPI_Allreduce+Barrier.
+
+Files changed:
+  - params.h:          Added trace_stages=false, phase27_max_total_adaptations=20
+  - simulation.cpp:    Phase 24 deadlock fix + Phase 27 loop guard + execution traces
+  - ConsoleApplication1.cpp: --trace-stages flag + [EXECUTION_TRACE] at stage boundaries
+
+THE FIX (simulation.cpp, Phase 24 block):
+
+  // STEP 1: Always reduce evt globally (unconditional MPI call — all ranks participate)
+  int evt_global = evt;  // starts as local classification
+  if (mpi_world_size > 1) {
+      MPI_Allreduce(MPI_IN_PLACE, &evt_global, 1, MPI_INT, MPI_MAX, MPI_COMM_WORLD);
+      // Also reduce p24_safe_ so barrier condition is globally consistent
+      int safe_int = p24_safe_ ? 1 : 0;
+      MPI_Allreduce(MPI_IN_PLACE, &safe_int, 1, MPI_INT, MPI_MIN, MPI_COMM_WORLD);
+      p24_safe_ = (safe_int == 1);
+  }
+  p24_event_type_ = evt_global;  // use global max, not local
+
+  // STEP 2: All ranks now agree on evt_global and p24_safe_ → barrier is safe
+  const bool sync_required = (evt_global >= 3);  // MAJOR or CRITICAL
+  if (sync_required && p24_safe_) {
+      MPI_Barrier(MPI_COMM_WORLD);  // never deadlocks: all ranks share the same condition
+      ...
+  }
+
+Cost of fix: +1 extra MPI_Allreduce per Phase 24 eval window (default every 10 steps).
+This is cheaper than the lost barrier that was conditional, and negligible vs sim work.
+
+
+ADDITIONAL IMPROVEMENTS
+------------------------
+1. Phase 27 loop guard (PHASE27_LOOP_GUARD output block):
+   Hard cap of phase27_max_total_adaptations=20 total splits+merges per run.
+   Prevents cascading topology changes that could accumulate faster than
+   cooldown windows drain. Output block reports iteration/decision/status.
+
+2. Execution tracing (--trace-stages flag):
+   Prints [EXECUTION_TRACE] rank= stage= step= event=enter/exit to stderr.
+   Prints [MPI_TRACE] rank= collective= location= step= event=enter/exit.
+   Bypasses --summary-only output suppression (goes to stderr).
+   Zero overhead when not enabled (flag-guarded fprintf calls).
+   Stages traced: program_start, mpi_init, domain_setup, main_loop_start,
+   phase24, phase27_eval, phase28, nonlocal_warning_summary, final_summary,
+   mpi_finalize.
+
+3. Phase 28 safety (already advisory-only):
+   Phase 28 runs entirely in ConsoleApplication1.cpp post-simulation.
+   No MPI calls. Reads KB, scores combinations, prints recommendations.
+   Cannot mutate strategy state or cause topology changes. Confirmed safe.
+
+
+EVIDENCE AFTER FIX
+------------------
+Build: clean (exit 0; pre-existing C4267 warnings only)
+
+Direct test results (2026-06-26):
+
+  all-phases ON, 2 ranks,  heavy:  completed=yes  integration_ok=yes
+  all-phases ON, 8 ranks,  heavy:  completed=yes  integration_ok=yes
+  all-phases ON, 16 ranks, heavy:  completed=yes  integration_ok=yes
+
+Diagnosis script results (debug workload, ranks 2/4/8/16):
+
+  Config     Ranks   completed   integration_ok   last_stage
+  ---------  ------  ----------  ---------------  -----------
+  OFF        2       yes         yes              mpi_finalize
+  ON         2       yes         yes              mpi_finalize
+  OFF        4       yes         yes              mpi_finalize
+  ON         4       yes         yes              mpi_finalize
+  OFF        8       yes         yes              mpi_finalize
+  ON         8       yes         yes              mpi_finalize
+  OFF        16      yes         yes              mpi_finalize
+  ON         16      yes         yes              mpi_finalize
+
+Output files: benchmarks\debug_final_hang\ranks{2,4,8,16}_{off,on}_debug.txt
+
+
+VALIDATION FIELDS
+-----------------
+root_cause=Phase 24 conditional MPI_Barrier with locally-divergent event classification
+fixed_by=Unconditional MPI_Allreduce(MAX) on evt before sync_required decision
+all_off_runs_complete=yes
+all_on_runs_complete=yes
+high_pu_runs_complete=yes
+physics_unchanged=yes
+determinism_valid=yes
+integration_ok=yes
+build=clean

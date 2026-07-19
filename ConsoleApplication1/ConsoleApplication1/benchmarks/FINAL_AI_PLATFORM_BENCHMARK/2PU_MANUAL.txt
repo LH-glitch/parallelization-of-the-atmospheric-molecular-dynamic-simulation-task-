@@ -1,0 +1,151 @@
+OMP_NUM_THREADS_env=12
+omp_get_max_threads=12
+[DEBUG] domain_mode=0 auto_tune_hex=0
+
+=== CREATING GRID STRUCTURE ===
+Planet radius R = 50
+Atmosphere height H = 20
+Fine grid cell size = 2.5
+Scanning 57^3 = 185193 potential cells...
+Valid atmosphere cells: 65560
+Memory for cells: ~3585 KB
+Grid co-rotates with planet
+================================
+
+
+=== PARALLEL FORCES INITIALIZATION ===
+OpenMP threads: 12
+Grid cell size: 2.5
+Local force arrays memory: 13 MB
+======================================
+
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=100000.000
+[LB] total_predicted_load=110000.000
+[LB] predicted_rank_load min=54846.000 max=55154.000 avg=55000.000
+[LB] predicted_movers=42
+[LB] cross_rank_edges before=7 after=7 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=8 valid=yes
+[LB] rank=0 domains_owned=8 particles_owned=50144
+[LB_VALIDATE] rank=1 domains=8 valid=yes
+[LB] rank=1 domains_owned=8 particles_owned=49856
+
+=== INITIALIZING COARSE GRID ===
+Coarse factor: 5x
+Coarse cell size: 12.5
+Fine cells: 65560
+Coarse cells: 928
+Reduction: 70.6466x
+Coarse grid will be used for thermodynamics
+================================
+
+[VERIFY_START] actual_N=50000
+[VERIFY_START] actual_steps=1000
+[VERIFY_START] actual_total_particles_initialized=50000
+[VERIFY_START] actual_total_domains=16
+[VERIFY_START] actual_workload_enum=HEAVY
+[DIR_GHOST_CONFIG]
+filtering_enabled=no
+prediction_horizon_steps=3
+full_sync_interval_steps=10
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=27435.100 max=27564.900 avg=27500.000
+[LB] predicted_movers=231
+[LB] cross_rank_edges before=7 after=7 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=8 valid=yes
+[LB] rank=0 domains_owned=8 particles_owned=25072
+[LB_VALIDATE] rank=1 domains=8 valid=yes
+[LB] rank=1 domains_owned=8 particles_owned=24928
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=26616.700 max=28383.300 avg=27500.000
+[LB] predicted_movers=219
+[LB] cross_rank_edges before=7 after=10 reduction_percent=-42.857
+[LB_VALIDATE] rank=0 domains=7 valid=yes
+[LB] rank=0 domains_owned=7 particles_owned=25802
+[LB_VALIDATE] rank=1 domains=9 valid=yes
+[LB] rank=1 domains_owned=9 particles_owned=24198
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=26614.500 max=28385.500 avg=27500.000
+[LB] predicted_movers=585
+[LB] cross_rank_edges before=10 after=10 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=7 valid=yes
+[LB] rank=0 domains_owned=7 particles_owned=25805
+[LB_VALIDATE] rank=1 domains=9 valid=yes
+[LB] rank=1 domains_owned=9 particles_owned=24195
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=26614.500 max=28385.500 avg=27500.000
+[LB] predicted_movers=174
+[LB] cross_rank_edges before=10 after=10 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=7 valid=yes
+[LB] rank=0 domains_owned=7 particles_owned=25805
+[LB_VALIDATE] rank=1 domains=9 valid=yes
+[LB] rank=1 domains_owned=9 particles_owned=24195
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=26617.800 max=28382.200 avg=27500.000
+[LB] predicted_movers=279
+[LB] cross_rank_edges before=10 after=10 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=7 valid=yes
+[LB] rank=0 domains_owned=7 particles_owned=25806
+[LB_VALIDATE] rank=1 domains=9 valid=yes
+[LB] rank=1 domains_owned=9 particles_owned=24194
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=26622.200 max=28377.800 avg=27500.000
+[LB] predicted_movers=679
+[LB] cross_rank_edges before=10 after=10 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=7 valid=yes
+[LB] rank=0 domains_owned=7 particles_owned=25802
+[LB_VALIDATE] rank=1 domains=9 valid=yes
+[LB] rank=1 domains_owned=9 particles_owned=24198
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=26614.500 max=28385.500 avg=27500.000
+[LB] predicted_movers=255
+[LB] cross_rank_edges before=10 after=10 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=7 valid=yes
+[LB] rank=0 domains_owned=7 particles_owned=25798
+[LB_VALIDATE] rank=1 domains=9 valid=yes
+[LB] rank=1 domains_owned=9 particles_owned=24202
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=27435.100 max=27564.900 avg=27500.000
+[LB] predicted_movers=645
+[LB] cross_rank_edges before=10 after=7 reduction_percent=30.000
+[LB_VALIDATE] rank=0 domains=8 valid=yes
+[LB] rank=0 domains_owned=8 particles_owned=25069
+[LB_VALIDATE] rank=1 domains=8 valid=yes
+[LB] rank=1 domains_owned=8 particles_owned=24931
+[LB] topology_aware_active=yes fallback_to_stable_dynamic=no
+[LB] total_current_load=50000.000
+[LB] total_predicted_load=55000.000
+[LB] predicted_rank_load min=27424.100 max=27575.900 avg=27500.000
+[LB] predicted_movers=1101
+[LB] cross_rank_edges before=7 after=7 reduction_percent=0.000
+[LB_VALIDATE] rank=0 domains=8 valid=yes
+
+job aborted:
+[ranks] message
+
+[0] job terminated by the user
+
+[1] terminated
+
+---- error analysis -----
+
+[0] on DESKTOP-B5JPEF9
+ctrl-c was hit. job aborted by the user.
+
+---- error analysis -----

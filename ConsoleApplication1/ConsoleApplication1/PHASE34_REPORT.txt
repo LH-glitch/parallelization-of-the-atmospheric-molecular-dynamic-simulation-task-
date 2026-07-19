@@ -1,0 +1,149 @@
+PHASE 34 REPORT: AI Parameter Tuning Manager
+=============================================
+Build: clean (July 2026)
+Flags: --phase34, --ai-param-memory, --reset-ai-param-memory
+
+GOAL
+----
+Tune numeric parameters of existing phases 29-32 using a per-parameter
+epsilon-greedy multi-armed bandit. Instead of selecting WHICH phases to
+enable (Phase 33's job), Phase 34 selects the best numeric value for
+each of 16 tunable parameters. Learning persists across runs via CSV.
+
+DESIGN
+------
+Algorithm:       Epsilon-greedy bandit, independent per parameter
+Candidates:      3 fixed values per parameter (pre-defined safe ranges)
+Selection:       Explore (epsilon=0.30): pick least-tried candidate
+                 Exploit: pick candidate with highest avg_reward
+Timing:          Selected at startup (before step loop); reward computed at end
+Reward signal:   -(ghost_fraction*2 + migration_fraction*1.5 + sync_fraction*1 + load_cv*5)
+                 Penalize -10 if integration_ok fails (safety revert)
+Persistence:     ai_param_table.csv (CSV, rank 0 only, context-separated)
+MPI safety:      All ranks apply identical selections (Bcast from rank 0)
+
+TUNABLE PARAMETERS (16 total)
+------------------------------
+Phase 29 (Ghost Communication Scheduling):
+  phase29_max_interval        default=5   candidates={4, 5, 8}
+  phase29_min_interval        default=1   candidates={1, 2, 3}
+  phase29_safety_fraction     default=0.15 candidates={0.10, 0.15, 0.20}
+
+Phase 30 (Adaptive Ghost Region Size):
+  phase30_shrink_threshold    default=0.30 candidates={0.20, 0.30, 0.40}
+  phase30_expand_threshold    default=0.70 candidates={0.60, 0.70, 0.80}
+  phase30_safety_margin       default=0.50 candidates={0.30, 0.50, 0.70}
+  phase30_min_fraction_multiple default=0.50 candidates={0.40, 0.50, 0.60}
+
+Phase 31 (Receiver-Side Predictive Migration):
+  phase31_horizon_steps       default=3   candidates={2, 3, 5}
+  phase31_latency_fraction    default=0.15 candidates={0.10, 0.15, 0.20}
+
+Phase 31B (Adaptive Gaussian Migration):
+  phase31b_confidence_threshold default=0.80 candidates={0.60, 0.80, 0.90}
+  phase31b_feedback_interval  default=20  candidates={10, 20, 30}
+  phase31b_use_threshold      default=0.50 candidates={0.40, 0.50, 0.60}
+
+Phase 32 (Adaptive Hex Refinement):
+  phase32_coarsen_threshold   default=0.60 candidates={0.50, 0.60, 0.70}
+  phase32_cooldown_windows    default=3   candidates={2, 3, 5}
+  phase32_refine_windows_req  default=2   candidates={1, 2, 3}
+  phase32_confidence_min      default=0.70 candidates={0.60, 0.70, 0.80}
+
+NOT tuned by Phase 34 (already covered by Phase 33 actions 7-10):
+  phase32_refine_threshold (action 7), phase31b_horizon_min/max (actions 9/10)
+
+CSV FORMAT (ai_param_table.csv)
+--------------------------------
+context_key,pu_count,workload,np_bucket,phase,param_name,
+candidate_value,trials,avg_reward,best_reward,last_reward,selected_count
+
+Context key: pu{N}_wl{workload}_np{bucket}
+  N        = MPI world size
+  workload = hotspot_workload_type ("standard","hotspot","storm")
+  bucket   = 0=<1K, 1=1K-10K, 2=10K-100K, 3=100K+
+
+Only candidates with trials > 0 are written (sparse).
+On save: other-context rows preserved; our context rows replaced.
+
+STARTUP FLOW
+------------
+1. All ranks build p34_params_ with default stats (trials=0)
+2. Rank 0 reads ai_param_table.csv, loads matching context entries
+3. MPI_Bcast stats (n_params * 3 candidates * 5 fields = 240 doubles)
+4. All ranks apply epsilon-greedy selection to each of 16 parameters
+5. Selected values overwrite params fields before step loop starts
+
+END-OF-RUN FLOW
+---------------
+Rank 0:
+  1. Compute reward from timing fractions + load_cv
+  2. Update bandit stats for selected candidates (trials, avg_reward, best, last)
+  3. Re-read CSV to preserve other-context rows
+  4. Write merged CSV (header + other-context rows + our context's tried entries)
+5. Fill RunSummary fields for KB and output blocks
+
+CLI FLAGS
+---------
+--phase34              Enable AI parameter tuning
+--ai-param-memory      Load/save ai_param_table.csv for cross-run learning
+--reset-ai-param-memory Skip loading existing table (start fresh, then save)
+
+OUTPUT BLOCKS
+-------------
+[AI_PARAMETER_TUNING]
+  enabled, memory_loaded, parameters_considered, parameters_changed,
+  epsilon, reward, safe, memory_file, reset_mode
+
+[AI_PARAM_DECISION]  (one block per changed parameter)
+  phase, parameter, old_value, new_value, trials, avg_reward
+
+[AI_PARAMETER_VALIDATION]
+  integration_ok, determinism_valid, all_parameters_in_safe_range,
+  unsafe_reverts, ai_parameter_validation
+
+KNOWLEDGE BASE FIELDS (5 new, columns 127-132)
+-----------------------------------------------
+active_phase34, p34_params_considered, p34_params_changed,
+p34_memory_loaded, p34_unsafe_reverts
+
+VALIDATION RESULTS
+------------------
+Build: 0 errors, 33 warnings (all pre-existing C4267/C4244)
+
+2PU:  integration_ok=yes  safe=yes  parameters_considered=16
+      parameters_changed=15  unsafe_reverts=0  ai_parameter_validation=yes
+4PU:  integration_ok=yes  safe=yes  parameters_considered=16
+      parameters_changed=15  unsafe_reverts=0  ai_parameter_validation=yes
+8PU:  integration_ok=yes  safe=yes  parameters_considered=16
+      parameters_changed=15  unsafe_reverts=0  ai_parameter_validation=yes
+
+Cross-run persistence (2PU, --ai-param-memory):
+  Run 1: memory_loaded=no  → ai_param_table.csv created with 30 entries
+  Run 2: memory_loaded=yes → ai_param_table.csv updated with accumulated stats
+
+Sample ai_param_table.csv (after 2 runs, 2PU):
+  context_key,pu_count,workload,np_bucket,phase,param_name,...
+  pu2_wlstandard_np0,2,standard,0,p29,phase29_max_interval,4.0,1,-3.22,...
+  pu2_wlstandard_np0,2,standard,0,p29,phase29_max_interval,5.0,1,-3.20,...
+  ...
+
+HONEST ASSESSMENT
+-----------------
+parameters_changed=15 (not 16): phase29_min_interval default=1 matches
+candidate[0]=1 so the exploit selection for that parameter is a no-op
+(no value change even though a candidate is "selected").
+
+Reward is negative at debug scale (small N) because timing fractions
+and load_cv create a guaranteed negative signal. This is correct behavior:
+the bandit learns to prefer the candidate with the LEAST negative reward,
+which is the one producing the most efficient timing profile.
+
+All 16 parameters are independently tuned — one bandit arm per candidate
+per parameter. Confidence grows as more runs accumulate stats.
+
+Phase 34 is additive to Phases 29-32: those phases still need their own
+flags (--phase29, --phase30, etc.) to be active. Phase 34 just tunes
+their parameters. If no phase29-32 flags are given, the parameter changes
+are still applied to params but have no runtime effect (since those phases
+are off). This is safe and by design.

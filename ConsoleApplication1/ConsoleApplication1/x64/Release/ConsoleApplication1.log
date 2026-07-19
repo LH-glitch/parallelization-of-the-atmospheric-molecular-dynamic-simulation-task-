@@ -1,0 +1,19 @@
+﻿  simulation.cpp
+C:\Users\workstation6\source\repos\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\ConsoleApplication1\simulation.cpp(286,19): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\workstation6\source\repos\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\ConsoleApplication1\simulation.cpp(341,11): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\workstation6\source\repos\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\ConsoleApplication1\simulation.cpp(700,11): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\workstation6\source\repos\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\ConsoleApplication1\simulation.cpp(850,11): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\workstation6\source\repos\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\ConsoleApplication1\simulation.cpp(941,11): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\workstation6\source\repos\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\ConsoleApplication1\simulation.cpp(1053,11): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\workstation6\source\repos\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\ConsoleApplication1\simulation.cpp(1085,12): warning C4566: character represented by universal-character-name '\u2192' cannot be represented in the current code page (1252)
+C:\Users\workstation6\source\repos\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\ConsoleApplication1\simulation.cpp(1132,11): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\workstation6\source\repos\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\ConsoleApplication1\simulation.cpp(1200,11): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+C:\Users\workstation6\source\repos\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\ConsoleApplication1\simulation.cpp(1298,11): warning C4267: 'initializing': conversion from 'size_t' to 'int', possible loss of data
+  Generating code
+  71 of 2479 functions ( 2.9%) were compiled, the rest were copied from previous compilation.
+    0 functions were new in current compilation
+    95 functions had inline decision re-evaluated but remain unchanged
+  Finished generating code
+  ConsoleApplication1.vcxproj -> C:\Users\workstation6\source\repos\Gaz_cl4_BalancedEnergy2\ConsoleApplication1\x64\Release\ConsoleApplication1.exe
+  'pwsh.exe' is not recognized as an internal or external command,
+  operable program or batch file.
