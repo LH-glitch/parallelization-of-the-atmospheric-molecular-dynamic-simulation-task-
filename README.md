@@ -49,3 +49,12 @@ The best tested configuration on the development computer was:
 8 MPI processes x 2 OpenMP threads
 
 This project is a research-oriented HPC prototype. Performance depends on hardware, workload and MPI configuration.
+
+## Copyright and Usage
+
+Copyright © 2026 Loay Khdere and Mohamed Yasen.
+All rights reserved.
+
+This repository is provided for academic evaluation.
+No permission is granted to copy, redistribute, modify,
+or submit this work as another person's work.
