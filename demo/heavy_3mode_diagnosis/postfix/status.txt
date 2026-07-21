@@ -1,0 +1,12 @@
+﻿START 2026-07-20T08:50:01.5713572-07:00
+STAGE ModeC_cold_postfix START 2026-07-20T08:50:01.5855034-07:00
+STAGE ModeC_cold_postfix END 2026-07-20T08:50:49.9652697-07:00 wall_clock_s=48.37224 completed=True
+STAGE ModeC_learned_postfix START 2026-07-20T08:50:49.9726609-07:00
+STAGE ModeC_learned_postfix END 2026-07-20T08:51:32.2903780-07:00 wall_clock_s=42.3070413 completed=True
+STAGE ModeC_frozen_postfix_rep1 START 2026-07-20T08:51:32.2966321-07:00
+STAGE ModeC_frozen_postfix_rep1 END 2026-07-20T08:52:10.4402446-07:00 wall_clock_s=38.1395744 completed=True
+STAGE ModeC_frozen_postfix_rep2 START 2026-07-20T08:52:10.4443032-07:00
+STAGE ModeC_frozen_postfix_rep2 END 2026-07-20T08:52:50.0329549-07:00 wall_clock_s=39.5814858 completed=True
+STAGE ModeC_frozen_postfix_rep3 START 2026-07-20T08:52:50.0329549-07:00
+STAGE ModeC_frozen_postfix_rep3 END 2026-07-20T08:53:30.7178353-07:00 wall_clock_s=40.6770493 completed=True
+ALL STAGES DONE 2026-07-20T08:53:30.7204069-07:00

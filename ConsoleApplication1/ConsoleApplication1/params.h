@@ -213,6 +213,16 @@ struct Params {
     // the same rank count and thread count confirm bit-reproducibility.
     bool determinism_check = false;
 
+    // Task 8, Part 6: opt-in, diagnostic-only per-step physical-state
+    // checksum (reuses Simulation::compute_local_state_checksum(), the same
+    // function that produces initial_state_checksum/[DETERMINISM]'s final
+    // checksums, called once per step instead of only at start/end). Off by
+    // default -- zero cost to production runs. Used to find the first step
+    // at which two configurations' physical trajectories diverge, without
+    // requiring full per-step checkpoint files.
+    bool diagnostic_step_checksum = false;
+    int  diagnostic_step_checksum_interval = 1; // print every Nth step when enabled
+
     // ==================== HIERARCHICAL GLOBAL SYNC (Phase 5) ====================
     // When true, replaces flat MPI_Allreduce for the per-step diagnostic aggregation
     // with a two-level reduction: local intra-group reduce → leader allreduce → bcast.
@@ -311,6 +321,14 @@ struct Params {
     int    phase29_max_interval              = 5;    // max steps between ghost exchanges
     int    phase29_min_interval              = 1;    // minimum interval (always >= 1)
     int    phase29_stable_windows_to_grow    = 3;    // consecutive stable intervals before growing
+
+    // Task 9 Part 4: ablation-only override to pin Phase 29's interval at a
+    // fixed value (e.g. 1 = an exchange every step) and, when set, exclude
+    // phase29_max_interval/min_interval from RuntimeAIManager's tunable
+    // parameter set so Phase 34 cannot retune them away from the pinned
+    // value. Used only to decompose the measured speedup into Phase 29's
+    // own contribution; off by default, no effect on any normal run.
+    bool   phase29_hold_interval              = false;
 
     // ==================== Phase 30: Adaptive Ghost Region Size ====================
     // Controls HOW WIDE the ghost zone is per domain, based on boundary particle velocities.

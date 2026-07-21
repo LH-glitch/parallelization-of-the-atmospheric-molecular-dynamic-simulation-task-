@@ -124,6 +124,33 @@ bool parse_determinism_check_arg(int argc, char** argv) {
     return false;
 }
 
+// Task 8, Part 6: opt-in per-step diagnostic checksum (see params.h).
+bool parse_diagnostic_step_checksum_arg(int argc, char** argv) {
+    for (int i = 1; i < argc; ++i) {
+        if (std::string(argv[i]) == "--diagnostic-step-checksum") return true;
+    }
+    return false;
+}
+int parse_diagnostic_step_checksum_interval_arg(int argc, char** argv) {
+    for (int i = 1; i < argc - 1; ++i) {
+        if (std::string(argv[i]) == "--diagnostic-step-checksum-interval") {
+            try { return std::max(1, std::stoi(argv[i + 1])); } catch (...) { return 1; }
+        }
+    }
+    return 1;
+}
+
+// Task 9, Part 4: ablation-only override to pin Phase 29's interval (see
+// params.h phase29_hold_interval). -1 means "not requested".
+int parse_phase29_hold_interval_arg(int argc, char** argv) {
+    for (int i = 1; i < argc - 1; ++i) {
+        if (std::string(argv[i]) == "--phase29-hold-interval") {
+            try { return std::max(1, std::stoi(argv[i + 1])); } catch (...) { return -1; }
+        }
+    }
+    return -1;
+}
+
 bool parse_auto_hex_arg(int argc, char** argv) {
     for (int i = 1; i < argc; ++i) {
         if (std::string(argv[i]) == "--auto-hex") return true;
@@ -1342,6 +1369,16 @@ int main(int argc, char** argv) {
 
     params.summary_only      = summary_only_early;
     params.determinism_check = parse_determinism_check_arg(argc, argv);
+    params.diagnostic_step_checksum = parse_diagnostic_step_checksum_arg(argc, argv);
+    params.diagnostic_step_checksum_interval = parse_diagnostic_step_checksum_interval_arg(argc, argv);
+    {
+        const int p29_hold = parse_phase29_hold_interval_arg(argc, argv);
+        if (p29_hold > 0) {
+            params.phase29_hold_interval = true;
+            params.phase29_max_interval  = p29_hold;
+            params.phase29_min_interval  = p29_hold;
+        }
+    }
     params.phase4_alignment_threshold =
         parse_phase4_threshold_arg(argc, argv, params.phase4_alignment_threshold);
     params.phase4_boundary_safety_margin =
@@ -3132,11 +3169,18 @@ int main(int argc, char** argv) {
         }
 
         // ─── [AI_PU_ADVICE] ───────────────────────────────────────────────────
+        // Task 9 Part 7: {2,4,8,16} were illustrative report rows only, not a
+        // rank-count ceiling (pu_advice() itself takes any pu_count). Add the
+        // ACTUAL configured world_size so this diagnostic stays useful above
+        // 16 ranks instead of silently omitting the real run's PU count.
         {
-            static const int pu_counts[] = { 2, 4, 8, 16 };
+            std::vector<int> pu_counts_v = { 2, 4, 8, 16 };
+            if (std::find(pu_counts_v.begin(), pu_counts_v.end(), world_size) == pu_counts_v.end()) {
+                pu_counts_v.push_back(world_size);
+            }
             std::cout << std::endl;
             std::cout << "[AI_PU_ADVICE]" << std::endl;
-            for (int pu : pu_counts) {
+            for (int pu : pu_counts_v) {
                 const auto adv = advisor.pu_advice(pu);
                 std::cout << "pu_count="          << pu                      << std::endl;
                 std::cout << "recommended_phase=" << adv.recommended_phase   << std::endl;

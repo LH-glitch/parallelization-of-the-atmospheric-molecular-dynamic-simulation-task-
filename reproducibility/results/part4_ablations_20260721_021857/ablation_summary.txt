@@ -1,0 +1,35 @@
+﻿PART 4 ABLATION SUMMARY
+date_time=2026-07-21T02:36:42.4498474-07:00
+executable_sha256=4499297060029EC9847CB866406C43447CBE0AFE3DFFEBDC636BE4243193A0A4
+git_commit=d164020c9f7c4354bdd0b8fdf3846008c5c85f91
+
+--- 1_B_no29 ---
+n=3 mean=131.367 median=144.831 min=80.574 max=168.697 stddev=45.578 cv_pct=34.7
+B_no29_rep1 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+B_no29_rep2 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+B_no29_rep3 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+--- 2_B_with29_no35 ---
+n=3 mean=41.467 median=41.572 min=40.653 max=42.176 stddev=0.767 cv_pct=1.85
+B_with29_no35_rep1 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+B_with29_no35_rep2 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+B_with29_no35_rep3 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+--- 3_B_with29and35 ---
+n=3 mean=42.101 median=42.13 min=41.191 max=42.981 stddev=0.896 cv_pct=2.13
+B_with29and35_rep1 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+B_with29and35_rep2 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+B_with29and35_rep3 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+--- 4_AI_full ---
+n=3 mean=38.916 median=38.922 min=38.591 max=39.236 stddev=0.323 cv_pct=0.83
+AI_full_rep1 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+AI_full_rep2 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+AI_full_rep3 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+--- 5_AI_p29held1 ---
+n=3 mean=53.847 median=53.873 min=53.705 max=53.963 stddev=0.131 cv_pct=0.24
+AI_p29held1_rep1 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+AI_p29held1_rep2 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+AI_p29held1_rep3 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+--- 6_AI_no35 ---
+n=3 mean=38.762 median=38.637 min=38.634 max=39.014 stddev=0.218 cv_pct=0.56
+AI_no35_rep1 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+AI_no35_rep2 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0
+AI_no35_rep3 integration_ok=yes physics_unchanged=yes rank_consistency_failures=0

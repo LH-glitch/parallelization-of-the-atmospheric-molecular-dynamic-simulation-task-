@@ -732,6 +732,37 @@ void Simulation::run() {
         current_time = current_step * params.dt;
         print_ghost_step_trace("post_step");
 
+        // Task 8, Part 6: opt-in per-step diagnostic checksum. Gated behind
+        // --diagnostic-step-checksum so production (default-off) runs pay
+        // zero cost beyond this one boolean check. Reuses the SAME
+        // compute_local_state_checksum() function used for initial_state_
+        // checksum and the final [DETERMINISM] block, so a per-step value
+        // is directly comparable to those without a separate formula to
+        // keep in sync.
+        if (params.diagnostic_step_checksum &&
+            (current_step % std::max(1, params.diagnostic_step_checksum_interval) == 0)) {
+            const StateChecksumLocal local_ck = compute_local_state_checksum();
+            double g_pos = local_ck.sum_pos, g_vel = local_ck.sum_vel, g_kin = local_ck.sum_kin;
+            uint64_t g_dom = local_ck.xor_domain;
+            if (mpi_world_size > 1) {
+                MPI_Reduce(&local_ck.sum_pos,    &g_pos, 1, MPI_DOUBLE,   MPI_SUM,  0, MPI_COMM_WORLD);
+                MPI_Reduce(&local_ck.sum_vel,    &g_vel, 1, MPI_DOUBLE,   MPI_SUM,  0, MPI_COMM_WORLD);
+                MPI_Reduce(&local_ck.sum_kin,    &g_kin, 1, MPI_DOUBLE,   MPI_SUM,  0, MPI_COMM_WORLD);
+                MPI_Reduce(&local_ck.xor_domain, &g_dom, 1, MPI_UINT64_T, MPI_BXOR, 0, MPI_COMM_WORLD);
+            }
+            if (mpi_rank == 0) {
+                uint64_t hp, hv, hk;
+                std::memcpy(&hp, &g_pos, sizeof(uint64_t));
+                std::memcpy(&hv, &g_vel, sizeof(uint64_t));
+                std::memcpy(&hk, &g_kin, sizeof(uint64_t));
+                std::cout << "[STEP_CHECKSUM] step=" << current_step
+                          << std::hex << std::uppercase
+                          << " pos=0x" << hp << " vel=0x" << hv
+                          << " dom=0x" << g_dom << " energy=0x" << hk
+                          << std::dec << std::endl;
+            }
+        }
+
         // Phase 9: real-time optimization strategy controller — evaluate every N steps.
         if (params.enable_phase9) {
             const bool is_p9_eval = (p9_last_eval_step_ < 0 ||
@@ -3145,7 +3176,7 @@ void Simulation::run() {
             std::cout << "[GHOST_WAIT_BREAKDOWN]" << std::endl;
             std::cout << "mpi_world_size=" << mpi_world_size << std::endl;
             std::cout << "ghost_exchange_total_s=" << ghost_total_g_sum << " (global sum, matches ghost_exchange_total_s in RUNTIME_COMPONENT_BREAKDOWN)" << std::endl;
-            std::cout << "active_ghost_path=" << (phase35_actually_active ? "phase35_nonblocking_overlap" : "legacy_blocking_sendrecv") << " (Phase 35 is an AI-controllable feature flag; disabled by the AI manager under the full Phase 34 stack in this configuration)" << std::endl;
+            std::cout << "active_ghost_path=" << (phase35_actually_active ? "phase35_nonblocking_overlap" : "legacy_blocking_sendrecv") << " (Phase 35 is an AI-controllable feature flag, bit 9 of the RuntimeAIManager combo mask; its actual runtime state reflects the current combo mask, which the AI may legitimately change -- see [RUNTIME_AI_MANAGER_SUMMARY] for whether/why)" << std::endl;
             std::cout << "mpi_wait_time_s=" << ghost_wait_g_sum << " (combined: MPI_Waitall [Phase 35 path, if active] + MPI_Sendrecv [legacy blocking path, if active] -- only one path is active per run)" << std::endl;
             std::cout << "mpi_wait_time_phase35_waitall_s=" << ghost_p35_wait_g_sum << std::endl;
             std::cout << "mpi_wait_time_legacy_sendrecv_s=" << ghost_blocking_wait_g_sum << std::endl;
@@ -5946,6 +5977,51 @@ void Simulation::runtime_ai_manager_bind() {
     runtime_ai_manager_.bind_phase_flag(9, &params.enable_phase35);
     runtime_ai_manager_.bind_combo_state(&p37_current_combo_);
 
+    // Task 8 fix (Problem: Phase 35 -- and every other combo-tracked phase --
+    // silently disabled under the AI stack). Root cause: p37_current_combo_
+    // (the ONLY backing store for RuntimeAIManager::apply_decision_plan()'s
+    // combo-mask write-back, which unconditionally overwrites ALL 10 bound
+    // phase flags from *combo_state_ptr_ on every apply) defaults to 0 and
+    // was previously seeded from the real CLI-requested phase flags only
+    // inside Phase 37's own one-time init block, itself gated on
+    // params.enable_phase37 and only reachable from inside integrate_step()
+    // (i.e. at step 1, inside the main loop). Phase 34 submits its
+    // parameter-tuning recommendations and calls
+    // process_and_apply_recommendations(0) BEFORE the step loop even starts
+    // (see Phase 34 pre-loop init) -- so whenever Phase 34 is active (with or
+    // without Phase 37), the FIRST-ever apply_decision_plan() call reads an
+    // UNSEEDED previous_combo_mask of 0 and writes phase_flag_ptrs_[bit]=false
+    // for every one of the 10 combo-tracked phases (Phase 8/12/23/27/29/30/
+    // 31/31b/32/35), REGARDLESS of what the user actually requested on the
+    // CLI -- silently reverting those phases to disabled for the rest of the
+    // run (Phase 37's later, step-1 seeding only rewrites the shadow variable
+    // p37_current_combo_ itself, not params.enable_phaseXX, so it does not
+    // undo the damage; params.enable_phaseXX only gets corrected by a LATER
+    // apply_decision_plan() call, if and when one happens to re-assert that
+    // bit). Fix: seed p37_current_combo_ from the CURRENT (CLI-requested)
+    // params state HERE, unconditionally, in the constructor-time bind
+    // function -- guaranteed to run before ANY phase's init code and
+    // therefore before any possible apply_decision_plan() call, regardless
+    // of which AI phases are enabled or in what order they initialize. This
+    // does not change any AI decision, reward, or learning behavior -- it
+    // only ensures the AI manager's bookkeeping of "what is currently
+    // enabled" starts from the true requested configuration instead of a
+    // stale zero default.
+    {
+        uint32_t init_combo = 0;
+        if (params.enable_phase8)   init_combo |= (1u << 0);
+        if (params.enable_phase12)  init_combo |= (1u << 1);
+        if (params.enable_phase23)  init_combo |= (1u << 2);
+        if (params.enable_phase27)  init_combo |= (1u << 3);
+        if (params.enable_phase29)  init_combo |= (1u << 4);
+        if (params.enable_phase30)  init_combo |= (1u << 5);
+        if (params.enable_phase31)  init_combo |= (1u << 6);
+        if (params.enable_phase31b) init_combo |= (1u << 7);
+        if (params.enable_phase32)  init_combo |= (1u << 8);
+        if (params.enable_phase35)  init_combo |= (1u << 9);
+        p37_current_combo_ = init_combo;
+    }
+
     auto bind_int = [&](ParamId id, int* p, double lo, double hi) {
         ParamAccessor a; a.id = id; a.is_int = true; a.iptr = p; a.min_v = lo; a.max_v = hi;
         runtime_ai_manager_.bind_param(a);
@@ -5956,8 +6032,14 @@ void Simulation::runtime_ai_manager_bind() {
     };
     // Bounds for the 16 Phase-34-owned parameters: min/max of their existing
     // 3-candidate arrays (see the pre-refactor p34_params_ initialization).
-    bind_int(ParamId::Phase29MaxInterval,          &params.phase29_max_interval,          4.0, 8.0);
-    bind_int(ParamId::Phase29MinInterval,          &params.phase29_min_interval,          1.0, 3.0);
+    // Task 9 Part 4: when phase29_hold_interval is set (ablation-only CLI
+    // override), skip binding these two so Phase 34 has no accessor for
+    // them and can never retune Phase 29's interval away from the pinned
+    // value passed on the command line.
+    if (!params.phase29_hold_interval) {
+        bind_int(ParamId::Phase29MaxInterval,          &params.phase29_max_interval,          4.0, 8.0);
+        bind_int(ParamId::Phase29MinInterval,          &params.phase29_min_interval,          1.0, 3.0);
+    }
     bind_dbl(ParamId::Phase29SafetyFraction,       &params.phase29_safety_fraction,       0.10, 0.20);
     bind_dbl(ParamId::Phase30ShrinkThreshold,      &params.phase30_shrink_threshold,      0.20, 0.40);
     bind_dbl(ParamId::Phase30ExpandThreshold,      &params.phase30_expand_threshold,      0.60, 0.80);
@@ -9690,6 +9772,20 @@ void Simulation::integrate_step() {
                                   + (1.0 - std::min(1.0, load_cv37)) * 10.0;
             const double reward37 = eff37 + 15.0 - acnt37 * 0.5;
 
+            // Task 8, Part 7: measured wall-clock window duration -- the basis
+            // for the noise-aware safeguard below. Reuses g_total37 (already
+            // computed above by the bottleneck classifier block): the
+            // Allreduce-SUM-then-averaged, GLOBALLY CONSISTENT window
+            // duration, identical on every rank by construction -- NOT the
+            // rank-local dt37 -- per Part 7's explicit "use globally
+            // consistent metrics" requirement, and to avoid reintroducing
+            // the exact per-rank-local-timing-driven divergence mechanism
+            // this project's Task 7 audit already root-caused and fixed the
+            // validation semantics for elsewhere (Phase 33's state
+            // discretization). This is the direct, measured cost of this
+            // window (not the synthetic reward score).
+            const double window_wallclock_s37 = g_total37;
+
             // Update timing snapshots for next window
             p37_snap_ghost_s_ = timing_ghost_exchange_s;
             p37_snap_mig_s_   = timing_migration_exchange_s;
@@ -9702,6 +9798,7 @@ void Simulation::integrate_step() {
             if (reward37 > p37_last_good_reward_) {
                 p37_last_good_reward_  = reward37;
                 p37_last_good_combo_   = p37_current_combo_;
+                p37_last_good_window_time_s_ = window_wallclock_s37;
                 p37_consecutive_worse_ = 0;
             } else if (prev_wr37 > -1.0e29) {
                 const double base37    = (std::abs(prev_wr37) > 1e-9) ? prev_wr37 : 1.0;
@@ -9710,6 +9807,37 @@ void Simulation::integrate_step() {
                 else                    p37_consecutive_worse_ = 0;
             }
             p37_prev_window_reward_ = reward37;
+
+            // Task 8, Part 7: NO-REGRESSION SAFEGUARD -- an ADDITIONAL,
+            // independent rollback trigger alongside the pre-existing
+            // reward-decline one above. Fires when THIS window's directly
+            // measured wall-clock cost is worse than the last validated-good
+            // configuration's measured wall-clock cost by more than the
+            // measured-noise threshold (p37_noise_threshold_fraction_, ~3x
+            // the empirically observed control-run CV -- see the member
+            // declaration comment in simulation.h for the measurement this
+            // is derived from). Conditions, mapped to Part 7's checklist:
+            //   - warm-up: only evaluated once a good baseline window has
+            //     actually been measured (p37_last_good_window_time_s_ > 0);
+            //     the very first window always establishes the baseline
+            //     rather than being judged against one.
+            //   - compares against the CURRENTLY BEST VALIDATED
+            //     configuration (p37_last_good_window_time_s_), not merely
+            //     the immediately preceding window.
+            //   - uses the SAME globally-consistent timing_total_step_s that
+            //     already feeds every other window computation in this
+            //     block (Allreduced/rank-consistent by construction -- see
+            //     the classifier block above).
+            //   - anti-oscillation: will not fire twice in a row for the
+            //     same "moving away from" combo (p37_last_wallclock_rollback_from_).
+            bool did_regression_rollback37 = false;
+            if (p37_last_good_window_time_s_ > 0.0 &&
+                window_wallclock_s37 > p37_last_good_window_time_s_ * (1.0 + p37_noise_threshold_fraction_) &&
+                p37_current_combo_ != p37_last_good_combo_ &&
+                p37_current_combo_ != p37_last_wallclock_rollback_from_) {
+                did_regression_rollback37 = true;
+                p37_last_wallclock_rollback_from_ = p37_current_combo_;
+            }
 
             // Rollback check: only bookkeeping counters are written directly here
             // (p37_consecutive_worse_/p37_rollbacks_ are not runtime-controlled
@@ -9721,7 +9849,7 @@ void Simulation::integrate_step() {
             // applied last window's recommendation yet at the time this runs.
             const uint32_t prev_combo37 = p37_current_combo_;
             bool did_rollback37 = false;
-            if (p37_consecutive_worse_ >= params.p37_rollback_threshold
+            if ((p37_consecutive_worse_ >= params.p37_rollback_threshold || did_regression_rollback37)
                 && p37_current_combo_ != p37_last_good_combo_) {
                 p37_consecutive_worse_ = 0;
                 ++p37_rollbacks_;
@@ -9768,7 +9896,13 @@ void Simulation::integrate_step() {
 
             if (did_rollback37) {
                 action37 = "ROLLBACK";
-                reason37 = "consecutive_worse_windows";
+                // Task 8, Part 7: record WHICH safeguard fired (Part 7's
+                // "record why a proposal was rejected, retained or rolled
+                // back" requirement) -- the two triggers are independent and
+                // either can fire alone.
+                reason37 = did_regression_rollback37
+                    ? "measured_wallclock_regression_exceeds_noise_threshold"
+                    : "consecutive_worse_windows";
             } else if (found_better37 && best37_mask != p37_rollback_target) {
                 action37 = "SWITCH_COMBO";
                 reason37 = "higher_avg_reward_in_table";

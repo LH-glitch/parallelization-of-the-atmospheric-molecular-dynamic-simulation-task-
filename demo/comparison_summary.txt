@@ -1,0 +1,27 @@
+﻿SELF-OPTIMIZING DISTRIBUTED SIMULATION PLATFORM
+NORMAL VS OPTIMIZED AI DEMO
+
+Configuration:
+MPI processes=4
+OpenMP threads per process=4
+Total software threads=16
+Particles=50000
+Steps=1000
+Fixed domains=512
+Seed=42
+
+Normal baseline wall-clock_s=88.075
+Optimized AI wall-clock_s=96.96
+Wall-clock difference_s=-8.885
+Wall-clock improvement_percent=-10.09
+
+Normal baseline simulation_s=87.131
+Optimized AI simulation_s=95.531
+Simulation difference_s=-8.399
+Simulation improvement_percent=-9.64
+
+Positive improvement means optimized AI was faster.
+Negative improvement means optimized AI was slower in this short demo.
+
+Normal exit_code=0
+Optimized exit_code=0

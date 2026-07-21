@@ -1148,6 +1148,33 @@ private:
     double   p37_snap_sync_s_          = 0.0;
     double   p37_snap_total_s_         = 0.0;
 
+    // Task 8, Part 7: measured-noise-aware no-regression safeguard.
+    // p37_last_good_window_time_s_ tracks the per-window WALL-CLOCK duration
+    // (timing_total_step_s delta) of the last combo state that produced a
+    // new-best reward -- i.e. the "currently best validated configuration"'s
+    // measured, directly-observed cost, independent of the synthetic reward
+    // score. p37_noise_threshold_fraction_ is NOT an invented constant: it is
+    // set from Task 8's own repeated-control-run measurements (Mode A
+    // "everything off" and Mode B "manual solutions, no AI", each run 3x
+    // under identical seed/config/hardware -- see demo/heavy_3mode_diagnosis
+    // and the Task 8 final report, Section 4/12) which showed coefficient of
+    // variation (stddev/mean) of ~1.00% (Mode A) and ~0.72% (Mode B) in
+    // simulation_s across repeats. A 3x-CV margin (~3%) is used as a
+    // conventional, documented "well above the measured noise floor" safety
+    // multiplier (analogous to a 3-sigma rule) so the safeguard does not
+    // false-positive on ordinary OS/MPI scheduling jitter, while still being
+    // far more sensitive than the pre-existing 10% reward-decline threshold
+    // (see p37_consecutive_worse_ below) alone would allow.
+    double   p37_last_good_window_time_s_ = -1.0;
+    double   p37_noise_threshold_fraction_ = 0.03;
+    // Prevents oscillation (Part 7: "prevent repeated switching between two
+    // configurations"): once a wall-clock-triggered rollback has fired for a
+    // given combo mask, that mask is not eligible to trigger another
+    // wall-clock rollback again until a new distinct combo has been tried
+    // (tracked by remembering which mask the last such rollback moved away
+    // from).
+    uint32_t p37_last_wallclock_rollback_from_ = 0xFFFFFFFFu;
+
     // Shared AI decision gate (see ai_decision_gate.h). One instance shared by
     // both Phase 33 and Phase 37 -- see AIDecisionGateState's own comment for
     // why it must not be duplicated per source phase.

@@ -1,0 +1,18 @@
+﻿QUICK VALIDATION SUMMARY
+date_time=2026-07-21T03:07:01.7514916-07:00
+executable_sha256=4499297060029EC9847CB866406C43447CBE0AFE3DFFEBDC636BE4243193A0A4
+git_commit=d164020c9f7c4354bdd0b8fdf3846008c5c85f91
+command=mpiexec -n 2 "C:\Users\MSI\Desktop\WeatherAppPlatformC++\Gaz_cl4_BalancedEnergy2\reproducibility\quick_validation\20260721_030700\quick_check\ConsoleApplication1.exe" --fixed-domains 16 --workload debug --threads 2 --seed 42 --determinism-check --summary-only
+exit_code=0
+wallclock_s=1.003
+--- validation markers ---
+integration_ok=yes
+determinism_valid=yes
+runtime_ai_manager_validation=
+rank_consistency_failures=
+physics_unchanged=yes
+illegal_runtime_flag_writes=
+illegal_runtime_parameter_writes=
+duplicate_applications=
+--- overall result ---
+PASS_FAIL=PASS

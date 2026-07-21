@@ -1,0 +1,16 @@
+﻿HEAVY 3-MODE REPRODUCTION SUMMARY
+date_time=2026-07-20T16:35:35.3525395-07:00
+executable_sha256=C6D18C4496415DF5FC595067A5AF687A6014C042E0C165846B1B904DB8D51671
+git_commit=d164020c9f7c4354bdd0b8fdf3846008c5c85f91 dirty=yes
+PUs=4 ThreadsPerRank=4 workload=heavy domains=512 seed=42 repetitions=5
+
+--- Mode Off ---
+n=5 mean=84.235 median=84.376 min=83.23 max=85.504 stddev=0.957 cv_pct=1.14 ci95=[83.397, 85.074]
+--- Mode Manual ---
+n=5 mean=44.982 median=44.591 min=43.411 max=46.425 stddev=1.328 cv_pct=2.95 ci95=[43.817, 46.146]
+--- Mode AI ---
+n=5 mean=47.889 median=48.161 min=45.993 max=49.195 stddev=1.198 cv_pct=2.5 ci95=[46.839, 48.939]
+
+manual_vs_off_pct=46.6
+ai_vs_manual_pct=-6.46
+ai_vs_off_pct=43.15

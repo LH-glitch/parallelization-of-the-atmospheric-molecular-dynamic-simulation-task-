@@ -52,3 +52,24 @@ ConsoleApplication1/x64/Release/output/
 ConsoleApplication1/x64/Release/frame_*.json
 ConsoleApplication1/x64/Release/checkpoint.json
 ConsoleApplication1/x64/Release/cell_anomaly.dat
+
+# Task 9 reproducibility package: keep the scripts, reports, and each run's
+# output.txt/summary.txt (the raw evidence every claim in
+# FINAL_REPRODUCIBILITY_REPORT.txt is backed by), but exclude the bulky,
+# fully-reproducible-on-demand artifacts each isolated run directory copies
+# alongside its evidence -- the executable copy itself, per-run AI-memory
+# CSV state, and checkpoint/frame JSON dumps.
+reproducibility/results/**/ConsoleApplication1.exe
+reproducibility/results/**/output_rank0/
+reproducibility/quick_validation/**/ConsoleApplication1.exe
+reproducibility/quick_validation/**/output_rank0/
+reproducibility/machine_info/
+reproducibility/multi_node_templates/
+reproducibility/_writetest/
+reproducibility/*_launch.log
+
+# Task 8/9 demo run artifacts: reproducible outputs of run_heavy_3mode_demo.ps1
+# / run_heavy_3mode_diagnosis.ps1 / run_heavy_modeC_postfix.ps1, not source.
+demo/heavy_3mode_diagnosis/frozen_snapshot/
+demo/heavy_3mode_diagnosis/postfix/frozen_snapshot/
+demo/*_launch.log

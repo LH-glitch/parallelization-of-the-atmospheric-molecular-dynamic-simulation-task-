@@ -1,0 +1,5 @@
+ModeC_cold_postfix wall_clock_s=48.37224
+ModeC_learned_postfix wall_clock_s=42.3070413
+ModeC_frozen_postfix_rep1 wall_clock_s=38.1395744
+ModeC_frozen_postfix_rep2 wall_clock_s=39.5814858
+ModeC_frozen_postfix_rep3 wall_clock_s=40.6770493

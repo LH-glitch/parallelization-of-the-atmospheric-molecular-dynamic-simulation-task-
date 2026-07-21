@@ -1,0 +1,11 @@
+ModeA_rep1 wall_clock_s=85.0012075
+ModeA_rep2 wall_clock_s=83.4148339
+ModeA_rep3 wall_clock_s=82.6899596
+ModeB_rep1 wall_clock_s=83.0815185
+ModeB_rep2 wall_clock_s=83.2804639
+ModeB_rep3 wall_clock_s=81.8002469
+ModeC_cold wall_clock_s=82.4297161
+ModeC_learned wall_clock_s=80.8293524
+ModeC_frozen_rep1 wall_clock_s=83.6743869
+ModeC_frozen_rep2 wall_clock_s=83.1733824
+ModeC_frozen_rep3 wall_clock_s=82.5960991
