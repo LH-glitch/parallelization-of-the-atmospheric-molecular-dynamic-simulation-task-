@@ -6,16 +6,16 @@ Configuration (identical across all 3 modes):
 MPI processes=4  OpenMP threads per process=4  Total software threads=16
 Particles=50000  Steps=1000  Fixed domains=512 (16 x 32)  Seed=42
 
-Mode 1 (everything off)      simulation_s=79.714  wall_clock_s=80.519
-Mode 2 (manual, no AI)       simulation_s=39.348  wall_clock_s=40.197
-Mode 3 (manual + full AI)    simulation_s=42.764  wall_clock_s=43.69
+Mode 1 (everything off)      simulation_s=83.082  wall_clock_s=84.262
+Mode 2 (manual, no AI)       simulation_s=41.896  wall_clock_s=43.071
+Mode 3 (manual + full AI)    simulation_s=46.334  wall_clock_s=47.964
 
 Benefit of manual solutions vs everything off (Mode 2 vs Mode 1):
-  50.64% (positive = manual solutions faster)
+  49.57% (positive = manual solutions faster)
 Benefit/cost of AI vs manual solutions (Mode 3 vs Mode 2):
-  -8.68% (positive = AI faster than manual-only)
+  -10.59% (positive = AI faster than manual-only)
 Total benefit of full AI vs everything off (Mode 3 vs Mode 1):
-  46.35% (positive = full AI faster than baseline)
+  44.23% (positive = full AI faster than baseline)
 
 NOTE: this is a SINGLE run per mode, for demo purposes only. Do not
 treat these exact percentages as statistically proven -- see
