@@ -1,26 +1,42 @@
 ﻿SELF-OPTIMIZING DISTRIBUTED SIMULATION PLATFORM
-THREE-MODE COMPARISON DEMO (corrected -- see Task 8 final report
-for the single-run 'normal vs optimized' regression this replaces)
+THREE-MODE COMPARISON DEMO (Task 10: Mode 3 is now SAFE-mode AI,
+not a reset/cold TRAIN run -- see Task 8/9/10 final reports)
 
 Configuration (identical across all 3 modes):
 MPI processes=4  OpenMP threads per process=4  Total software threads=16
 Particles=50000  Steps=1000  Fixed domains=512 (16 x 32)  Seed=42
 
-Mode 1 (everything off)      simulation_s=83.082  wall_clock_s=84.262
-Mode 2 (manual, no AI)       simulation_s=41.896  wall_clock_s=43.071
-Mode 3 (manual + full AI)    simulation_s=46.334  wall_clock_s=47.964
+Mode 1 (everything off)          simulation_s=88.355  wall_clock_s=89.047
+Mode 2 (manual, no AI)           simulation_s=44.108  wall_clock_s=45.185
+Mode 3 (SAFE AI from Mode 2)     simulation_s=41.404  wall_clock_s=43.063
+
+--- Mode 3 AI operating detail ---
+ai_operating_mode=safe
+memory_loaded_status(phase34_mem_loaded)=yes
+best_known_baseline_runtime_s=44.108
+candidate_runtime_s=41.404
+noop_count=16
+rollback_count=0
+ai_retained_manual_configuration=yes
+ai_found_proven_improvement=no
+performance_no_regression_validation=yes
 
 Benefit of manual solutions vs everything off (Mode 2 vs Mode 1):
-  49.57% (positive = manual solutions faster)
+  50.08% (positive = manual solutions faster)
 Benefit/cost of AI vs manual solutions (Mode 3 vs Mode 2):
-  -10.59% (positive = AI faster than manual-only)
+  6.13% (positive = AI faster than manual-only)
 Total benefit of full AI vs everything off (Mode 3 vs Mode 1):
-  44.23% (positive = full AI faster than baseline)
+  53.14% (positive = full AI faster than baseline)
+
+If candidate_outcome is 'noop' or 'rollback', Mode 3 retained Mode 2's
+configuration and is EXPECTED to be approximately equal to Mode 2 within
+measured noise -- a small positive or negative aiVsManual percentage in
+that case reflects run-to-run noise, not a proven AI effect either way.
 
 NOTE: this is a SINGLE run per mode, for demo purposes only. Do not
 treat these exact percentages as statistically proven -- see
-demo\heavy_3mode_diagnosis\final_ai_regression_report.txt for the
-repeated-measurement (n=3 per mode) statistics this project's actual
+reproducibility\AI_NO_REGRESSION_FINAL_REPORT.txt for the repeated-
+measurement (n>=5 per mode) statistics this project's actual
 performance claims are based on.
 
 Exit codes: mode1=0 mode2=0 mode3=0

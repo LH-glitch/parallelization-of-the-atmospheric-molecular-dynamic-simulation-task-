@@ -1,0 +1,19 @@
+﻿TASK 10 PART 11 CONTROLLED VALIDATION
+date_time=2026-07-21T05:52:19.3832336-07:00
+executable_sha256=5BB7DF1F0561331E75059589C70E8E3CE07C34F71B6BCC75E3E8963A71024286
+git_commit=733849a4bd1ff9e4883b97325c18a5a54dbac6e4
+
+--- Manual ---
+n=5 mean=42.114 median=41.74 stddev=1.468 cv_pct=3.49 ci95=[40.827,43.401]
+total_rollbacks=0 all_integration_ok=True all_determinism_valid=True all_rank_consistency_ok=True
+--- SAFE AI ---
+n=5 mean=39.056 median=38.987 stddev=0.611 cv_pct=1.56 ci95=[38.52,39.591]
+total_rollbacks=0 all_integration_ok=True all_determinism_valid=True all_rank_consistency_ok=True
+--- FROZEN AI ---
+n=5 mean=38.772 median=38.653 stddev=0.202 cv_pct=0.52 ci95=[38.595,38.949]
+total_rollbacks=0 all_integration_ok=True all_determinism_valid=True all_rank_consistency_ok=True
+
+safe_vs_manual_pct=7.26 (noise_margin_pct=9)
+frozen_vs_manual_pct=7.94 (noise_margin_pct=9)
+safe_ai_not_measurably_worse_than_manual=yes
+frozen_ai_not_measurably_worse_than_manual=yes

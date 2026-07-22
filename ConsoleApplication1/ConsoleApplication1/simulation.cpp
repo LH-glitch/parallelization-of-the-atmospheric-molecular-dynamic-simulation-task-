@@ -529,6 +529,51 @@ void Simulation::run() {
                 pp.stats[ci].value = pp.candidates[ci];
         }
 
+        // Task 10, Part 3: capture the VALIDATED manual/default value of each
+        // parameter as this run's "best known configuration" floor, BEFORE
+        // any memory load or bandit selection has a chance to change
+        // anything. This is read directly from params.* (the CLI-parsed,
+        // pre-AI state), matching the candidate closest to that value.
+        // Root-cause context (Task 10, Part 1): the pre-existing selection
+        // loop below used to default to array index 0 on ties (which a cold,
+        // all-trials=0 context always produces, from BOTH the explore and
+        // exploit branches), silently overwriting the validated default
+        // (e.g. phase29_max_interval 5.0, candidates[1]) with array index 0
+        // (4.0) despite zero measured evidence. best_known_idx fixes the
+        // safe fallback target to be the validated default, not index 0.
+        {
+            auto p34_current_value = [&](const std::string& name) -> double {
+                if (name == "phase29_max_interval")          return params.phase29_max_interval;
+                if (name == "phase29_min_interval")          return params.phase29_min_interval;
+                if (name == "phase29_safety_fraction")       return params.phase29_safety_fraction;
+                if (name == "phase30_shrink_threshold")      return params.phase30_shrink_threshold;
+                if (name == "phase30_expand_threshold")      return params.phase30_expand_threshold;
+                if (name == "phase30_safety_margin")         return params.phase30_safety_margin;
+                if (name == "phase30_min_fraction_multiple") return params.phase30_min_fraction_multiple;
+                if (name == "phase31_horizon_steps")         return params.phase31_horizon_steps;
+                if (name == "phase31_latency_fraction")      return params.phase31_latency_fraction;
+                if (name == "phase31b_confidence_threshold") return params.phase31b_confidence_threshold;
+                if (name == "phase31b_feedback_interval")    return params.phase31b_feedback_interval;
+                if (name == "phase31b_use_threshold")        return params.phase31b_use_threshold;
+                if (name == "phase32_coarsen_threshold")     return params.phase32_coarsen_threshold;
+                if (name == "phase32_cooldown_windows")      return params.phase32_cooldown_windows;
+                if (name == "phase32_refine_windows_req")    return params.phase32_refine_windows_req;
+                if (name == "phase32_confidence_min")        return params.phase32_confidence_min;
+                return 0.0;
+            };
+            for (auto& pp : p34_params_) {
+                const double cur_val = p34_current_value(pp.name);
+                int best_ci = 0;
+                double best_dist = std::abs(pp.candidates[0] - cur_val);
+                for (size_t ci = 1; ci < pp.candidates.size(); ++ci) {
+                    const double dist = std::abs(pp.candidates[ci] - cur_val);
+                    if (dist < best_dist) { best_dist = dist; best_ci = static_cast<int>(ci); }
+                }
+                pp.best_known_idx = best_ci;
+            }
+            best_known_configuration_valid_ = true;
+        }
+
         p34_np_bucket_ = (static_cast<int>(particles.size()) < 1000) ? 0
                        : (static_cast<int>(particles.size()) < 10000) ? 1
                        : (static_cast<int>(particles.size()) < 100000) ? 2 : 3;
@@ -610,23 +655,133 @@ void Simulation::run() {
             p34_mem_loaded_ = (mem34_flag != 0);
         }
 
+        // Task 10, Part 6: load the performance blacklist (rank 0, broadcast)
+        // -- a NEW file, independent of ai_param_table.csv's format (Part 6's
+        // backward-compatibility requirement). A candidate value quarantined
+        // here for THIS exact context+parameter is never re-selected by the
+        // exploit path (see the selection loop below); TRAIN mode's
+        // exploration draw is the only way to retest it ("explicit
+        // exploration mode allows retesting").
+        p34_blacklist_.clear();
+        if (mpi_rank == 0) {
+            std::ifstream finbl(params.performance_blacklist_file);
+            if (finbl.is_open()) {
+                std::string hdrbl; std::getline(finbl, hdrbl);
+                std::string lnbl;
+                while (std::getline(finbl, lnbl)) {
+                    if (lnbl.empty()) continue;
+                    try {
+                        std::istringstream ssbl(lnbl);
+                        std::string fctx, fparam, fval, fregr, ftr, fconf, fdate, frun;
+                        if (!std::getline(ssbl, fctx, ',')  || !std::getline(ssbl, fparam, ',') ||
+                            !std::getline(ssbl, fval, ',')  || !std::getline(ssbl, fregr, ',')  ||
+                            !std::getline(ssbl, ftr, ',')   || !std::getline(ssbl, fconf, ',')  ||
+                            !std::getline(ssbl, fdate, ',') || !std::getline(ssbl, frun, ',')) continue;
+                        if (fctx != p34_context_key_) continue;
+                        PerformanceBlacklistEntry e;
+                        e.context_key = fctx; e.param_name = fparam;
+                        e.candidate_value = std::stod(fval);
+                        e.observed_regression_pct = std::stod(fregr);
+                        e.trials = std::stoi(ftr); e.confidence = std::stod(fconf);
+                        e.date_time = fdate; e.run_id = frun;
+                        p34_blacklist_.push_back(e);
+                    } catch (...) {}
+                }
+            }
+        }
+        if (mpi_world_size > 1) {
+            int nbl = static_cast<int>(p34_blacklist_.size());
+            MPI_Bcast(&nbl, 1, MPI_INT, 0, MPI_COMM_WORLD);
+            if (mpi_rank != 0) p34_blacklist_.resize(static_cast<size_t>(nbl));
+            for (int bi = 0; bi < nbl; ++bi) {
+                double vals[2] = { p34_blacklist_[static_cast<size_t>(bi)].candidate_value,
+                                    p34_blacklist_[static_cast<size_t>(bi)].observed_regression_pct };
+                MPI_Bcast(vals, 2, MPI_DOUBLE, 0, MPI_COMM_WORLD);
+                p34_blacklist_[static_cast<size_t>(bi)].candidate_value = vals[0];
+                p34_blacklist_[static_cast<size_t>(bi)].observed_regression_pct = vals[1];
+            }
+        }
+        auto p34_is_quarantined = [&](const std::string& name, double value) -> bool {
+            for (const auto& e : p34_blacklist_)
+                if (e.param_name == name && std::abs(e.candidate_value - value) < 1e-9) return true;
+            return false;
+        };
+
+        // Task 10, Part 7 (root-cause fix) + Part 2 (correctness_safe vs.
+        // performance_validated): the SAFE fallback for every parameter is
+        // now best_known_idx (the validated manual/default value), not raw
+        // array index 0. A cold context (all candidates untried) or a
+        // context with insufficient evidence NO LONGER silently drifts to
+        // whatever happens to sit at index 0 -- it explicitly retains the
+        // validated default, satisfying "cold contexts start from the
+        // validated manual defaults" and "no mass 15-parameter update on an
+        // untrained context." An alternative candidate is only selected in
+        // the exploit path if it has at least p34_min_trials_for_persistence
+        // REAL trials AND a strictly better avg_reward than the default
+        // candidate's own (trials>0 ? avg_reward : 0.0) -- a single negative-
+        // reward trial can never promote a candidate over the proven
+        // default, and an untried/zero expected-gain candidate is never
+        // treated as proof of benefit. SAFE and FROZEN modes force the
+        // exploration probability to zero (no exploration draws at all);
+        // only TRAIN mode explores.
+        const double effective_epsilon34 =
+            (params.ai_mode == Params::AIMode::Train) ? params.phase34_epsilon : 0.0;
+        int p34_selected_noop_count = 0;
         for (auto& pp : p34_params_) {
-            const bool explore34 = (p34_frac() < params.phase34_epsilon);
+            const bool explore34 = (p34_frac() < effective_epsilon34);
             if (explore34) {
-                int min_idx = 0;
-                for (int ci = 1; ci < static_cast<int>(pp.stats.size()); ++ci)
-                    if (pp.stats[ci].trials < pp.stats[min_idx].trials) min_idx = ci;
+                // Explore among candidates that are not quarantined; ties
+                // (including the fully-cold all-trials=0 case) resolve to
+                // the validated default, not array index 0.
+                int min_idx = pp.best_known_idx;
+                int min_trials = pp.stats[static_cast<size_t>(pp.best_known_idx)].trials;
+                for (int ci = 0; ci < static_cast<int>(pp.stats.size()); ++ci) {
+                    if (p34_is_quarantined(pp.name, pp.candidates[static_cast<size_t>(ci)])) continue;
+                    if (pp.stats[static_cast<size_t>(ci)].trials < min_trials) {
+                        min_trials = pp.stats[static_cast<size_t>(ci)].trials;
+                        min_idx = ci;
+                    }
+                }
                 pp.selected_idx = min_idx;
             } else {
-                int best_idx = 0;
-                double best_q34 = (pp.stats[0].trials > 0) ? pp.stats[0].avg_reward : 0.0;
-                for (int ci = 1; ci < static_cast<int>(pp.stats.size()); ++ci) {
-                    const double q34 = (pp.stats[ci].trials > 0) ? pp.stats[ci].avg_reward : 0.0;
-                    if (q34 > best_q34) { best_q34 = q34; best_idx = ci; }
+                const int def_idx = pp.best_known_idx;
+                int best_idx = def_idx;
+                // Task 10, Part 8 (closing a residual gap found by focused
+                // test G/C): SAFE and FROZEN mode NEVER select an
+                // alternative candidate here, even one with accumulated
+                // trials/avg_reward "evidence" -- that evidence is an
+                // end-of-run SYNTHETIC score from a PRIOR process (which
+                // could be stale, from a different bottleneck regime, or a
+                // corrupted/adversarially-edited memory file), not a
+                // same-run, MPI-consistent wall-clock measurement. Because
+                // Phase 34 applies at window 0 (before step 1), there is no
+                // "before" window to compare a bad choice against WITHIN
+                // this run, so the mid-run rollback guard (Section 9 of the
+                // final report) cannot always detect a config that is bad
+                // from the very first step. SAFE/FROZEN's "only proven
+                // improvements are applied" guarantee is therefore enforced
+                // by restricting them to best_known_idx unconditionally at
+                // Phase 34's own selection step; only TRAIN mode's
+                // explicitly-sanctioned exploration risk (Part 8: "slower
+                // temporary trials possible") may pick an alternative here.
+                if (params.ai_mode == Params::AIMode::Train) {
+                    const double def_q = (pp.stats[static_cast<size_t>(def_idx)].trials > 0)
+                                        ? pp.stats[static_cast<size_t>(def_idx)].avg_reward : 0.0;
+                    double best_q34 = def_q;
+                    for (int ci = 0; ci < static_cast<int>(pp.stats.size()); ++ci) {
+                        if (ci == def_idx) continue;
+                        if (p34_is_quarantined(pp.name, pp.candidates[static_cast<size_t>(ci)])) continue;
+                        const auto& cst = pp.stats[static_cast<size_t>(ci)];
+                        if (cst.trials < params.p34_min_trials_for_persistence) continue;  // insufficient evidence
+                        const double q34 = cst.avg_reward;
+                        if (q34 > best_q34) { best_q34 = q34; best_idx = ci; }
+                    }
                 }
                 pp.selected_idx = best_idx;
             }
+            if (pp.selected_idx == pp.best_known_idx) ++p34_selected_noop_count;
         }
+        p34_noop_count_ = p34_selected_noop_count;
 
         // ---- Submit each selected candidate as a ParameterChange recommendation ----
         // instead of writing params.* directly: RuntimeAIManager::apply_decision_plan()
@@ -710,6 +865,16 @@ void Simulation::run() {
             const double ai_t0 = MPI_Wtime();
             process_and_apply_recommendations(0);
             timing_ai_overhead_s += MPI_Wtime() - ai_t0;
+        }
+
+        performance_baseline_initialized_ = true;
+        performance_candidate_evaluated_  = (p34_params_changed_ > 0);
+        candidate_outcome_ = (p34_params_changed_ > 0) ? "accepted" : "noop";
+        {
+            char runid_buf[64];
+            std::snprintf(runid_buf, sizeof(runid_buf), "pid%d_t%lld",
+                          static_cast<int>(mpi_rank), static_cast<long long>(std::time(nullptr)));
+            p34_run_id_ = runid_buf;
         }
 
         p34_initialized_ = true;
@@ -2574,6 +2739,13 @@ void Simulation::run() {
         const double p34_load_cv = (p33_initialized_ && p33_prev_load_cv_ > 0.0) ? p33_prev_load_cv_ : 0.3;
         p34_reward_ = -(p34_ghost_f * 2.0 + p34_mig_f * 1.5 + p34_sync_f * 1.0 + p34_load_cv * 5.0);
 
+        // Task 10, Part 2: p34_safe_ is CORRECTNESS safety only (bounds/
+        // integration), never a performance judgment -- a negative reward
+        // (a performance signal) does not by itself make a candidate
+        // "unsafe" or trigger any reversion here. Performance is instead
+        // guarded by the extended Phase 37 wall-clock rollback above
+        // (Part 5), which is a genuine mid-run, MPI-consistent measurement,
+        // not this end-of-run synthetic reward score.
         p34_safe_ = run_summary_.integration_ok;
         if (!p34_safe_) {
             ++p34_unsafe_reverts_;
@@ -2581,16 +2753,23 @@ void Simulation::run() {
             p34_reward_ -= 10.0;
         }
 
-        for (auto& pp : p34_params_) {
-            auto& cs = pp.stats[pp.selected_idx];
-            cs.trials++;
-            cs.avg_reward  = (cs.avg_reward * (cs.trials - 1) + p34_reward_) / cs.trials;
-            if (p34_reward_ > cs.best_reward) cs.best_reward = p34_reward_;
-            cs.last_reward = p34_reward_;
-            cs.selected_count++;
+        // Task 10, Part 8 (FROZEN mode): "no learning mutation during the
+        // run" -- a FROZEN run must reproduce the exact loaded snapshot's
+        // decisions on every invocation, so it must not perturb the bandit
+        // statistics (trials/avg_reward/best_reward/selected_count) that a
+        // later run's candidate selection depends on.
+        if (params.ai_mode != Params::AIMode::Frozen) {
+            for (auto& pp : p34_params_) {
+                auto& cs = pp.stats[pp.selected_idx];
+                cs.trials++;
+                cs.avg_reward  = (cs.avg_reward * (cs.trials - 1) + p34_reward_) / cs.trials;
+                if (p34_reward_ > cs.best_reward) cs.best_reward = p34_reward_;
+                cs.last_reward = p34_reward_;
+                cs.selected_count++;
+            }
         }
 
-        if (params.enable_ai_param_memory && mpi_rank == 0) {
+        if (params.ai_mode != Params::AIMode::Frozen && params.enable_ai_param_memory && mpi_rank == 0) {
             const auto ai_save_t0_p34 = std::chrono::steady_clock::now();
             std::vector<std::string> other_ctx34;
             if (!params.reset_ai_param_memory) {
@@ -2763,6 +2942,33 @@ void Simulation::run() {
             (runtime_ai_manager_.stats.rank_consistency_failures == 0);
     }
     // ====== End RuntimeAIManager summary ======
+
+    // ====== Task 10: performance no-regression guarantee summary ======
+    {
+        run_summary_.performance_baseline_initialized   = performance_baseline_initialized_;
+        run_summary_.best_known_configuration_valid     = best_known_configuration_valid_;
+        run_summary_.performance_candidate_evaluated    = performance_candidate_evaluated_;
+        run_summary_.candidate_outcome                  = candidate_outcome_;
+        run_summary_.performance_regression_detected    = performance_regression_detected_;
+        run_summary_.performance_rollback_applied       = performance_rollback_applied_;
+        run_summary_.harmful_configuration_quarantined  = harmful_configuration_quarantined_;
+        run_summary_.safe_mode_exploration_disabled     =
+            (params.ai_mode == Params::AIMode::Safe || params.ai_mode == Params::AIMode::Frozen);
+        run_summary_.ai_mode_label =
+            (params.ai_mode == Params::AIMode::Safe)   ? "safe"   :
+            (params.ai_mode == Params::AIMode::Frozen) ? "frozen" : "train";
+        run_summary_.p34_rollbacks_created = p34_rollbacks_created_;
+        run_summary_.p34_noop_count        = p34_noop_count_;
+        // performance_no_regression_validation=yes means: EITHER no
+        // regression was ever detected against the best-known baseline, OR
+        // one was detected and the rollback/quarantine machinery actually
+        // caught it (Part 12's combined guarantee -- a regression that was
+        // detected but NOT rolled back would be the one condition that
+        // fails this marker).
+        run_summary_.performance_no_regression_validation =
+            !run_summary_.performance_regression_detected || run_summary_.performance_rollback_applied;
+    }
+    // ====== End Task 10 summary ======
 
     const double world = (mpi_world_size > 0) ? static_cast<double>(mpi_world_size) : 1.0;
     if (mpi_rank == 0) {
@@ -6021,6 +6227,18 @@ void Simulation::runtime_ai_manager_bind() {
         if (params.enable_phase35)  init_combo |= (1u << 9);
         p37_current_combo_ = init_combo;
     }
+
+    // Task 10, Part 2/3: the phase-enable combo mask is always seeded from
+    // the validated CLI-requested configuration at this point (immediately
+    // above, and unconditionally regardless of whether Phase 34 is even
+    // enabled) -- so the performance baseline is always established the
+    // moment the Simulation is constructed. If Phase 34 is enabled, its own
+    // pre-loop init block additionally captures a per-parameter
+    // best_known_idx snapshot (see there); if Phase 34 is disabled, there is
+    // nothing further to tune and the current configuration trivially IS
+    // the best known one.
+    performance_baseline_initialized_ = true;
+    best_known_configuration_valid_   = true;
 
     auto bind_int = [&](ParamId id, int* p, double lo, double hi) {
         ParamAccessor a; a.id = id; a.is_int = true; a.iptr = p; a.min_v = lo; a.max_v = hi;
@@ -9830,11 +10048,26 @@ void Simulation::integrate_step() {
             //     the classifier block above).
             //   - anti-oscillation: will not fire twice in a row for the
             //     same "moving away from" combo (p37_last_wallclock_rollback_from_).
+            // Task 10, Part 5: Phase 34's parameter-level state (phase29_max_
+            // interval etc.) is a SEPARATE axis from the combo mask this
+            // block was originally scoped to -- Part 1's audit found this is
+            // EXACTLY why no rollback fired for the reported regression: the
+            // combo mask never changed (Phase 29/35 stayed "enabled"), only
+            // their PARAMETERS did, so the pre-existing combo-difference
+            // guard below never saw anything to react to.
+            // p34_params_drifted37 makes parameter-only drift visible to
+            // this same wall-clock safeguard.
+            bool p34_params_drifted37 = false;
+            if (params.enable_phase34) {
+                for (const auto& pp : p34_params_) {
+                    if (pp.selected_idx != pp.best_known_idx) { p34_params_drifted37 = true; break; }
+                }
+            }
             bool did_regression_rollback37 = false;
             if (p37_last_good_window_time_s_ > 0.0 &&
                 window_wallclock_s37 > p37_last_good_window_time_s_ * (1.0 + p37_noise_threshold_fraction_) &&
-                p37_current_combo_ != p37_last_good_combo_ &&
-                p37_current_combo_ != p37_last_wallclock_rollback_from_) {
+                (p37_current_combo_ != p37_last_good_combo_ || p34_params_drifted37) &&
+                (p37_current_combo_ != p37_last_wallclock_rollback_from_ || p34_params_drifted37)) {
                 did_regression_rollback37 = true;
                 p37_last_wallclock_rollback_from_ = p37_current_combo_;
             }
@@ -9850,12 +10083,130 @@ void Simulation::integrate_step() {
             const uint32_t prev_combo37 = p37_current_combo_;
             bool did_rollback37 = false;
             if ((p37_consecutive_worse_ >= params.p37_rollback_threshold || did_regression_rollback37)
-                && p37_current_combo_ != p37_last_good_combo_) {
+                && (p37_current_combo_ != p37_last_good_combo_ || p34_params_drifted37)) {
                 p37_consecutive_worse_ = 0;
                 ++p37_rollbacks_;
                 did_rollback37 = true;
             }
             const uint32_t p37_rollback_target = did_rollback37 ? p37_last_good_combo_ : prev_combo37;
+
+            // Task 10, Part 5/6: when a rollback fires and Phase 34's own
+            // parameters had drifted from the validated best-known values,
+            // restore them (submit ParameterChange recommendations back to
+            // best_known_idx, applied in this SAME window/DecisionPlan
+            // alongside the combo restoration above) and quarantine each
+            // reverted parameter value so a cold/future run does not
+            // immediately re-select it (Part 6: "do not choose the same
+            // harmful configuration again unless an explicit exploration
+            // mode allows retesting").
+            if (did_rollback37 && p34_params_drifted37) {
+                const double regression_pct = (p37_last_good_window_time_s_ > 0.0)
+                    ? 100.0 * (window_wallclock_s37 - p37_last_good_window_time_s_) / p37_last_good_window_time_s_
+                    : 0.0;
+                static const std::pair<const char*, ParamId> P34_ROLLBACK_NAME_TO_ID[] = {
+                    {"phase29_max_interval",          ParamId::Phase29MaxInterval},
+                    {"phase29_min_interval",          ParamId::Phase29MinInterval},
+                    {"phase29_safety_fraction",       ParamId::Phase29SafetyFraction},
+                    {"phase30_shrink_threshold",      ParamId::Phase30ShrinkThreshold},
+                    {"phase30_expand_threshold",      ParamId::Phase30ExpandThreshold},
+                    {"phase30_safety_margin",         ParamId::Phase30SafetyMargin},
+                    {"phase30_min_fraction_multiple", ParamId::Phase30MinFractionMultiple},
+                    {"phase31_horizon_steps",         ParamId::Phase31HorizonSteps},
+                    {"phase31_latency_fraction",      ParamId::Phase31LatencyFraction},
+                    {"phase31b_confidence_threshold", ParamId::Phase31bConfidenceThreshold},
+                    {"phase31b_feedback_interval",    ParamId::Phase31bFeedbackInterval},
+                    {"phase31b_use_threshold",        ParamId::Phase31bUseThreshold},
+                    {"phase32_coarsen_threshold",     ParamId::Phase32CoarsenThreshold},
+                    {"phase32_cooldown_windows",      ParamId::Phase32CooldownWindows},
+                    {"phase32_refine_windows_req",    ParamId::Phase32RefineWindowsReq},
+                    {"phase32_confidence_min",        ParamId::Phase32ConfidenceMin},
+                };
+                for (auto& pp : p34_params_) {
+                    if (pp.selected_idx == pp.best_known_idx) continue;
+                    ParamId pidrb = ParamId::Count;
+                    for (const auto& kv : P34_ROLLBACK_NAME_TO_ID) if (pp.name == kv.first) { pidrb = kv.second; break; }
+                    if (pidrb == ParamId::Count) continue;
+                    const double regressed_value = pp.candidates[static_cast<size_t>(pp.selected_idx)];
+                    const double restore_value   = pp.candidates[static_cast<size_t>(pp.best_known_idx)];
+                    Recommendation recrb;
+                    recrb.window   = p37_window_count_;
+                    recrb.source   = RecSource::Phase34;
+                    // NOTE: category is deliberately ParameterChange, not
+                    // Rollback -- build_plan() (runtime_ai_manager.h) treats
+                    // RecCategory::Rollback as "write working_combo =
+                    // r.combo_mask" unconditionally, which would silently
+                    // zero the phase-enable combo mask for a recommendation
+                    // that never set combo_mask (this restore only ever
+                    // targets a Phase-34 PARAMETER, never the combo mask).
+                    // ParameterChange is what actually routes target_param/
+                    // requested_value through to the working parameter set.
+                    // decision_mode = Exploration is what GUARANTEES this
+                    // correction is applied regardless of its (necessarily
+                    // negative, since it corrects a measured regression)
+                    // expected_gain_raw sign -- Exploitation would run the
+                    // gain-threshold gate check and could reject its own
+                    // corrective action; Phase 34's own initial submission
+                    // above uses the exact same Exploration-for-guaranteed-
+                    // application pattern for the identical reason.
+                    recrb.category = RecCategory::ParameterChange;
+                    recrb.action   = RecAction::SetValue;
+                    recrb.target_param    = pidrb;
+                    recrb.requested_value = restore_value;
+                    recrb.previous_value  = regressed_value;
+                    recrb.param_min = pp.candidates.front();
+                    recrb.param_max = pp.candidates.back();
+                    recrb.decision_mode   = AIDecisionMode::Exploration;
+                    recrb.expected_gain_raw  = -regression_pct;
+                    recrb.expected_gain_unit = AIExpectedGainUnit::Score;
+                    recrb.recommendation_confidence = 1.0;
+                    recrb.dependencies_ok  = true;
+                    recrb.rollback_eligible = true;
+                    runtime_ai_manager_.submit(recrb);
+
+                    if (mpi_rank == 0) {
+                        PerformanceBlacklistEntry e;
+                        e.context_key = p34_context_key_.empty() ? p37_context_key_ : p34_context_key_;
+                        e.param_name  = pp.name;
+                        e.candidate_value = regressed_value;
+                        e.observed_regression_pct = regression_pct;
+                        e.trials = 1;
+                        e.confidence = 1.0;
+                        {
+                            std::time_t t_bl = std::time(nullptr);
+                            std::tm tm_bl{};
+                            localtime_s(&tm_bl, &t_bl);
+                            char tbuf_bl[32];
+                            std::strftime(tbuf_bl, sizeof(tbuf_bl), "%Y-%m-%dT%H:%M:%S", &tm_bl);
+                            e.date_time = tbuf_bl;
+                        }
+                        e.run_id = p34_run_id_;
+                        p34_blacklist_.push_back(e);
+                        std::ofstream foutbl(params.performance_blacklist_file, std::ios::app);
+                        // Write header only if the file is new/empty.
+                        std::ifstream checkbl(params.performance_blacklist_file);
+                        const bool need_header = checkbl.peek() == std::ifstream::traits_type::eof();
+                        checkbl.close();
+                        if (foutbl.is_open()) {
+                            if (need_header) {
+                                foutbl << "context_key,param_name,candidate_value,observed_regression_pct,"
+                                          "trials,confidence,date_time,run_id\n";
+                            }
+                            foutbl << std::fixed << std::setprecision(9)
+                                   << e.context_key << "," << e.param_name << "," << e.candidate_value << ","
+                                   << e.observed_regression_pct << "," << e.trials << "," << e.confidence << ","
+                                   << e.date_time << "," << e.run_id << "\n";
+                        }
+                        harmful_configuration_quarantined_ = true;
+                    }
+                    // Mark the drifted parameter's OWN bandit stats so even
+                    // within-run bookkeeping reflects the reverted state.
+                    pp.selected_idx = pp.best_known_idx;
+                }
+                performance_regression_detected_ = true;
+                performance_rollback_applied_     = true;
+                candidate_outcome_ = "rollback";
+                ++p34_rollbacks_created_;
+            }
 
             // Find best safe combo from table
             uint32_t best37_mask    = p37_rollback_target;

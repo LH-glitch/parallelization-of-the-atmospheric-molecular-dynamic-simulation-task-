@@ -427,6 +427,30 @@ struct Params {
     std::string ai_param_file              = "ai_param_table.csv";
     double      phase34_epsilon            = 0.30;  // exploration probability
 
+    // ==================== TASK 10: AI OPERATING MODE + PERFORMANCE NO-REGRESSION ====================
+    // Root cause of the Task 10 regression: Phase 34's cold-start candidate
+    // selection (all trials=0) always ties out to array index 0 regardless of
+    // exploration draw, so an untrained context silently overwrote the
+    // validated manual defaults (e.g. phase29_max_interval 5->4) with zero
+    // measured evidence. Fixed at the selection site (simulation.cpp); these
+    // params add the operating-mode switch and the performance-guard knobs
+    // that make "start from the validated manual configuration and only keep
+    // a change that is actually proven better" an enforced, not assumed,
+    // property. See reproducibility\AI_NO_REGRESSION_FINAL_REPORT.txt.
+    enum class AIMode { Train, Safe, Frozen };
+    AIMode      ai_mode                    = AIMode::Train;
+    // Minimum accumulated trials an ALTERNATIVE (non-default) candidate must
+    // have before it is even eligible to be selected over the validated
+    // current/default value -- prevents a single noisy whole-run trial from
+    // being treated as proof (Part 7: "require minimum trials before
+    // persistence").
+    int         p34_min_trials_for_persistence = 3;
+    // Performance-guard noise margin, applied identically to the Phase 34
+    // parameter-restoration path Task 10 adds onto Phase 37's existing
+    // wall-clock rollback safeguard (see p37_noise_threshold_fraction_ in
+    // simulation.h for the measured-CV derivation this reuses).
+    std::string performance_blacklist_file = "ai_performance_blacklist.csv";
+
     // ==================== PHASE 35: NON-BLOCKING GHOST COMMUNICATION OVERLAP ====================
     // Replace blocking finalize_ghost_exchange() with MPI_Isend/MPI_Irecv.
     // While MPI data is in flight, classify interior vs boundary particles.

@@ -73,3 +73,6 @@ reproducibility/*_launch.log
 demo/heavy_3mode_diagnosis/frozen_snapshot/
 demo/heavy_3mode_diagnosis/postfix/frozen_snapshot/
 demo/*_launch.log
+
+# Temporary Task 10 launcher logs
+reproducibility/*_launch*.log

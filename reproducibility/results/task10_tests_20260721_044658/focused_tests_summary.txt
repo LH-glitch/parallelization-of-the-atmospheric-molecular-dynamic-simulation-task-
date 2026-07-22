@@ -1,0 +1,11 @@
+﻿[A] Negative-reward candidate rejected : PASS -- p34_noop_count=16 (expect 16, all params retain validated default; avg_interval=4.3846)
+[B] Unknown expected gain -> NOOP in SAFE : PASS -- candidate_outcome=noop safe_mode_exploration_disabled=yes
+[D] Candidate within noise -> no false rollback : PASS -- p34_rollbacks_created=0 simulation_s=41.004043
+[E] Measurably better candidate accepted : PASS -- candidate_outcome=accepted p34_rollbacks_created=0
+[F] No mass 15/16-parameter cold update : PASS -- phase34_params_changed=0 p34_noop_count=16 (expect 0 changed, 16 noop)
+[G-SAFE] Harmful Phase29 reduction never selected in SAFE mode : PASS -- parameters_changed=0 p34_noop_count=16 simulation_s=42.796915
+[G] Harmful Phase29 interval reduction handled : PASS -- parameters_changed=2 performance_regression_detected=no performance_rollback_applied=no harmful_configuration_quarantined=no candidate_outcome=accepted simulation_s=44.102748 real_regression_occurred=False caught_by_guard=False
+[H] FROZEN mode: identical decisions from identical snapshot : PASS -- run1_decisions='0' run2_decisions='0' run2_noop_count=16
+[I] MPI rollback identical/applied-once across ranks : PASS -- rank_consistency_failures=0 duplicate_applications=0
+[J] No illegal writes / duplicate applications : PASS -- illegal_runtime_flag_writes=0 illegal_runtime_parameter_writes=0 integration_ok=yes determinism_valid=yes
+[C] Candidate slower than baseline -> rollback (same run as G) : PASS -- see test G detail above

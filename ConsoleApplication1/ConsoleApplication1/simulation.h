@@ -54,6 +54,25 @@ struct P34Param {
     bool                     was_changed   = false;
     double                   old_value     = 0.0;
     std::vector<P34Candidate> stats;        // per-candidate bandit stats
+    // Task 10, Part 3: index into `candidates` matching the VALIDATED
+    // manual/default value captured before Phase 34 changes anything this
+    // run -- the "best known configuration" floor for this one parameter.
+    int                      best_known_idx = 0;
+};
+
+// Task 10, Part 6: one quarantined (PU/threads/workload/domain/parameter)
+// combination that was measured to regress performance. Persisted to
+// params.performance_blacklist_file, a NEW file (existing ai_*.csv formats
+// are untouched -- Part 6's backward-compatibility requirement).
+struct PerformanceBlacklistEntry {
+    std::string context_key;     // pu/threads/workload/domain signature
+    std::string param_name;
+    double      candidate_value  = 0.0;
+    double      observed_regression_pct = 0.0;
+    int         trials           = 1;
+    double      confidence       = 0.0;
+    std::string date_time;
+    std::string run_id;
 };
 
 // ==================== Phase 33B: per-window record for persistent AI history ====================
@@ -440,6 +459,20 @@ struct RunSummary {
     // now actually gate rai_validation (see process_and_apply_recommendations).
     bool      rai_received_plan_consistency    = true;
     bool      rai_applied_state_consistency    = true;
+
+    // Task 10: performance no-regression guarantee markers (Part 12).
+    bool        performance_baseline_initialized  = false;
+    bool        best_known_configuration_valid    = false;
+    bool        performance_candidate_evaluated   = false;
+    std::string candidate_outcome                 = "noop";  // accepted|rejected|rollback|noop
+    bool        performance_regression_detected    = false;
+    bool        performance_rollback_applied       = false;
+    bool        harmful_configuration_quarantined  = false;
+    bool        safe_mode_exploration_disabled     = false;
+    bool        performance_no_regression_validation = true;
+    std::string ai_mode_label = "train";
+    int         p34_rollbacks_created = 0;
+    int         p34_noop_count        = 0;
 };
 
 class Simulation {
@@ -1112,6 +1145,24 @@ private:
     int                   p34_np_bucket_      = 0;
     bool                  p34_save_success_   = false;
     std::string           p34_context_key_;
+
+    // Task 10: performance no-regression guarantee state.
+    // best_known_configuration_: the validated manual/default value of each
+    // Phase 34 parameter, captured BEFORE Phase 34 changes anything this
+    // run (Part 3's "performance floor"). Restoring to these values is what
+    // the extended Phase 37 rollback (Part 5) does when a Phase-34-driven
+    // change is later measured to regress.
+    bool                  performance_baseline_initialized_ = false;
+    bool                  best_known_configuration_valid_   = false;
+    bool                  performance_candidate_evaluated_  = false;
+    std::string           candidate_outcome_ = "noop";  // accepted|rejected|rollback|noop
+    bool                  performance_regression_detected_  = false;
+    bool                  performance_rollback_applied_     = false;
+    bool                  harmful_configuration_quarantined_ = false;
+    int                   p34_rollbacks_created_ = 0;
+    int                   p34_noop_count_        = 0;
+    std::vector<PerformanceBlacklistEntry> p34_blacklist_;
+    std::string           p34_run_id_;
 
     // Phase 35: Non-Blocking Ghost Communication Overlap
     std::vector<int>  p35_interior_indices_;   // particles not on any boundary

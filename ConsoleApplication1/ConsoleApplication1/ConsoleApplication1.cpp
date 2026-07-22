@@ -151,6 +151,25 @@ int parse_phase29_hold_interval_arg(int argc, char** argv) {
     return -1;
 }
 
+// Task 10, Part 8: explicit AI operating mode.
+//   train  (default, unchanged pre-Task-10 behavior): exploration allowed,
+//     memory mutation persisted. Never used by the public performance demo.
+//   safe: starts from the validated best-known configuration, exploration
+//     disabled, automatic rollback enabled, NOOP by default.
+//   frozen: loads an exact validated memory snapshot, no exploration, no
+//     learning mutation during the run -- for reproducibility.
+Params::AIMode parse_ai_mode_arg(int argc, char** argv) {
+    for (int i = 1; i < argc - 1; ++i) {
+        if (std::string(argv[i]) == "--ai-mode") {
+            const std::string v = argv[i + 1];
+            if (v == "safe")   return Params::AIMode::Safe;
+            if (v == "frozen") return Params::AIMode::Frozen;
+            return Params::AIMode::Train;
+        }
+    }
+    return Params::AIMode::Train;
+}
+
 bool parse_auto_hex_arg(int argc, char** argv) {
     for (int i = 1; i < argc; ++i) {
         if (std::string(argv[i]) == "--auto-hex") return true;
@@ -1379,6 +1398,7 @@ int main(int argc, char** argv) {
             params.phase29_min_interval  = p29_hold;
         }
     }
+    params.ai_mode = parse_ai_mode_arg(argc, argv);
     params.phase4_alignment_threshold =
         parse_phase4_threshold_arg(argc, argv, params.phase4_alignment_threshold);
     params.phase4_boundary_safety_margin =
@@ -4679,6 +4699,25 @@ int main(int argc, char** argv) {
         std::cout << "runtime_ai_manager_validation=" << (kb_run_summary.rai_validation ? "yes" : "no") << std::endl;
     }
     // ====== End RuntimeAIManager output =============================================
+
+    // ====== Task 10: performance no-regression guarantee markers ======
+    {
+        std::cout << std::endl;
+        std::cout << "[PERFORMANCE_NO_REGRESSION_GUARANTEE]" << std::endl;
+        std::cout << "ai_operating_mode=" << kb_run_summary.ai_mode_label << std::endl;
+        std::cout << "performance_baseline_initialized=" << (kb_run_summary.performance_baseline_initialized ? "yes" : "no") << std::endl;
+        std::cout << "best_known_configuration_valid=" << (kb_run_summary.best_known_configuration_valid ? "yes" : "no") << std::endl;
+        std::cout << "performance_candidate_evaluated=" << (kb_run_summary.performance_candidate_evaluated ? "yes" : "no") << std::endl;
+        std::cout << "candidate_outcome=" << kb_run_summary.candidate_outcome << std::endl;
+        std::cout << "performance_regression_detected=" << (kb_run_summary.performance_regression_detected ? "yes" : "no") << std::endl;
+        std::cout << "performance_rollback_applied=" << (kb_run_summary.performance_rollback_applied ? "yes" : "no") << std::endl;
+        std::cout << "harmful_configuration_quarantined=" << (kb_run_summary.harmful_configuration_quarantined ? "yes" : "no") << std::endl;
+        std::cout << "safe_mode_exploration_disabled=" << (kb_run_summary.safe_mode_exploration_disabled ? "yes" : "no") << std::endl;
+        std::cout << "performance_no_regression_validation=" << (kb_run_summary.performance_no_regression_validation ? "yes" : "no") << std::endl;
+        std::cout << "p34_rollbacks_created=" << kb_run_summary.p34_rollbacks_created << std::endl;
+        std::cout << "p34_noop_count=" << kb_run_summary.p34_noop_count << std::endl;
+    }
+    // ====== End Task 10 markers ======
 
     etrace("phase28", params.steps, "enter");
     // ====== Phase 28: Global AI Optimization Manager output blocks ================
